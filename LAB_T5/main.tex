@@ -1,0 +1,225 @@
+% PTB T5 | Overleaf: XeLaTeX, dwa przebiegi.
+\documentclass[a4paper,11pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \renewcommand{\sfdefault}{\rmdefault}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}
+  \setsansfont{Latin Modern Roman}
+  \setmonofont{Latin Modern Mono}
+\fi
+\usepackage[polish]{babel}
+\usepackage[margin=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array}
+\usepackage{xcolor,float,fancyhdr,hyperref,needspace}
+\usepackage[textfont=it,justification=centering]{caption}
+\input{wykresy/obliczenia.tex}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,pdftitle={PTB T5 - Badanie sygnałów CDMA}}
+\definecolor{akcent}{HTML}{184D65}
+\definecolor{uwaga}{HTML}{975900}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily PTB / Laboratorium T5}
+\fancyhead[R]{\small\sffamily Zespół 53}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\captionsetup{font=footnotesize,hypcap=false,singlelinecheck=true}
+\captionsetup[figure]{name=Zdjęcie}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\newcommand{\brak}{\textcolor{uwaga}{\textsf{[uzupełnij]}}}
+\newcommand{\dB}{\,\mathrm{dB}}
+\newcommand{\kHz}{\,\mathrm{kHz}}
+\newcommand{\MHz}{\,\mathrm{MHz}}
+\newcommand{\ekran}[3]{\centering
+  \IfFileExists{LABT5/#1.png}{\includegraphics[width=\linewidth,height=62mm,keepaspectratio]{LABT5/#1.png}}{\fbox{\texttt{brak zrzutu}}}\par
+  \caption{#3}\label{#2}}
+\newcommand{\para}[6]{\begin{figure}[H]\centering
+  \begin{minipage}[t]{0.485\linewidth}\ekran{#1}{#2}{#3}\end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}\ekran{#4}{#5}{#6}\end{minipage}
+  \end{figure}}
+\newcommand{\pojedynczy}[3]{\begin{figure}[H]\centering
+  \IfFileExists{LABT5/#1.png}{\includegraphics[width=0.96\linewidth,height=85mm,keepaspectratio]{LABT5/#1.png}}{\fbox{\texttt{brak zrzutu}}}
+  \caption{#3}\label{#2}\end{figure}}
+\newcommand{\pytania}{\subsection*{Pytania dodatkowe}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+\IfFileExists{logo_pw.png}{\includegraphics[width=24mm]{logo_pw.png}\par\vspace{3mm}}{}
+{\fontsize{20}{24}\selectfont Sprawozdanie z ćwiczenia laboratoryjnego\par}
+\vspace{2mm}
+{\large\bfseries Badanie sygnałów CDMA\par}
+\vspace{2mm}
+Podstawy transmisji bezprzewodowej -- ćwiczenie T5\par
+\vspace{5mm}
+Zespół: 53\\[2pt]
+Autorzy: Błażej Marczuk, Kacper Grębosz, Igor Reszka\\[2pt]
+Data wykonania ćwiczenia: \brak\\[2pt]
+Data złożenia sprawozdania: \brak\\[2pt]
+Wydział: WEiTI
+\end{center}
+\vspace{2mm}
+\setcounter{tocdepth}{2}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\textbf{Cel ćwiczenia.} Zbadanie właściwości sygnałów DSSS, wpływu synchronizacji i zakłóceń na odbiór oraz działania wielodostępu CDMA w symulacji i w rzeczywistym łączu radiowym z ADALM-PLUTO. Kolejność zadań i pytań przyjęto zgodnie z wykazem v1.5.0 \cite{instrukcja}.
+
+\section{Badanie właściwości nadajnika DSSS}
+\subsection{Postać czasowa i widmowa sygnałów (1.1a)}
+W modelu \texttt{zad1.slx} obserwowano symbole QPSK, ciąg rozpraszający oraz sygnał po rozproszeniu. W dziedzinie czasu składowa Q symboli ma poziomy około $\pm0{,}707$, a ciąg rozpraszający przyjmuje wartości $\pm1$. Sygnał DSSS jest ich iloczynem, dlatego zmiany znaku zachodzą z szybkością czipową bez zmiany modułu idealnego symbolu. Na zrzucie nie ma oddzielnego przebiegu ani widma surowych bitów.
+\para{1_1a_2}{fig:11at}{Przebiegi składowej Q, kodu i ich iloczynu.}{1_1a}{fig:11af}{Widma sygnałów w modelu nadajnika.}
+Z pierwszych minimów widm (zdj.~\ref{fig:11af}) odczytano około $\pm20\kHz$ dla danych zmodulowanych oraz $\pm100\kHz$ dla sygnału DSSS. Przyjmując szerokość listka głównego między pierwszymi zerami:
+\[
+ B_k\approx40\kHz,\quad B_r\approx200\kHz,\quad
+ SF\approx\frac{B_r}{B_k}=\sfA.
+\]
+Rozproszenie powoduje zwiększenie zajmowanego pasma oraz zmniejszenie przeciętnej gęstości widmowej mocy przy zachowanej mocy całkowitej (w idealnym mnożeniu przez kod $\pm1$).
+
+\subsection{Wpływ przepływności na widmo (1.1b)}
+\para{1_1_b}{fig:11bf}{Widma po zwiększeniu szybkości czipowej.}{1_1_b_2}{fig:11bt}{Przebiegi po zmianie parametrów.}
+Na zrzucie skryptu inicjalizacyjnego zapisano \texttt{symbolRate=0.3e6} i \texttt{dataRate=0.02e6}. Stosując definicję modelu:
+\[
+ SF=\frac{300}{20}=\sfB,\qquad 10\log_{10}(SF)\approx\gpB\dB.
+\]
+Szerokość listka głównego DSSS wzrosła z około 200 do 600 kHz (minima przy $\pm300\kHz$), czyli trzykrotnie. Minima widma danych pozostały w przybliżeniu co 20 kHz. W zapisanej konfiguracji zmieniono więc szybkość czipową, pozostawiając szybkość danych praktycznie bez zmian; stosunek przepływności nadal jest całkowity, ale SF wzrósł z około 5 do 15. Szybkość próbkowania analizatora wzrosła z 300 do 900 kHz; nie należy jej utożsamiać z szybkością czipową. Brak oddzielnego zrzutu dla zmiany samej szybkości danych nie pozwala potwierdzić tego wpływu pomiarowo.
+
+\subsection{Porównanie ciągów Golda i Walsha (1.1c)}
+\para{1_1_c_2}{fig:11ct}{Przebiegi dla ciągu Walsha.}{1_1_c_1}{fig:11cf}{Widma po zmianie kodu na Walsha.}
+Dla wybranego ciągu Walsha przebieg kodu jest regularnie przemienny, a w widmie DSSS pojawiają się wyraźne maksima w pobliżu $\pm150\kHz$. Dla ciągu Golda (zdj.~\ref{fig:11bf}) obwiednia widma jest bardziej równomierna w obrębie głównego listka. Kształt widma zależy od wybranego słowa kodowego i nie jest identyczny dla wszystkich ciągów Walsha.
+
+\pytania
+\textbf{Q1.1.} Szerokość widma DSSS zależy przede wszystkim od szybkości czipowej oraz kształtowania impulsów. Przy stałej szybkości czipowej zmiana szybkości danych zmienia SF, a nie w pierwszym przybliżeniu pasmo emisji. W praktyce, przy przydzielonym paśmie, reguluje się zwykle szybkość danych (SF), pozostawiając szybkość czipową stałą.
+
+\textbf{Q1.2.} Ciągi Golda mają korzystne właściwości korelacyjne przy przesunięciach i bardziej szumopodobne widmo; wybrany kod Walsha daje wyraźne maksima widmowe. Gold jest korzystny w łączu asynchronicznym i przy wymaganiu równomiernego rozkładu mocy, natomiast Walsh umożliwia idealne rozdzielenie użytkowników przy pełnej synchronizacji. O wyborze decydują również ograniczenia pasma, całkowitej mocy emisji (EIRP), gęstości widmowej mocy i maski widmowej dla danego systemu. Duże lokalne maksima utrudniają spełnienie ograniczeń gęstości widmowej. Bez wskazania pasma i standardu nie można podać konkretnych limitów.
+
+\section{Badanie właściwości odbiornika DSSS}
+\subsection{Widma przed i po skupieniu (2.1a)}
+\para{2_1_a_rozproszony}{fig:21ar}{Widmo sygnału rozproszonego.}{2_1_a_modulowny_skupiony}{fig:21as}{Porównanie sygnału zmodulowanego i skupionego.}
+W modelu \texttt{zad2.slx} minima widma DSSS znajdują się w pobliżu $\pm400\kHz$, a minima widma po skupieniu w pobliżu $\pm20\kHz$. Otrzymano:
+\[
+ B_r\approx800\kHz,\qquad B_k\approx40\kHz,\qquad SF\approx\sfC.
+\]
+Po skupieniu widma sygnału zmodulowanego i odtworzonego praktycznie się pokrywają. Rozpraszanie jest odwracalne, gdy w odbiorniku użyto właściwego kodu w odpowiedniej fazie czasowej.
+
+\subsection{Opóźnienie sekwencji skupiającej (2.1b)}
+\para{2_1_b_skuipny_bez_opoznienai}{fig:21b0}{Widma przy zsynchronizowanym kodzie.}{2_1_b_skuipny_opoznienai}{fig:21bd}{Widma po wprowadzeniu opóźnienia.}
+Bez opóźnienia wyraźnie pojawia się wąski listek sygnału skupionego. Po opóźnieniu w bloku \texttt{Delay} widma praktycznie się pokrywają w szerokim paśmie: skupienie nie jest skuteczne. Wartość wprowadzonego opóźnienia nie jest widoczna na zrzutach.
+
+\pytania
+\textbf{Q2.1.} Brak synchronizacji kodu powoduje spadek korelacji, utratę zysku rozpraszania i może uniemożliwić poprawny odbiór. Synchronizację uzyskuje się przez przeszukanie faz kodu w celu znalezienia maksimum korelacji, a następnie śledzenie jego położenia. Można wykorzystać znaną preambułę.
+
+\textbf{Q2.2.} Korelator mnoży próbki odebrane przez lokalny kod i sumuje je w czasie symbolu:
+\[
+ z=\frac{1}{SF}\sum_{n=0}^{SF-1}r[n]c[n].
+\]
+Dla zgodnego kodu $c[n]^2=1$ i użyteczne składowe sumują się zgodnie. Skuteczność zapewniają duże maksimum autokorelacji w zerze, małe wartości poza maksimum oraz niewielka korelacja wzajemna różnych kodów.
+
+\section{Badanie transmisji DSSS w obecności zakłóceń}
+\subsection{Zależność BER i FER od SIR (3.1)}
+W modelu \texttt{zad3.slx} zmieniano poziom zakłócenia (blok \texttt{Gain}) dla przepływności 80 i 200 kb/s. Wyniki przepisano z karty pomiarowej do pliku CSV. Obliczenia, tabelę i wykresy wygenerowano skryptem Python (NumPy, Matplotlib), porządkując pomiary według SIR. FER oznacza tutaj udział ramek, których odbiornik nie był w stanie zsynchronizować, zgodnie z poleceniem w instrukcji.
+\begin{table}[H]\centering\small
+\caption{Bitowa i ramkowa stopa błędu w funkcji SIR.}\label{tab:berfer}
+\begin{tabular}{rrrrrr}
+\toprule
+Gain & SIR [dB] & \multicolumn{2}{c}{BER} & \multicolumn{2}{c}{FER}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+ & & 80 kb/s & 200 kb/s & 80 kb/s & 200 kb/s\\
+\midrule
+\input{wykresy/tab_ber_fer.tex}
+\bottomrule
+\end{tabular}
+\par\footnotesize $^*$ Odczyty z ręcznie zapisanej tabeli do potwierdzenia przed oddaniem.
+\end{table}
+Wymagana skala podwójnie logarytmiczna oznacza użycie liniowego stosunku mocy $SIR=10^{SIR_{\mathrm{dB}}/10}$ na osi logarytmicznej. Przykładowo $-7{,}964\dB$ odpowiada SIR około $\sirExample$. Punkt FER=0 pozostawiono w tabeli, ale nie naniesiono go na oś logarytmiczną.
+\begin{figure}[H]\centering
+\captionsetup{name=Rysunek}
+\includegraphics[width=0.98\linewidth]{wykresy/ber_fer.pdf}
+\caption{BER i FER w funkcji SIR w skali podwójnie logarytmicznej; zero FER pominięto.}\label{fig:berfer}
+\end{figure}
+Wraz ze wzrostem SIR obie stopy błędu na ogół maleją. Przy 80 kb/s uzyskano niższe wartości niż przy 200 kb/s. Dla tej samej szybkości czipowej i modulacji:
+\[
+ \frac{SF_{80}}{SF_{200}}=\frac{200}{80}=2{,}5,\quad
+ \Delta G_p=10\log_{10}(2{,}5)\approx\deltaGp\dB.
+\]
+Z zależności wykładowej \cite{wyklad}
+\[
+ \left(\frac{E_b}{I_0}\right)_{\rm dB}=
+ \left(\frac{E_c}{I_0}\right)_{\rm dB}+10\log_{10}(G_p)
+\]
+wynika większa odporność transmisji wolniejszej (przy tej samej modulacji różnica zysku dla obu przepływności pozostaje taka sama). Przy SIR $-7{,}964\dB$ BER wynosi odpowiednio 0,059 i 0,140. Nieznana liczba badanych ramek nie pozwala interpretować FER=0 jako dowodu zerowego prawdopodobieństwa błędu. Nie utożsamiamy bez dodatkowych założeń zmierzonego SIR z $E_c/I_0$.
+
+\pytania
+\textbf{Q3.1.} W rzeczywistym systemie CDMA można zmniejszać przepływność i zwiększać SF, aby zachować wymaganą jakość przy silniejszych zakłóceniach. Podobny efekt uzyskuje się przy szumie szerokopasmowym, gdyż przy stałej mocy i mniejszej szybkości danych wzrasta energia przypadająca na bit.
+
+\textbf{Q3.2.} Przy zwiększonym obciążeniu systemu należy kontrolować moc nadawania użytkowników (ograniczenie efektu bliski--daleki) oraz, w razie potrzeby, obniżyć szybkość danych i zwiększyć SF. Samo zwiększanie mocy wszystkich użytkowników zwiększa też interferencje.
+
+\section{Badanie właściwości systemu CDMA}
+\subsection{Widma i konstelacje sygnałów (4.1)}
+\pojedynczy{4_1_po_lewej_nadajnik1_po_prawej_ndajnik2}{fig:41tx}{Widma i konstelacje nadajnika 1 (lewa strona) oraz 2 (prawa strona).}
+W modelu \texttt{zad4.slx} oba nadajniki wykorzystują to samo pasmo. Na widmach widać podobne położenia grup składowych, a na konstelacjach charakterystyczne punkty i trajektorie QPSK. Obecność punktów pomiędzy położeniami idealnymi może wynikać z obserwacji próbek w chwilach innych niż chwile decyzji.
+\pojedynczy{4_1_po_lewej_przed_skupieniem_po_prawej_po}{fig:41rx}{Sygnał odbierany przed skupieniem (lewa strona) i po skupieniu (prawa strona).}
+Przed skupieniem obserwujemy sumę sygnałów użytkowników i rozmytą konstelację. Po wymnożeniu przez kod odbiornika rośnie udział składowej użytecznej, ale widmo nadal zawiera składniki szerokopasmowe pochodzące od drugiego użytkownika. Sam obraz na pośrednim etapie przetwarzania nie potwierdza jeszcze poprawnego odczytu bitów.
+
+\subsection{Opóźnienie kodu nadajnika 2 (4.2)}
+\pojedynczy{4_2_PO_OPOZNIENIU}{fig:42delay}{Widma i konstelacje po wprowadzeniu opóźnienia kodu w nadajniku 2.}
+\begin{figure}[H]\centering
+\includegraphics[width=0.34\linewidth,height=48mm,keepaspectratio]{LABT5/4_2_QPSK.png}
+\caption{Konstelacja QPSK zarejestrowana w zadaniu 4.2.}\label{fig:42qpsk}
+\end{figure}
+Na schemacie widoczny jest blok opóźniający $z^{-2}$. Przesunięcie kodu niszczy warunek wzajemnej ortogonalności ciągów Walsha i może powodować interferencję między użytkownikami. Na zrzucie konstelacji QPSK widoczne są cztery grupy, ale każda dzieli się na kilka skupisk. Oznacza to pogorszenie jakości sygnału, niekoniecznie wystąpienie błędów decyzji. Brak zapisu BER lub porównania odebranych danych nie pozwala stwierdzić, czy faktycznie wystąpiły błędy.
+
+\pytania
+\textbf{Q4.1.} Kody powinny mieć małą korelację wzajemną, wyraźne maksimum autokorelacji i wystarczającą liczbę dostępnych sekwencji. Przykłady:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Walsh (np. IS-95, UMTS/OVSF jako rozszerzenie kodów ortogonalnych): zerowa korelacja wzajemna przy synchronizacji; wrażliwość na przesunięcie.
+\item Gold (np. GPS C/A): duża rodzina ciągów pseudolosowych z ograniczoną korelacją wzajemną przy przesunięciach; nie są idealnie ortogonalne.
+\item M-ciągi (np. sekwencje PN w IS-95): długość $2^m-1$, korzystna autokorelacja okresowa; korelacja wzajemna zależy od wybranej pary.
+\end{itemize}
+
+\section{Badanie systemu CDMA opartego na ADALM-PLUTO}
+\subsection{Rejestracja i odbiór sygnału (5.1--5.2)}
+W instrukcji przewidziano zapis 15 s sygnału radiowego w modelu \texttt{zad5\_tx.slx} i analizę w \texttt{zad5\_rx.slx}. Zrzuty odbiornika pokazują ustawiony czas 15 s i końcowy czas około 14,839 s. Pliku z próbkami nie ma w udostępnionych materiałach, więc nie weryfikowano długości samej rejestracji.
+\pojedynczy{5_2_blizej2}{fig:52model}{Schemat odbiornika i konstelacje na wcześniejszych etapach przetwarzania.}
+Kolejne etapy przetwarzania w modelu:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item \texttt{Baseband File Reader} i filtr \texttt{Square root}: odczyt próbek i filtracja dopasowana.
+\item \texttt{Coarse Frequency Compensation}: wstępna korekcja odstrojenia częstotliwości; \texttt{Symbol Synchronizer}: synchronizacja chwil próbkowania czipów.
+\item \texttt{Carrier Synchronizer}: dokładna korekcja częstotliwości i fazy nośnej.
+\item \texttt{despreading}: mnożenie przez lokalny kod Walsha i sumowanie próbek; \texttt{find\_preamble}, \texttt{get\_frame}: wyszukiwanie preambuły i wydzielenie ramki.
+\item \texttt{Phase Offset Detection}, \texttt{Complex Phase Shift}: oszacowanie i kompensacja pozostałego błędu fazy; demodulacja QPSK oraz konwersja bitów na znaki ASCII.
+\end{enumerate}
+\pojedynczy{5_2_blizej}{fig:52iq}{Konstelacje na kolejnych wyjściach toru odbiorczego.}
+Na wejściu odbiornika widoczna jest niewielka chmura próbek; po wstępnej kompensacji częstotliwości (Diagram8 na zdj.~\ref{fig:52model}) punkty nadal tworzą obszar blisko środka. Diagram9 (za synchronizatorem symbolowym, przed synchronizatorem nośnej) pokazuje pierścień, typowy dla obracającej się fazy; Diagram1 (za synchronizatorem nośnej) -- cztery skupiska QPSK. Za układem skupiającym (Diagram2) widoczne są skupiska o różnych modułach, m.in. dla pośrednich położeń kodu i okien sumowania; bez kodu modelu nie można przypisać każdego z nich konkretnej przyczynie. Diagram3 pokazuje punkt blisko zera, dlatego nie stanowi samodzielnego potwierdzenia poprawnej detekcji. Na pełnym zrzucie \texttt{5\_2\_wszytko.png} widoczny jest jednak tekst ASCII zaczynający się od \texttt{Lorem ipsum}, co wskazuje na odzyskanie danych w wariancie podstawowym.
+
+\subsection{Wpływ wyłączenia bloków (5.2a--b)}
+\pojedynczy{5_2_comment_a}{fig:52a}{Wariant A: wyłączona wstępna kompensacja częstotliwości.}
+Po wyłączeniu \texttt{Coarse Frequency Compensation} synchronizator nośnej nadal formuje cztery skupiska. Zrzut nie pokazuje odzyskanego tekstu ani liczby poprawnych ramek, dlatego nie można jednoznacznie potwierdzić poprawnego odbioru danych.
+
+\pojedynczy{5_2_comment_b}{fig:52b}{Zapisany wariant B: wyłączony synchronizator symbolowy.}
+W zapisanym wariancie B wyłączony jest \texttt{Symbol Synchronizer}, a nie wymagany w instrukcji \texttt{Carrier Synchronizer}. Symulacja zatrzymuje się w chwili $T=0$ z błędem rozmiaru tablicy w bloku MATLAB Function (limit 2100, rozmiar 4064). Podobnie w zapisanym wariancie A+B wyłączone są kompensator częstotliwości i synchronizator symbolowy, a zrzut ma $T=0$. Nie są to wyniki pomiaru wymaganego wariantu B.
+
+\textcolor{uwaga}{\textbf{Do uzupełnienia:}} uruchomić model z włączonym \texttt{Symbol Synchronizer} i wyłączonym wyłącznie \texttt{Carrier Synchronizer}, zapisać konstelacje oraz informację o poprawności odbioru ASCII. Teoretycznie brak dokładnej synchronizacji nośnej może powodować obrót konstelacji i błędy; skuteczność pozostałej korekcji zależy od rzeczywistego odstrojenia.
+
+\pytania
+\textbf{Q5.1.} W rzeczywistym łączu potrzebne są m.in. filtracja dopasowana, kompensacja odstrojenia częstotliwości, synchronizacja próbkowania i kodu, synchronizacja nośnej, wykrycie ramki oraz korekcja fazy. Uproszczony model zakłada zgodne czasy i fazy kodów oraz idealną synchronizację nadajnika i odbiornika; pomija część niedoskonałości toru radiowego.
+
+\textbf{Q5.2.} Synchronizacja nośnej QPSK może pozostawiać niejednoznaczność fazy o wielokrotność $\pi/2$; dodatkowo po skupieniu może pozostać obrót konstelacji. Znana preambuła umożliwia oszacowanie przesunięcia:
+\[
+ \widehat\varphi=\arg\left(\sum_n r_n p_n^*\right),\qquad
+ r'_n=r_n e^{-j\widehat\varphi},
+\]
+gdzie $p_n$ oznacza symbol referencyjny. Po korekcji można prawidłowo przypisać symbole do bitów.
+
+\section*{Wnioski końcowe}
+\addcontentsline{toc}{section}{Wnioski końcowe}
+Zwiększenie szybkości czipowej trzykrotnie poszerzyło główny listek widma DSSS, a właściwa synchronizacja kodu umożliwiła jego skupienie. Dla ciągu Walsha zaobserwowano większe lokalne maksima widma niż dla ciągu Golda. Przy 80 kb/s otrzymano niższe BER i FER niż przy 200 kb/s, zgodnie z różnicą zysku rozpraszania około 4 dB. Przesunięcie kodów pogarsza ich ortogonalność. W rzeczywistym odbiorniku niezbędne jest zapewnienie synchronizacji częstotliwości, czasu, kodu i fazy; brak poprawnego wariantu pomiarowego 5.2b ogranicza weryfikację wpływu synchronizatora nośnej.
+
+\begin{thebibliography}{9}
+\bibitem{instrukcja} PTB, T5: Badanie sygnałów CDMA, wykaz zadań v1.5.0, karta laboratoryjna.
+\bibitem{wyklad} PTB, Transmisja z rozproszonym widmem, materiały wykładowe 26Z, slajdy 15--20.
+\end{thebibliography}
+\end{document}
