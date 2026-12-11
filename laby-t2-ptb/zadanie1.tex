@@ -1,0 +1,199 @@
+% Autor: Kacper Grębosz. Numery w nawiasach odpowiadają karcie T2.
+\section{Charakterystyki kanału i pomiary widmowe}
+\subsection{Wpływ mocy nadawania na przebieg transmitancji (1.1 A)}
+W warunkach NLOS, czyli przy przesłoniętej drodze bezpośredniej, zmierzono
+moduł $S_{21}$ toru z antenami. Przemiatanie wykonano w zakresie od
+$100\kHz$ do $4{,}5\GHz$, przy maksymalnej liczbie punktów pomiarowych
+dostępnej w analizatorze. Ustawiono szerokość filtru pośredniej
+częstotliwości $10\kHz$ i skalę $10\dB$ na działkę. Pola \texttt{Pwr} pokazują
+nastawy źródła VNA $0\dBm$ oraz $-20\dBm$
+(zdjęcia~\ref{fig:1a0} i~\ref{fig:1a20}).
+Nastawa $-20\dBm$ odpowiada odręcznej poprawce na wykazie zadań.
+
+\para{PTB_T2/VNA/1_1_A_0dBm.jpeg}{fig:1a0}{Transmitancja w warunkach NLOS przy nastawie VNA $0\dBm$.}%
+     {PTB_T2/VNA/1_1_A_-20dBm.jpeg}{fig:1a20}{Transmitancja w warunkach NLOS przy nastawie VNA $-20\dBm$.}
+
+Moc źródła zmniejszono stukrotnie ($20\dB$). Przy obu nastawach widać
+podobny ogólny kształt charakterystyki, lecz przy $-20\dBm$ ślad silniej
+fluktuuje, szczególnie powyżej około $3{,}7\GHz$, gdzie poziom transmisji
+jest niski. W liniowym torze $S_{21}$ jest stosunkiem amplitud, więc sama
+zmiana mocy źródła nie przesuwa charakterystyki o $20\dB$. Słabszy sygnał
+na wejściu odbiornika VNA ma mniejszy odstęp od szumu. Dlatego przy
+$-20\dBm$ głębokość i położenie wąskich minimów są mniej wiarygodne.
+
+\Needspace{113mm}
+\subsection{Transmitancja w warunkach LOS i NLOS (1.1 B)}
+W ustawieniu LOS anteny miały widoczność bezpośrednią. W NLOS
+przesłonięto drogę bezpośrednią. W obu ustawieniach VNA przemiatał
+pasmo od $2{,}8\GHz$ do
+$4{,}5\GHz$ przy nastawie $0\dBm$ i szerokości filtru $10\kHz$
+(zdjęcia~\ref{fig:1bLOS} i~\ref{fig:1bNLOS}). Poziomy
+$\sdb=20\log_{10}|S_{21}|$ oszacowano graficznie z siatki o kroku
+$10\dB$. Rozpiętość obliczono ze wzoru
+$\Delta S=S_{\max}-S_{\min}$.
+
+\para{PTB_T2/VNA/1_1_B_LOS.jpeg}{fig:1bLOS}{Transmitancja przy widoczności bezpośredniej anten (LOS).}%
+     {PTB_T2/VNA/1_1_B_NLOS.jpeg}{fig:1bNLOS}{Transmitancja przy przesłoniętej drodze bezpośredniej (NLOS).}
+
+\begin{table}[H]
+  \centering
+  \caption{Ekstrema i rozpiętość poziomu $\sdb$ w paśmie od $2{,}8\GHz$ do $4{,}5\GHz$.}
+  \label{tab:t2-s21}
+  \begin{tabular}{lccc}
+    \toprule
+    Warunki & $S_{\min}$ [dB] & $S_{\max}$ [dB] & $\Delta S$ [dB] \\
+    \midrule
+    LOS  & $\leq -90$ & $\approx -44$ & co najmniej ok. 46 \\
+    NLOS & $\leq -90$ & $\approx -46$ & co najmniej ok. 44 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Najgłębsze widoczne zaniki sięgają dolnej krawędzi skali ($-90\dB$)
+w pobliżu $3{,}06\GHz$ dla LOS i $3{,}68\GHz$ dla NLOS. Stąd otrzymano
+dolne granice rozpiętości: $(-44)-(-90)=46\dB$ oraz
+$(-46)-(-90)=44\dB$. Z głębokości widocznych na ekranach nie można
+ustalić, który przebieg ma większą rzeczywistą rozpiętość.
+
+Zaniki wystąpiły także w LOS. Na składową bezpośrednią nakładały się
+składowe odbite, a w NLOS w odbiorze udział mogły mieć również fale
+ugięte na przeszkodach. Różnice dróg powodują zależne od częstotliwości
+przesunięcia fazowe. Gdy składowe o zbliżonych amplitudach docierają
+w przeciwfazie, powstaje lokalne minimum transmitancji \cite{instrukcja}.
+
+\Needspace{103mm}
+\subsection{Sygnały wąsko- i szerokopasmowe (1.2 A)}
+W obu pomiarach częstotliwość środkowa analizatora widma wynosiła
+$f_c=1{,}5\GHz$. Na karcie pomiarowej zapisano moc generatora
+$P_{\mathrm{TX}}=6\dBm$, przebieg modulujący trójkątny
+o częstotliwości $f_m=0{,}5\kHz$ oraz dewiacje $\Delta f=80\kHz$
+i $9\MHz$.
+
+\para{PTB_T2/Analizator_widma/4105_772.JPG}{fig:t2-fm-narrow}{Węższe widmo FM. Zakres analizy $2\MHz$.}%
+     {PTB_T2/Analizator_widma/4105_773.JPG}{fig:t2-fm-wide}{Szersze widmo FM. Zakres analizy $35\MHz$.}
+
+Z reguły Carsona otrzymano orientacyjne szerokości pasma
+\begin{align*}
+  B_{\mathrm{C},1} &\approx 2(\Delta f_1+f_m)
+    =2(80+0{,}5)\,\mathrm{kHz}=161\kHz,\\
+  B_{\mathrm{C},2} &\approx 2(\Delta f_2+f_m)
+    =2(9000+0{,}5)\,\mathrm{kHz}=18{,}001\MHz.
+\end{align*}
+Z siatki oszacowano szerokości śladów na około $0{,}2\MHz$ i
+$18\MHz$, co pozwala przypisać zdjęcia~\ref{fig:t2-fm-narrow}
+i~\ref{fig:t2-fm-wide} odpowiednio do dewiacji $80\kHz$ i $9\MHz$.
+Przy $\mathrm{RBW}=\mathrm{VBW}=30\kHz$ analizator nie rozdziela
+prążków odległych o $0{,}5\kHz$ i rozmywa krawędzie węższego widma.
+
+Żółty ślad (\texttt{1V A}) pokazuje widmo z detektora uśredniającego,
+zatrzymane w trybie \textit{View}. Zielony (\texttt{2M P}) pokazuje
+maksima z kolejnych przemiatań dla każdej częstotliwości,
+zebrane z detektorem szczytowym w trybie \textit{Max Hold}
+\cite{keysight}. Różne tryby i detektory ograniczają porównanie
+poziomów tych śladów.
+
+Marker \texttt{M1} na żółtym śladzie przy $1{,}5\GHz$ wskazał
+$-33{,}36\dBm$ i $-50{,}16\dBm$. Różnica $16{,}80\dB$ dotyczy
+poziomu w paśmie RBW wokół markera. Wykaz zadań sugeruje pomiar
+\textit{Channel Power}, który obejmuje moc w całym kanale.
+
+Zrzuty pozwalają porównać widma dla dwóch dewiacji FM.
+Zapis pomiaru nie pozwala przypisać położeń anteny do śladów.
+
+\Needspace{94mm}
+\subsection{Moc odbierana w funkcji odległości (1.2 B)}
+Zgodnie z wykazem pomiar wykonano przy $1{,}5\GHz$ bez modulacji.
+Cztery pary odległości i poziomu odczytano z wykazu zadań
+(tabela~\ref{tab:t2-odleglosc}). Dla mocy w jednostkach liniowych
+przyjęto model $P_{\mathrm{RX}}\propto d^{-n}$. W skali logarytmicznej
+ma on postać
+\[
+  x_i=\log_{10}(d_i/d_0),\qquad
+  \widehat P_i=P_0+ax_i,\qquad d_0=1\,\mathrm{m},
+\]
+gdzie $\widehat P_i$ oraz $P_0$ podano w dBm. Metodą najmniejszych
+kwadratów otrzymano
+\begin{align*}
+  a&=\frac{\sum_i(x_i-\bar x)(P_i-\bar P)}{\sum_i(x_i-\bar x)^2}
+     =-14{,}8278\dB/\text{dekadę},\\
+  P_0&=\bar P-a\bar x=-38{,}9657\dBm,\qquad
+  n=-a/10=1{,}4828,\\
+  R^2&=1-\frac{\sum_i(P_i-\widehat P_i)^2}{\sum_i(P_i-\bar P)^2}
+     \approx1-\frac{31{,}995}{62{,}75}=0{,}4901.
+\end{align*}
+Na przykład dla $d=1{,}316\,\mathrm{m}$ model daje
+$\widehat P=-38{,}9657-14{,}8278\log_{10}(1{,}316)=-40{,}734\dBm$.
+
+\begin{table}[H]
+  \centering
+  \caption{Moc odbierana w funkcji odległości i reszty dopasowania (1.2 B).}
+  \label{tab:t2-odleglosc}
+  \begin{tabular}{rrrr}
+    \toprule
+    $d$ [m] & $P_i$ [dBm] & $\widehat P_i$ [dBm] & $P_i-\widehat P_i$ [dB] \\
+    \midrule
+    1,316 & $-42$ & $-40{,}734$ & $-1{,}266$ \\
+    2,140 & $-40$ & $-43{,}865$ & $+3{,}865$ \\
+    3,096 & $-50$ & $-46{,}243$ & $-3{,}757$ \\
+    4,168 & $-47$ & $-48{,}158$ & $+1{,}158$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\wykres{wykresy/moc_odleglosc.pdf}{fig:t2-moc-odleglosc}{Moc odbierana w funkcji odległości. Porównanie dopasowania z modelem wolnej przestrzeni.}
+
+Dla wolnej przestrzeni przyjęto $n=2$ (nachylenie $-20\dB$ na dekadę)
+i dopasowano tylko poziom odniesienia $P_0=-36{,}9480\dBm$
+(rys.~\ref{fig:t2-moc-odleglosc}). Zmierzone poziomy zmieniają się
+niemonotonicznie. Może to wynikać z interferencji składowych
+wielodrogowych. Dopasowanie wyjaśnia około $49\%$ zmienności poziomów
+w dBm, a największe reszty sięgają około $4\dB$. Przy czterech pomiarach
+otrzymane $n$ służy do orientacyjnego opisu tej serii.
+
+\Needspace{101mm}
+\subsection{Parametry sygnału testowego UWB (2.1)}
+Wykaz zadań przewiduje rozstaw anten około $1{,}5\,\mathrm{m}$.
+Na oscylogramie impulsu testowego (zdjęcie~\ref{fig:t2-uwb-impuls})
+wyświetlono napięcie międzyszczytowe \texttt{PkPk} $156{,}1638\mV$,
+podstawę czasu $500\,\mathrm{ps/dz}$ i skalę napięciową
+$20\,\mathrm{mV/dz}$.
+
+\oscyloskop[103mm]{230 0 240 45}{PTB_T2/UWB/2_1.jpg}{fig:t2-uwb-impuls}{Impuls testowy UWB i ustawienie kursorów w punkcie 2.1.}
+
+Kursory ustawiono na $t_1=5{,}29833\,\mu\mathrm{s}$ oraz
+$t_2=5{,}29897\,\mu\mathrm{s}$. Odczytany odstęp wyniósł
+$\Delta t=t_2-t_1=640\,\mathrm{ps}=0{,}64\ns$.
+Połowa maksymalnej obwiedni wypada około $40\mV$ od poziomu
+spoczynkowego. Z siatki zdjęcia oszacowano, że obwiednia przekracza
+ten poziom nieco przed $t_1$, a spada poniżej nieco po $t_2$.
+Przedział ten zajmuje około $1{,}4$--$1{,}5$ działki,
+czyli około $0{,}7\ns$.
+
+Trzy najwyższe dodatnie maksima głównej paczki zajmują około
+$0{,}72$ działki. Na tej podstawie okres oscylacji oszacowano na
+$T\approx(0{,}72\cdot500\,\mathrm{ps})/2\approx0{,}18\ns$,
+co odpowiada częstotliwości około $5{,}6\GHz$. Wskazanie
+$1/\Delta t$ na ekranie dotyczy odstępu kursorów.
+
+\Needspace{120mm}
+\subsection{Odpowiedź kanału radiowego (2.2)}
+Przy podstawie czasu $5\,\mathrm{ns/dz}$ widać dwie wyraźne paczki
+oscylacji (zdjęcie~\ref{fig:t2-uwb-echo}). Pierwszą, silniejszą,
+przyjęto jako impuls bezpośredni, a drugą jako składową opóźnioną.
+
+\oscyloskop[97mm]{230 0 230 0}{PTB_T2/UWB/2_2.png}{fig:t2-uwb-echo}{Przebieg z punktu 2.2 przy $5\,\mathrm{ns/dz}$. Czerwony kursor zaznacza pierwszą paczkę, a żółty drugą.}
+
+Orientacyjny odczyt odstępu między paczkami z kursorów wynosi
+$\Delta t\approx9{,}7\ns$.
+Dla propagacji w powietrzu szacowana różnica dróg wynosi
+\[
+  \Delta l=c\,\Delta t\approx
+    0{,}300\,\frac{\mathrm{m}}{\mathrm{ns}}\cdot9{,}7\ns\approx2{,}9\,\mathrm{m}.
+\]
+Podczas ćwiczenia porównano przebieg przed otwarciem okna
+i po jego otwarciu. Zaobserwowana zmiana przebiegu wskazuje,
+że opóźniona składowa pochodziła od odbicia od okna.
+
+Oscyloskop rejestruje splot sygnału testowego, odpowiedzi toru
+i odpowiedzi kanału. Wyznaczenie samej odpowiedzi kanału wymaga
+uwzględnienia impulsu odniesienia \cite{instrukcja}.

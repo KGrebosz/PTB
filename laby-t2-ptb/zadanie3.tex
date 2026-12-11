@@ -1,0 +1,234 @@
+% Autor: Igor Reszka. Numery w nawiasach odpowiadają karcie T2.
+\section{Propagacja impulsów UWB w obecności przeszkód}
+Impulsy UWB rejestrowano oscyloskopem próbkującym Tektronix TDS8200
+z uśrednianiem przebiegów. $U$ oznacza napięcie międzyszczytowe
+(\texttt{PkPk}) odczytane z bieżącego wskazania oscyloskopu.
+Tłumienie wyznaczono ze stosunku odczytów bez przeszkody ($U_0$)
+i z przeszkodą ($U_m$)
+\begin{equation}
+ L=20\log_{10}\frac{U_0}{U_m}.
+ \label{eq:t3-L}
+\end{equation}
+Przy podobnych kształtach przebiegu $L$ opisuje zmianę jego poziomu.
+Jeżeli kształt się zmienia, np. po przejściu przez beton lub przy
+pionowych szczelinach, wynik zależy także od tego, które oscylacje
+wyznaczają skrajne wartości. Przy stałej impedancji porównanie
+energii głównego impulsu wymagałoby całkowania kwadratu napięcia
+w oknach obejmujących tę samą część obu przebiegów.
+Opóźnienia oszacowano ze zdjęć, porównując okolice początku
+pierwszej paczki.
+
+\subsection{Propagacja przez materiały budowlane (2.3)}
+Dla próbki o grubości $l$ przyjęto, że odcinek o tej samej długości
+w powietrzu zastąpiono drogą na wprost przez materiał. Dla małych
+strat i $\mu_r\approx1$ prędkość fali można przybliżyć zależnością
+$v\approx c/\sqrt{\varepsilon_r}$ \cite{instrukcja}. Przy słabej
+dyspersji odczytane opóźnienie paczki daje oszacowanie $v$ i
+efektywnej przenikalności
+\begin{equation}
+ \Delta t=\frac{l}{v}-\frac{l}{c}
+ \;\Longrightarrow\;
+ v=\frac{l}{\Delta t+l/c},\qquad
+ \sqrt{\varepsilon_r}=\frac{c}{v}=1+\frac{c\,\Delta t}{l}.
+ \label{eq:t3-v}
+\end{equation}
+Grubości próbek odczytano z linijki na zdjęciach~\ref{fig:t3-psty}
+i~\ref{fig:t3-pbet}: płyta styropianowa ma $l\approx9{,}5\,\mathrm{cm}$,
+a blok betonu komórkowego $l\approx23{,}5\,\mathrm{cm}$ (niepewność odczytu
+około $\pm0{,}5\,\mathrm{cm}$).
+
+\para{PTB_T2/UWB/2_3_probka_styropian.jpg}{fig:t3-psty}{Płyta styropianowa, $l\approx9{,}5\,\mathrm{cm}$.}%
+     {PTB_T2/UWB/2_3_probka_beton.jpg}{fig:t3-pbet}{Blok betonu komórkowego, $l\approx23{,}5\,\mathrm{cm}$.}
+
+Oba pomiary wykonano przy $500\,\mathrm{ps/dz}$ i
+$20\mV/\mathrm{dz}$. W pomiarze ze styropianem kursory mają
+te same położenia co na zdjęciu odniesienia
+(\ref{fig:t3-sty0} i~\ref{fig:t3-sty}). Odczyt $600\,\mathrm{ps}$
+to ich odstęp na każdym z przebiegów. Na oscylogramach nie widać
+wyraźnego przesunięcia pierwszej paczki po wstawieniu styropianu.
+
+\para{PTB_T2/UWB/2_3_ref_styropian.jpg}{fig:t3-sty0}{Impuls odniesienia bez przeszkody, $U_0=110{,}06\mV$.}%
+     {PTB_T2/UWB/2_3_styropian.jpg}{fig:t3-sty}{Impuls po przejściu przez styropian, $U_m=93{,}35\mV$.}
+
+Dla betonu czerwony kursor $t_1=5{,}29786\,\mu\mathrm{s}$ na zdjęciu
+odniesienia~\ref{fig:t3-bet0} i żółty $t_2=5{,}29828\,\mu\mathrm{s}$
+na zdjęciu~\ref{fig:t3-bet} wskazują okolice początku pierwszej
+paczki w obu rejestracjach. Odczyt kursorów daje $\Delta t=420\,\mathrm{ps}$
+i dodatkową drogę elektryczną $c\,\Delta t\approx12{,}6\,\mathrm{cm}$.
+Na zdjęciach można ocenić przesunięcie paczki, a zmiana jej kształtu
+utrudnia wskazanie dokładnie odpowiadających sobie zboczy.
+
+\para{PTB_T2/UWB/2_3_ref_beton.jpg}{fig:t3-bet0}{Ponowny impuls odniesienia, $U_0=162{,}84\mV$.}%
+     {PTB_T2/UWB/2_3_beton.jpg}{fig:t3-bet}{Impuls po przejściu przez beton, $U_m=120{,}63\mV$, $\Delta t=420\,\mathrm{ps}$.}
+
+\begin{table}[H]
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Tłumienie według \texttt{PkPk} i oszacowanie opóźnienia dla próbek materiałów.}
+  \label{tab:t3-mat}
+  \begin{tabular}{@{}lrrrrrrrr@{}}
+    \toprule
+    Materiał & $l$ [cm] & $U_0$ [mV] & $U_m$ [mV] & $L$ [dB] & $L/l$ [dB/cm] & $\Delta t$ [ps] & $\varepsilon_r$ & $v/c$ \\
+    \midrule
+    Styropian & 9,5 & 110,06 & 93,35  & 1,43 & 0,15 & \textemdash & \textemdash & \textemdash \\
+    Beton     & 23,5 & 162,84 & 120,63 & 2,61 & 0,11 & 420   & 2,36 & 0,65 \\
+    \bottomrule
+  \end{tabular}\par
+  {\footnotesize Kreski oznaczają brak liczbowego oszacowania.}
+\end{table}
+
+Dla betonu z~\eqref{eq:t3-v} otrzymano
+$\sqrt{\varepsilon_r}=1+12{,}6\,\mathrm{cm}/23{,}5\,\mathrm{cm}\approx1{,}54$,
+czyli $\varepsilon_r\approx2{,}4$ i $v\approx0{,}65\,c\approx1{,}95\cdot10^8\,\mathrm{m/s}$.
+Zmiana przyjętej grubości o $\pm0{,}5\,\mathrm{cm}$ zmienia
+$\varepsilon_r$ o około $\pm0{,}04$, a zmiana odczytu opóźnienia
+o $\pm50\,\mathrm{ps}$ o około $\pm0{,}2$. Przesunięcie paczki
+pozwala oszacować dodatkowe opóźnienie względem przebiegu w powietrzu.
+Dyspersja i widoczna zmiana kształtu ograniczają dokładność odczytu.
+
+Iloraz $L/l$ (tabela~\ref{tab:t3-mat}) jest efektywnym tłumieniem
+danej próbki na jednostkę grubości i obejmuje wpływ jej obu
+powierzchni. Po przejściu przez beton główna paczka zajmuje
+większy przedział czasu (zdjęcia~\ref{fig:t3-bet0} i~\ref{fig:t3-bet}).
+
+\subsection{Dyfrakcja na krawędzi metalowej płyty (2.4)}
+Pomiary wykonano przy podstawie czasu $200\,\mathrm{ps/dz}$ i czułości
+$50\mV/\mathrm{dz}$, bez płyty, przy częściowym przesłonięciu
+toru i przy całkowitym zasłonięciu drogi bezpośredniej.
+Kursory ustawiono na
+$t_1=5{,}29792\,\mu\mathrm{s}$ i $t_2=5{,}29802\,\mu\mathrm{s}$
+($\Delta t=100\,\mathrm{ps}$) i nie przesuwano ich między pomiarami.
+
+\para{PTB_T2/UWB/2_4_bez_plyty.jpg}{fig:t3-d0}{Impuls bez płyty, $U_0=212{,}05\mV$.}%
+     {PTB_T2/UWB/2_4_plyta_czesciowo.jpg}{fig:t3-d1}{Płyta częściowo przesłaniająca tor, $U=247{,}32\mV$.}
+\pojedynczy{PTB_T2/UWB/2_4_plyta_cala.jpg}{fig:t3-d2}{Płyta całkowicie zasłaniająca drogę bezpośrednią, $U=81{,}82\mV$.}
+
+\begin{table}[H]
+  \centering
+  \caption{Napięcie międzyszczytowe i opóźnienie względem przebiegu bez płyty.}
+  \label{tab:t3-dyf}
+  \begin{tabular}{lccc}
+    \toprule
+    Położenie płyty & $U$ [mV] & $20\log_{10}(U/U_0)$ [dB] & Opóźnienie względem odniesienia \\
+    \midrule
+    Bez płyty         & 212,05 & 0     & odniesienie ($t_1$) \\
+    Częściowo         & 247,32 & $+1{,}34$ & przesunięcie niewidoczne \\
+    Całkowicie        & 81,82  & $-8{,}27$ & rzędu $0{,}1\ns$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Przy częściowym przesłonięciu \texttt{PkPk} wzrosło, a początek
+paczki pozostał w okolicy kursora $t_1$
+(zdjęcia~\ref{fig:t3-d0} i~\ref{fig:t3-d1}). Wzrost \texttt{PkPk}
+może wynikać z konstruktywnego sumowania składowych docierających
+różnymi drogami. Przy pełnym przesłonięciu
+paczka jest słabsza i ma inny kształt. Jej narastanie wypada około
+pół działki później (zdjęcie~\ref{fig:t3-d2}), stąd oszacowanie
+opóźnienia rzędu $0{,}1\ns$. Dokładniejszy odczyt utrudnia zmiana
+kształtu impulsu, a przypisanie efektu do konkretnego położenia
+krawędzi wymaga wymiarów stanowiska.
+
+\subsection{Amplituda impulsu w funkcji odległości (2.5)}
+Odległość między antenami zmieniano co $0{,}3\,\mathrm{m}$ w zakresie
+od $0{,}3$ do $2{,}1\,\mathrm{m}$ (podstawa czasu $500\,\mathrm{ps/dz}$,
+czułość $100\mV/\mathrm{dz}$). Do danych dopasowano model
+\begin{equation}
+ U(d)=A\,(d/d_0)^{-\alpha}
+ \;\Longleftrightarrow\;
+ \log_{10}(U/A)=-\alpha\log_{10}(d/d_0),\qquad d_0=1\,\mathrm{m},
+ \label{eq:t3-alpha}
+\end{equation}
+gdzie $A$ jest amplitudą modelową dla $d_0$. Użyto metody
+najmniejszych kwadratów w skali logarytmicznej
+(skrypt \texttt{python/analiza\_uwb.py}).
+
+\para{PTB_T2/UWB/2_5_030cm.jpg}{fig:t3-30}{Odległość $0{,}3\,\mathrm{m}$, $U=554{,}55\mV$.}%
+     {PTB_T2/UWB/2_5_060cm.jpg}{fig:t3-60}{Odległość $0{,}6\,\mathrm{m}$, $U=377{,}54\mV$.}
+\para{PTB_T2/UWB/2_5_090cm.jpg}{fig:t3-90}{Odległość $0{,}9\,\mathrm{m}$, $U=278{,}58\mV$.}%
+     {PTB_T2/UWB/2_5_120cm.jpg}{fig:t3-120}{Odległość $1{,}2\,\mathrm{m}$, $U=241{,}74\mV$.}
+\trzyzdjecia{PTB_T2/UWB/2_5_150cm.jpg}{fig:t3-150}{Odległość $1{,}5\,\mathrm{m}$, $U=195{,}76\mV$.}%
+     {PTB_T2/UWB/2_5_180cm.jpg}{fig:t3-180}{Odległość $1{,}8\,\mathrm{m}$, $U=170{,}07\mV$.}%
+     {PTB_T2/UWB/2_5_210cm.jpg}{fig:t3-210}{Odległość $2{,}1\,\mathrm{m}$, $U=141{,}55\mV$.}
+
+\begin{table}[H]
+  \centering
+  \caption{Amplituda impulsu w funkcji odległości anten.}
+  \label{tab:t3-odl}
+  \begin{tabular}{lccccccc}
+    \toprule
+    $d$ [m]  & 0,3 & 0,6 & 0,9 & 1,2 & 1,5 & 1,8 & 2,1 \\
+    $U$ [mV] & 554,55 & 377,54 & 278,58 & 241,74 & 195,76 & 170,07 & 141,55 \\
+    $U\cdot d$ [mV$\cdot$m] & 166,4 & 226,5 & 250,7 & 290,1 & 293,6 & 306,1 & 297,3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\wykres{wykresy/uwb_odleglosc.pdf}{fig:t3-odl}{Amplituda impulsu w funkcji odległości (skala logarytmiczna) z dopasowanym modelem i modelem $\alpha=1$.}
+
+Dopasowanie daje $\alpha=0{,}6881$ z błędem standardowym $0{,}0338$.
+Współczynnik $R^2=0{,}9881$ dotyczy regresji logarytmu amplitudy
+względem logarytmu odległości. Po pominięciu punktu $0{,}3\,\mathrm{m}$
+otrzymano $\alpha=0{,}7581$. Obie wartości są niższe od $\alpha=1$
+dla pola dalekiego w wolnej przestrzeni. Iloczyn $U\cdot d$ staje się
+w przybliżeniu stały od $1{,}2\,\mathrm{m}$ (tabela~\ref{tab:t3-odl}).
+Najbliższy punkt wyraźnie wpływa na wykładnik. Przy małym rozstawie
+założenie pola dalekiego może być niespełnione.
+
+\subsection{Transmisja przez metalową płytę ze szczelinami (2.6)}
+Między antenami umieszczano metalową płytę z równoległymi szczelinami,
+ustawioną kolejno szczelinami poziomo, pionowo i pod kątem $45^\circ$.
+Odniesieniem był impuls bez płyty (podstawa czasu $500\,\mathrm{ps/dz}$,
+czułość $100\mV/\mathrm{dz}$).
+
+Przebieg odniesienia bez płyty pokazano na zdjęciu~\ref{fig:t3-s0}.
+
+\para{PTB_T2/UWB/2_6_bez_plyty.jpg}{fig:t3-s0}{Przebieg odniesienia bez płyty, $U_0=428{,}45\mV$.}%
+     {PTB_T2/UWB/2_6_poziomo.jpg}{fig:t3-sp}{Szczeliny poziome, $U=309{,}21\mV$.}
+\para{PTB_T2/UWB/2_6_45.jpg}{fig:t3-s45}{Szczeliny pod kątem $45^\circ$, $U=183{,}28\mV$.}%
+     {PTB_T2/UWB/2_6_pionowo.jpg}{fig:t3-sv}{Szczeliny pionowe, $U=68{,}02\mV$.}
+
+\begin{table}[H]
+  \centering
+  \caption{Transmisja przez płytę ze szczelinami na podstawie \texttt{PkPk}.}
+  \label{tab:t3-szczel}
+  \begin{tabular}{lccc}
+    \toprule
+    Ustawienie szczelin & $U$ [mV] & $U/U_0$ & $L$ [dB] \\
+    \midrule
+    Bez płyty   & 428,45 & 1     & 0 \\
+    Poziomo     & 309,21 & 0,722 & 2,83 \\
+    $45^\circ$  & 183,28 & 0,428 & 7,38 \\
+    Pionowo     & 68,02  & 0,159 & 15,99 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Przy szczelinach poziomych główna paczka wyraźnie dominuje nad
+późniejszymi oscylacjami. Przy ustawieniu pod kątem $45^\circ$
+główna paczka jest słabsza, a późniejsze oscylacje są względem
+niej bardziej widoczne. Przy szczelinach pionowych widać słabe
+oscylacje, wśród których główną paczkę trudno wyodrębnić.
+
+Największe \texttt{PkPk} w pomiarze z płytą otrzymano dla szczelin
+poziomych (tabela~\ref{tab:t3-szczel}). Sugeruje to pionową polaryzację
+anten, jeśli płyta przepuszcza głównie składową pola prostopadłą do
+szczelin.
+
+\Needspace{47mm}
+Dla idealnego polaryzatora i zgodnie spolaryzowanych anten najpierw
+rzutuje się pole padające na kierunek przepuszczany przez płytę,
+a potem pole po przejściu przez płytę na polaryzację anteny odbiorczej.
+Obie projekcje dają czynnik $\cos45^\circ$. Względem ustawienia
+szczelin poziomych ($U_{\max}$) otrzymano
+\begin{align*}
+  \frac{U_{45}}{U_{\max}} &= \cos^2(45^\circ)=0{,}5,
+  & 20\log_{10}(0{,}5)&=-6{,}02\dB,\\
+  \left(\frac{U_{45}}{U_{\max}}\right)_{\mathrm{pom}} &=
+    \frac{183{,}28}{309{,}21}\approx0{,}593,
+  & 20\log_{10}\!\left(\frac{183{,}28}{309{,}21}\right)&=-4{,}54\dB.
+\end{align*}
+Zmierzony poziom przy $45^\circ$ jest o $1{,}48\dB$ wyższy
+od przewidywania idealnego modelu. Na zdjęciu~\ref{fig:t3-s45}
+widać też zmianę kształtu przebiegu względem ustawienia poziomego,
+więc porównanie \texttt{PkPk} tylko przybliża wpływ samej polaryzacji.

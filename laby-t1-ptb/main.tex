@@ -1,0 +1,368 @@
+% PTB T1 | Kompilacja: XeLaTeX, dwa przebiegi (Overleaf: Menu > Compiler).
+% Zrzuty: ss/PTB_T1_Generator/ oraz ss/PTB_T1_Analizator/. Brak pliku daje ramkę, nie błąd kompilacji.
+% Wyszukaj UZUPELNIJ oraz \brak przed oddaniem.
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\usepackage{babel}
+\babelprovide[main,import]{polish}
+\usepackage[margin=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array}
+\usepackage{xcolor,float,fancyhdr,hyperref,needspace}
+\usepackage[textfont=it,justification=centering]{caption}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,pdftitle={PTB T1 - sprawozdanie z ćwiczenia laboratoryjnego}}
+\definecolor{akcent}{HTML}{184D65}
+\definecolor{uwaga}{HTML}{975900}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily PTB / Laboratorium T1}
+\fancyhead[R]{\small\sffamily 5 listopada 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.2}
+\captionsetup{font=footnotesize,hypcap=false,singlelinecheck=true}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\captionsetup[figure]{name=Zdjęcie}
+\newcommand{\brak}{\textcolor{uwaga}{\textsf{[uzupełnij]}}}
+\newcommand{\doopisu}[1]{\par{\small\color{uwaga}\textsf{Do uzupełnienia: }#1}\par}
+\newcommand{\MHz}{\,\mathrm{MHz}}
+\newcommand{\kHz}{\,\mathrm{kHz}}
+\newcommand{\Mbps}{\,\mathrm{Mb/s}}
+\newcommand{\kbps}{\,\mathrm{kb/s}}
+\newcommand{\dB}{\,\mathrm{dB}}
+% Zmień wysokość obrazów, jeżeli napisy na ekranach są zbyt małe.
+\newcommand{\ekran}[2]{%
+  \centering
+  \IfFileExists{ss/#1}{%
+    \includegraphics[width=\linewidth,height=62mm,keepaspectratio]{ss/#1}\par
+  }{%
+    \fbox{\parbox[c][23mm][c]{0.93\linewidth}{\centering\small\sffamily
+    Miejsce na zrzut\\[2pt]\nolinkurl{ss/#1}}}\par
+  }%
+  \caption{#2}\label{photo:#1}}
+\newcommand{\para}[4]{%
+  \begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.485\linewidth}
+      \centering
+      \ekran{#1}{#2}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.485\linewidth}
+      \centering
+      \ekran{#3}{#4}
+    \end{minipage}
+  \end{figure}}
+\newcommand{\pojedynczy}[2]{%
+  \begin{figure}[H]
+    \centering
+    \ekran{#1}{#2}
+  \end{figure}}
+% Cztery widoki dla punktu 2; dla 256QAM pomijamy wektor zgodnie z kartą.
+\newcommand{\modulacja}[2]{\subsection{#1}
+\para{PTB_T1_Generator/02_#2_iq.png}{#1: przebiegi $I(t)$ i $Q(t)$, Rectangular.}
+{PTB_T1_Generator/02_#2_konstelacja.png}{#1: diagram konstelacji, Rectangular.}
+\para{PTB_T1_Generator/02_#2_wektor.png}{#1: wykres wektorowy, Rectangular.}
+{PTB_T1_Analizator/02_#2_widmo.png}{#1: widmo i wynik Occupied Bandwidth.}}
+
+\newcommand{\gimg}[2]{\pojedynczy{PTB_T1_Generator/SMBV20261105#1.png}{#2.}}
+\newcommand{\aimg}[2]{\pojedynczy{PTB_T1_Analizator/4105_#1.JPG}{#2.}}
+\newcommand{\gpair}[4]{\para{PTB_T1_Generator/SMBV20261105#1.png}{#2.}{PTB_T1_Generator/SMBV20261105#3.png}{#4.}}
+\newcommand{\apair}[4]{\para{PTB_T1_Analizator/4105_#1.JPG}{#2.}{PTB_T1_Analizator/4105_#3.JPG}{#4.}}
+
+\begin{document}
+\pagestyle{fancy}
+\thispagestyle{plain}
+\setcounter{page}{1}
+\begin{center}
+\includegraphics[width=24mm]{logo_pw.png}\par
+\vspace{3mm}
+{\fontsize{20}{24}\selectfont Sprawozdanie z ćwiczenia laboratoryjnego\par}
+\vspace{2mm}
+{\large\bfseries Badanie właściwości sygnałów\\z modulacjami cyfrowymi\par}
+\vspace{2mm}
+{\normalsize Podstawy transmisji bezprzewodowej -- ćwiczenie T1\par}
+\vspace{5mm}
+{\large Kacper Grębosz\hspace{15mm}Błażej Marczuk\par}
+\vspace{5mm}
+Data wykonania ćwiczenia: 05.11.2026\\[2pt]
+Data złożenia sprawozdania:\\[3mm]
+Wydział: WEiTI\\[2pt]
+Prowadzący: dr inż. Jacek Cichocki
+\end{center}
+\vspace{2mm}
+\setcounter{tocdepth}{2}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Karta zadań pomiarowych}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Karta zadań pomiarowych\par}
+\medskip
+\includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{karta/karta_1.jpg}
+\end{center}
+\clearpage
+\thispagestyle{plain}
+\begin{center}
+\includegraphics[width=\textwidth,height=0.95\textheight,keepaspectratio]{karta/karta_2.jpg}
+\end{center}
+\clearpage
+
+\textbf{Cel ćwiczenia.} Porównanie właściwości czasowych, widmowych i amplitudowych sygnałów z modulacjami cyfrowymi oraz zbadanie wpływu filtracji i kodowania.
+
+\textbf{Sposób opracowania wyników.} Przyporządkowanie do etapów ćwiczenia oparto na kolejności zapisów i treści ekranów. Nieczytelnych lub niezapisanych nastaw nie zastępowano wartościami teoretycznymi. Szerokość pasma odczytana z funkcji Occupied Bandwidth jest dalej oznaczana $B_{\mathrm{OBW}}$; zdjęcie~\ref{photo:PTB_T1_Analizator/4105_561.JPG} pokazuje metodę procentową i nastawę 99\%, lecz wcześniejsze zrzuty nie pokazują tej nastawy bezpośrednio.
+
+\section{Sygnał niemodulowany i harmoniczne}
+W generatorze ustawiono nośną $f_c=215\MHz$ i Level $=-5\,\mathrm{dBm}$ (zdjęcie~\ref{photo:PTB_T1_Generator/SMBV20261105000.png}). Widmo zmierzono w zakresie 200--1000 MHz, obejmującym czwartą harmoniczną; RBW i VBW wynosiły $30\kHz$, a tłumienie wejściowe analizatora $15\dB$.
+
+Dla harmonicznych $f_n=nf_c$ otrzymuje się $215$, $430$, $645$ i $860\MHz$. Moc odpowiadająca nastawie generatora wynosi
+\[
+P=10^{-5/10}\,\mathrm{mW}=0{,}3162\,\mathrm{mW}.
+\]
+Dla obciążenia $50\,\Omega$: $U_{\mathrm{RMS}}=\sqrt{PR}=0{,}1257\,\mathrm{V}$ oraz $\widehat U=0{,}1778\,\mathrm{V}$. Są to wartości obliczone z nastawy; poziom zmierzony na wejściu analizatora wynosił $-5{,}92\,\mathrm{dBm}$.
+\begin{center}\begin{tabular}{crrrr}\toprule
+$n$ & $nf_c$ [MHz] & Odczyt $f$ [MHz] & $L_n$ [dBm] & $L_n-L_1$ [dBc]\\\midrule
+1 & 215 & 215,6 & $-5{,}92$ & 0\\
+2 & 430 & 429,5 & $-51{,}50$ & $-45{,}58$\\
+3 & 645 & 645,2 & $-69{,}96$ & $-64{,}04$\\
+4 & 860 & -- & -- & --\\\bottomrule
+\end{tabular}\end{center}
+\gimg{000}{Ustawienie nośnej CW i poziomu generatora}
+\aimg{545}{Widmo CW i tabela znalezionych maksimów}
+Druga harmoniczna była o $45{,}58\dB$, a trzecia o $64{,}04\dB$ słabsza od nośnej. Różnice odczytanych częstotliwości względem $nf_c$ należy rozpatrywać z uwzględnieniem szerokiego zakresu analizy i dyskretyzacji osi częstotliwości. W tabeli maksimów nie ma osobnego odczytu składowej przy $860\MHz$, dlatego nie wyznaczono liczbowo poziomu czwartej harmonicznej. Nie utożsamiono z nią maksimum przy $840\MHz$ ani innych prążków z tabeli. Brak odczytu może wynikać ze słabego poziomu czwartej harmonicznej na tle szumów analizatora; jest to przypuszczenie, a nie potwierdzona przyczyna.
+
+\section{Podstawowe modulacje bez filtracji}
+Badano BPSK, QPSK, 16QAM i 256QAM, przy stałej zadanej przepływności $R_b=0{,}96\Mbps$, danych PRBS~9, Coding Off i Filter Rectangular. Dla $M$ stanów modulacji:
+\[
+N=\log_2M,\qquad R_s=\frac{R_b}{N},\qquad T_s=\frac{1}{R_s}.
+\]
+\begin{center}\begin{tabular}{lrrrr}\toprule
+Modulacja & $N$ [bit/symbol] & $R_s$ [ksym/s] & $T_s$ [$\mu$s] & $B_{\mathrm{OBW}}$ [MHz]\\\midrule
+BPSK & 1 & 960 & 1,042 & 4,500\\
+QPSK & 2 & 480 & 2,083 & 2,239\\
+16QAM & 4 & 240 & 4,167 & 1,119\\
+256QAM & 8 & 120 & 8,333 & 0,565\\\bottomrule
+\end{tabular}\end{center}
+Zestawienie pomiarów pokazuje, że przy stałej przepływności bitowej $R_b=0{,}96\Mbps$ wzrost liczby bitów na symbol zmniejsza szybkość symbolową i szerokość zajmowanego pasma. Dla BPSK zmierzono $B_{\mathrm{OBW}}=4{,}500\MHz$, a dla 256QAM $0{,}565\MHz$, co oznacza około $7{,}96$-krotne zmniejszenie pasma. Wyniki QPSK ($2{,}239\MHz$) i 16QAM ($1{,}119\MHz$) potwierdzają tę zależność.
+
+\subsection{PAPR i odwzorowania \texorpdfstring{$I/Q$}{I/Q}}
+Z odczytów generatora obliczono
+$\mathrm{PAPR}[\mathrm{dB}]=\mathrm{PEP}[\mathrm{dBm}]-\mathrm{Level}[\mathrm{dBm}]$.
+\begin{center}\begin{tabular}{lrrrr}\toprule
+Modulacja & Level [dBm] & PEP [dBm] & PAPR [dB] & Zdjęcia\\\midrule
+BPSK & $-5{,}00$ & $-4{,}73$ & 0,27 & \ref{photo:PTB_T1_Generator/SMBV20261105001.png}--\ref{photo:PTB_T1_Generator/SMBV20261105003.png}\\
+QPSK & $-5{,}00$ & $-4{,}73$ & 0,27 & \ref{photo:PTB_T1_Generator/SMBV20261105004.png}--\ref{photo:PTB_T1_Generator/SMBV20261105006.png}\\
+16QAM & $-5{,}00$ & $-2{,}19$ & 2,81 & \ref{photo:PTB_T1_Generator/SMBV20261105007.png}--\ref{photo:PTB_T1_Generator/SMBV20261105008.png}\\
+256QAM & $-5{,}00$ & $-0{,}52$ & 4,48 & \ref{photo:PTB_T1_Generator/SMBV20261105010.png}--\ref{photo:PTB_T1_Generator/SMBV20261105012.png}\\\bottomrule
+\end{tabular}\end{center}
+W idealnej BPSK i QPSK moduł symboli jest stały, więc odniesienie teoretyczne wynosi $0\dB$. Dla kwadratowej $M$-QAM o równoprawdopodobnych symbolach:
+\[
+\frac{P_{\max}}{P_{\mathrm{avg}}}=3\frac{\sqrt M-1}{\sqrt M+1},
+\]
+co daje $2{,}55\dB$ dla 16QAM i $4{,}23\dB$ dla 256QAM. Odczyty generatora są większe o około $0{,}25$--$0{,}27\dB$; odnoszą się do rzeczywiście generowanego przebiegu, a nie wyłącznie do mocy dyskretnych punktów idealnej konstelacji.
+
+\subsection{BPSK}
+\gpair{001}{BPSK: $I(t)$ i $Q(t)$}{002}{BPSK: konstelacja}
+\gimg{003}{BPSK: wykres wektorowy}
+\aimg{546}{BPSK: widmo i pasmo 4,500 MHz}
+W przebiegu $I(t)$ występują dwa poziomy, natomiast $Q(t)$ jest równe zeru. Konstelacja składa się z dwóch punktów na osi $I$, a przejścia na wykresie wektorowym biegną po tej osi.
+
+\subsection{QPSK}
+\gpair{004}{QPSK: wykres wektorowy}{005}{QPSK: konstelacja}
+\gimg{006}{QPSK: $I(t)$ i $Q(t)$}
+\aimg{547}{QPSK: widmo i pasmo 2,239 MHz}
+Obie składowe przyjmują po dwa poziomy, tworząc cztery kombinacje $I/Q$. Punkty konstelacji leżą w czterech ćwiartkach. Wykres wektorowy pokazuje także przejścia przez środek płaszczyzny $I/Q$.
+
+\subsection{16QAM}
+\gpair{007}{16QAM: $I(t)$ i $Q(t)$}{009}{16QAM: konstelacja}
+\gimg{008}{16QAM: wykres wektorowy}
+\aimg{549}{16QAM: pasmo 1,119 MHz, uśrednianie 5 widm}
+Na przebiegach $I(t)$ i $Q(t)$ widać zmiany składowych między dyskretnymi poziomami amplitudy. Każda składowa może przyjmować cztery poziomy, których kombinacje tworzą $4\cdot4=16$ stanów widocznych na diagramie konstelacji. Różne odległości punktów od początku układu oznaczają zmienną amplitudę i tłumaczą większy PAPR niż dla BPSK i QPSK.
+
+\subsection{256QAM}
+\gpair{010}{256QAM: konstelacja}{012}{256QAM: $I(t)$ i $Q(t)$}
+\aimg{550}{256QAM: widmo i pasmo 565 kHz}
+\Needspace{5\baselineskip}
+Każda składowa $I$ i $Q$ może przyjmować 16 poziomów, co daje $16^2=256$ stanów modulacji. Krótki zrzut przebiegów czasowych $I(t)$ i $Q(t)$ pokazuje tylko fragment sekwencji symboli, niekoniecznie wszystkie poziomy i ich kombinacje; pełny zbiór 256 stanów przedstawia diagram konstelacji. Przy stałym $R_b$ większa liczba bitów na symbol umożliwiła zmniejszenie $R_s$ i zajętego pasma. Względem BPSK zmierzone pasma są w proporcji około $7{,}96:3{,}96:1{,}98:1$, bliskiej przewidywanym $8:4:2:1$.
+
+Dla impulsów prostokątnych szerokość głównego listka między pierwszymi zerami wynosi $2R_s$, lecz listki boczne rozszerzają pasmo obejmujące określoną część mocy. Nie należy więc porównywać $B_{\mathrm{OBW}}$ bezpośrednio z $2R_s$ jako dwiema definicjami tego samego pasma.
+
+\section{Wpływ filtracji na sygnał 16QAM}
+Dla sygnału 16QAM ustawiono szybkość symbolową $R_s=240\,\mathrm{ksym/s}$. Zgodnie z poleceniem zastosowano filtr Root Cosine (RRC), zmieniając współczynnik roll-off $\alpha$ w zakresie $0{,}1$--$0{,}8$, a następnie filtr gaussowski. Wykonano pomiary szerokości pasma oraz zarejestrowano odwzorowania $I/Q$ i charakterystyki CCDF.
+
+\subsection{Szerokość pasma}
+Przewidywane pełne pasmo idealnego sygnału RRC opisuje zależność
+\[
+B_{\mathrm{RRC}}=(1+\alpha)R_s.
+\]
+Dla obowiązkowego $\alpha=0{,}22$ otrzymuje się $292{,}8\kHz$, a dla krańców zakresu z karty: $264\kHz$ ($\alpha=0{,}1$) i $432\kHz$ ($\alpha=0{,}8$). Jest to pasmo idealnego widma; pomiar OBW obejmujący np. 99\% mocy nie musi być mu równy.
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+Pomiar & $\alpha$ & $B_{\mathrm{OBW}}$ [kHz] & RBW/VBW [kHz] & Redukcja pasma\\\midrule
+Wstępny & -- & 282 & 30 / 30 & 3,97 razy\\
+\ref{photo:PTB_T1_Analizator/4105_552.JPG}, RRC-1 & 0,22 & 265 & 10 / 10 & 4,22 razy\\
+\ref{photo:PTB_T1_Analizator/4105_553.JPG}, RRC-2 & 0,8 & 360 & 10 / 10 & 3,11 razy\\
+\ref{photo:PTB_T1_Analizator/4105_554.JPG}, RRC-3 & 0,1 & 252 & 10 / 10 & 4,44 razy\\
+\ref{photo:PTB_T1_Analizator/4105_555.JPG}, RRC-4 & 0,5 & 308 & 10 / 10 & 3,63 razy\\\bottomrule
+\end{tabular}\end{center}
+W pomiarach ze zdjęć~\ref{photo:PTB_T1_Analizator/4105_552.JPG}--\ref{photo:PTB_T1_Analizator/4105_555.JPG} zastosowano Span $2\MHz$ i uśrednianie pięciu widm. Pomiar wstępny wykonano przy szerszym RBW; nie traktowano go jako dodatkowej, piątej potwierdzonej wartości $\alpha$.
+\apair{552}{RRC-1: pasmo 265 kHz}{553}{RRC-2: pasmo 360 kHz}
+\apair{554}{RRC-3: pasmo 252 kHz}{555}{RRC-4: pasmo 308 kHz}
+Filtracja RRC ograniczyła emisję pozapasmową i zmniejszyła pasmo z $1119\kHz$ do $252$--$360\kHz$. Widma mają wyraźniej ograniczone zbocza niż dla Rectangular. Dla kolejnych pomiarów zastosowano współczynniki $\alpha=0{,}22$, $0{,}8$, $0{,}1$ i $0{,}5$. Wzrost $\alpha$ zwiększa szerokość widma, jednak pasmo OBW, obejmujące określoną część mocy, nie musi być równe pełnemu pasmu idealnego sygnału RRC.
+
+\subsection{Odwzorowania i CCDF}
+\gpair{013}{16QAM, RRC -- zestaw 1: konstelacja}{014}{16QAM, RRC -- zestaw 1: wykres wektorowy}
+\gpair{015}{16QAM, RRC -- zestaw 1: przebiegi $I(t)$ i $Q(t)$}{016}{16QAM, RRC -- zestaw 1: rozkład CCDF}
+\gpair{018}{16QAM, RRC -- zestaw 2: konstelacja}{020}{16QAM, RRC -- zestaw 2: wykres wektorowy}
+\gpair{019}{16QAM, RRC -- zestaw 2: przebiegi $I(t)$ i $Q(t)$}{017}{16QAM, RRC -- zestaw 2: rozkład CCDF}
+\begin{center}\begin{tabular}{lrrr}\toprule
+Zestaw generatora & Level [dBm] & PEP [dBm] & PAPR [dB]\\\midrule
+Rectangular, \ref{photo:PTB_T1_Generator/SMBV20261105007.png}--\ref{photo:PTB_T1_Generator/SMBV20261105008.png} & $-5{,}00$ & $-2{,}19$ & 2,81\\
+RRC, \ref{photo:PTB_T1_Generator/SMBV20261105013.png}--\ref{photo:PTB_T1_Generator/SMBV20261105016.png} & $-5{,}00$ & $0{,}97$ & 5,97\\
+RRC, \ref{photo:PTB_T1_Generator/SMBV20261105018.png}--\ref{photo:PTB_T1_Generator/SMBV20261105017.png} & $-5{,}00$ & $0{,}53$ & 5,53\\\bottomrule
+\end{tabular}\end{center}
+Filtracja wygładza przebiegi $I/Q$ i trajektorie przejść. Punkty konstelacji nadal odpowiadają 16 stanom, lecz przebieg między chwilami symbolowymi może osiągać większą amplitudę. W obu zapisanych przypadkach PAPR wzrósł względem Rectangular, odpowiednio o $3{,}16\dB$ i $2{,}72\dB$.
+
+Funkcja CCDF przedstawia prawdopodobieństwo przekroczenia poziomu chwilowej mocy odniesionego do mocy średniej. Krzywe ze zdjęć~\ref{photo:PTB_T1_Generator/SMBV20261105016.png} i \ref{photo:PTB_T1_Generator/SMBV20261105017.png} kończą się w pobliżu 6 dB i 5,5 dB, co jest zgodne z PAPR z PEP--Level. Odczyt końca wykresu jest przybliżony; dokładniejsze wartości w tabeli pochodzą z pól generatora. Poziomu odczytanego przy ustalonym niezerowym prawdopodobieństwie nie utożsamiano z maksimum PAPR.
+
+\subsection{Zmiany poziomu w czasie}
+\aimg{556}{16QAM po filtracji: Zero Span i Pk-Pk Search}
+Dla pomiaru wymaganego w punkcie 3D karty ($\alpha=0{,}22$ według procedury) analizator pracował w Zero Span, przy $f_c=215\MHz$, RBW = VBW = $1\MHz$ i czasie obserwacji $3\mathrm{ms}$. Zdjęcie~\ref{photo:PTB_T1_Analizator/4105_556.JPG} pokazuje
+\[
+\Delta L_{\mathrm{pp}}=L_{\max}-L_{\min}=22{,}95\dB.
+\]
+Szerokie pasmo pomiarowe pozwalało obserwować obwiednię sygnału. Duża rozpiętość maksimum--minimum nie przeczy PAPR około 6 dB, ponieważ PAPR odnosi maksimum do \emph{średniej mocy}, a nie do minimum. Różnica czasu znaczników $-782{,}6\,\mu\mathrm{s}$ nie jest okresem symbolu.
+
+\subsection{Filtr gaussowski}
+Zgodnie z kolejnością wykonania punktowi 3E przypisano zdjęcia~\ref{photo:PTB_T1_Generator/SMBV20261105021.png}--\ref{photo:PTB_T1_Generator/SMBV20261105022.png} i \ref{photo:PTB_T1_Analizator/4105_557.JPG}. Nastawa parametru $BT$ jest zasłonięta; wartości przykładowej $0{,}4$ z karty nie uznano za potwierdzony odczyt.
+\gpair{021}{16QAM z filtrem Gaussa: konstelacja}{022}{16QAM z filtrem Gaussa: CCDF}
+\aimg{557}{Filtr Gaussa: pasmo 423 kHz}
+Odczytano PEP $=-0{,}01\,\mathrm{dBm}$ i Level $=-5{,}00\,\mathrm{dBm}$, zatem PAPR $=4{,}99\dB$. Pasmo wyniosło $423\kHz$, czyli około 2,65 razy mniej niż dla Rectangular, a więcej niż w zapisanych przypadkach RRC. PAPR był mniejszy niż w obu pokazanych zestawach RRC. Punkty konstelacji są odkształcone względem regularnej siatki, co wskazuje na wpływ kształtowania impulsów na wartości składowych w chwilach wizualizacji. Parametru $BT$ nie utożsamiano z $\alpha$ filtru RRC.
+
+\section{Wpływ kodowania na sygnał 16QAM}
+Zamiast losowych danych zastosowano zaznaczony na karcie powtarzany wzorzec 32-bitowy:
+\begin{center}\texttt{0111 0101 1000 0100 0001 1011 1111 0011}.\end{center}
+Badano Coding Off, Gray i Differential z RRC. Zgodnie z kolejnością zdjęciom~\ref{photo:PTB_T1_Analizator/4105_558.JPG}, \ref{photo:PTB_T1_Analizator/4105_559.JPG} i \ref{photo:PTB_T1_Analizator/4105_560.JPG} przypisano odpowiednio te trzy tryby. Wartości nastaw kodowania nie są pokazane wprost na tych ekranach.
+
+W 16QAM wzorzec zawiera osiem wejściowych symboli. Dla $R_b=960\kbps$:
+\[
+T_{\mathrm{pat}}=\frac{32}{960\cdot10^3}=33{,}333\,\mu\mathrm{s},\qquad
+\Delta f=\frac{1}{T_{\mathrm{pat}}}=30\kHz.
+\]
+\gpair{023}{Pattern: pierwsza zapisana konstelacja}{024}{Pattern: druga zapisana konstelacja}
+\gimg{025}{Pattern: trzecia zapisana konstelacja}
+\apair{558}{Pattern, Off według kolejności zapisów}{559}{Pattern, Gray według kolejności zapisów}
+\aimg{560}{Pattern, Differential według kolejności zapisów}
+Na zdjęciach~\ref{photo:PTB_T1_Generator/SMBV20261105023.png}--\ref{photo:PTB_T1_Generator/SMBV20261105024.png} widoczna jest tylko część stanów konstelacji 16QAM, natomiast zdjęcie~\ref{photo:PTB_T1_Generator/SMBV20261105025.png} pokazuje pełną siatkę $4\times4$. Dla krótkiego wzorca liczba odwiedzanych stanów zależy od przyporządkowania bitów do symboli; same ekrany nie potwierdzają nazwy trybu kodowania.
+
+Na zdjęciu~\ref{photo:PTB_T1_Analizator/4105_558.JPG} częstotliwości kolejnych prążków z tabeli maksimów obejmują $214{,}9703$, $214{,}9996$, $215{,}0301$, $215{,}0605$ i $215{,}0899\MHz$. Ich odstępy wynoszą $29{,}3$--$30{,}5\kHz$, co jest zgodne z obliczonymi $30\kHz$. Na zdjęciu~\ref{photo:PTB_T1_Analizator/4105_559.JPG} otrzymuje się podobną siatkę; kodowanie zmienia przede wszystkim poziomy poszczególnych składowych.
+
+Na zdjęciu~\ref{photo:PTB_T1_Analizator/4105_560.JPG} widoczna jest gęstsza struktura prążkowa. Kodowanie różnicowe ma pamięć poprzedniego stanu i może wydłużyć okres sygnału wyjściowego. Zrzut przedstawia węższy Span $100\kHz$ i RBW $1\kHz$, natomiast dla zdjęć~\ref{photo:PTB_T1_Analizator/4105_558.JPG}--\ref{photo:PTB_T1_Analizator/4105_559.JPG} było to odpowiednio $500\kHz$ i $3\kHz$. Nie należy zatem wyciągać wniosków wyłącznie z liczby prążków na całej szerokości ekranu. Z tabeli maksimów zdjęcia~\ref{photo:PTB_T1_Analizator/4105_560.JPG} można odczytać między innymi $214{,}973813$, $214{,}977509$ i $214{,}981422\MHz$, co daje odstępy $3{,}696\kHz$ i $3{,}913\kHz$. Są to odstępy wybranych sąsiednich maksimów, nie dowód na jednakowe odstępy wszystkich prążków. Różnica znaczników $37{,}609\kHz$ nie jest odstępem dwóch najbliższych prążków.
+
+W porównaniu z PRBS powtarzany krótki wzorzec wytwarza wyraźne dyskretne składowe. Off i Gray zmieniają odwzorowanie symboli, a kodowanie różnicowe może dodatkowo zmienić okres ich sekwencji.
+
+\section{Modulacje częstotliwościowe: MSK i GMSK}
+\textbf{Ustawienia rzeczywiste.} Na zdjęciach~\ref{photo:PTB_T1_Generator/SMBV20261105028.png} i \ref{photo:PTB_T1_Generator/SMBV20261105030.png} widoczne są: Modulation Type = MSK, Coding Off oraz Symbol Rate $=110{,}000\,\mathrm{ksym/s}$. Filtry Gauss (Pure) mają odpowiednio $BT=0{,}30$ i $BT=0{,}70$. Wymaganie karty wynosi $R_b=440\kbps$, natomiast dla binarnej MSK jeden symbol przenosi jeden bit [3,4], więc z widocznej nastawy wynika
+\[
+R_b=R_s=110\kbps,\qquad T_s=9{,}091\,\mu\mathrm{s}.
+\]
+Nie jest to $440\kbps$. Zależność zawierająca współczynnik cztery wiąże przepływność z \emph{dewiacją}, a nie z liczbą bitów w symbolu:
+\[
+\Delta F=\frac{R_b}{4}=27{,}5\kHz,\qquad f_1-f_0=55\kHz.
+\]
+\textbf{Odstępstwo od karty zadań.} W zadaniu 5 zamiast wymaganych $440\kbps$ ($440\,\mathrm{ksym/s}$) ustawiono $110\,\mathrm{ksym/s}$, co dla binarnej MSK/GMSK odpowiada $110\kbps$. Prowadzący zalecił opisanie odstępstwa; dalsze wyniki opracowano dla rzeczywiście zastosowanej przepływności. Nie zmieniano wartości zmierzonych ani nastaw widocznych na zdjęciach.
+
+\gpair{026}{MSK, pierwszy wariant: wykres wektorowy}{027}{Ten sam wariant: $I(t)$ i $Q(t)$}
+\gpair{028}{GMSK, $BT=0{,}30$: nastawy i $I/Q$}{029}{GMSK, $BT=0{,}30$: wykres wektorowy}
+\gpair{030}{GMSK, $BT=0{,}70$: nastawy i wykres wektorowy}{031}{GMSK, $BT=0{,}70$: $I(t)$ i $Q(t)$}
+Na zdjęciach~\ref{photo:PTB_T1_Generator/SMBV20261105026.png}--\ref{photo:PTB_T1_Generator/SMBV20261105031.png} PEP i Level są równe $-5{,}00\,\mathrm{dBm}$, zatem PAPR wynosi $0\dB$. Trajektorie leżą na okręgu; zmieniają się składowe $I/Q$, lecz $I^2+Q^2$ pozostaje w przybliżeniu stałe. Filtracja Gaussa wygładza zmiany częstotliwości, zachowując stałą obwiednię.
+
+\begin{center}\begin{tabular}{llrr}\toprule
+Zdjęcie & Przyporządkowanie według kolejności & $B_{\mathrm{OBW}}$ [kHz] & Span [MHz]\\\midrule
+\ref{photo:PTB_T1_Analizator/4105_561.JPG} & MSK, bez filtru Gaussa & 134 & 2\\
+\ref{photo:PTB_T1_Analizator/4105_562.JPG} & GMSK, $BT=0{,}3$ & 117 & 2\\
+\ref{photo:PTB_T1_Analizator/4105_563.JPG} & GMSK, $BT=0{,}3$, inny Span & 113,0 & 1\\
+\ref{photo:PTB_T1_Analizator/4105_564.JPG} & GMSK, $BT=0{,}7$ (notatki) & 243,4 & 1\\\bottomrule
+\end{tabular}\end{center}
+\apair{561}{MSK: pasmo 134 kHz}{562}{Po włączeniu Gaussa: pasmo 117 kHz}
+\apair{563}{GMSK, $BT=0{,}3$: pasmo 113,0 kHz}{564}{GMSK, $BT=0{,}7$ według notatek: pasmo 243,4 kHz}
+Włączeniu filtru towarzyszyło zmniejszenie zarejestrowanego pasma z $134$ do $117\kHz$. Odczyt $113\kHz$ uzyskano przy innym Span. Zapis $243{,}4\kHz$ odpowiada według notatek wariantowi $BT=0{,}7$, ale ma znacznie szersze widmo. Analizator nie pokazuje nastaw generatora, dlatego nie można stwierdzić, że różnica wynika wyłącznie ze zmiany $BT$ przy niezmienionym $R_s$.
+
+\section{Sygnał o zadanych parametrach}
+\textbf{Wymagania:} $R_b=6\Mbps$, $B<0{,}9\MHz$ i PAPR $<7\dB$.
+Na zdjęciu~\ref{photo:PTB_T1_Generator/SMBV20261105032.png} ustawiono 256QAM, Coding Off, $R_s=750\,\mathrm{ksym/s}$ i Root Cosine z $\alpha=0{,}20$. Zatem
+\[
+R_b=R_s\log_2 256=750\cdot8\kbps=6\Mbps,
+\qquad B_{\mathrm{RRC}}=(1+0{,}20)\cdot750\kHz=900\kHz.
+\]
+Wartość $900\kHz$ jest granicą pełnego idealnego widma RRC, natomiast zadany limit porównano z pomiarem Occupied Bandwidth, który wyniósł $815\kHz$ (zdjęcie~\ref{photo:PTB_T1_Analizator/4105_565.JPG}). Te dwie wartości nie mają identycznej definicji.
+\gimg{032}{256QAM: $750\,\mathrm{ksym/s}$, RRC $\alpha=0{,}20$, PEP i Level}
+\aimg{565}{Sygnał zadany: zmierzone pasmo 815 kHz}
+\begin{center}\begin{tabular}{lrrl}\toprule
+Parametr & Wymaganie & Wynik & Ocena\\\midrule
+$R_b$ [Mb/s] & 6 & 6 & spełnione\\
+$B_{\mathrm{OBW}}$ [MHz] & $<0{,}900$ & 0,815 & spełnione\\
+PAPR [dB] & $<7$ & 6,75 & spełnione\\\bottomrule
+\end{tabular}\end{center}
+Zapisany sygnał spełnia wymagania przy przyjęciu pomiarowej definicji pasma OBW. Zapas wynosi $85\kHz$ względem limitu pasma i $0{,}25\dB$ względem limitu PAPR. Nie zastąpiono rzeczywistej nastawy $\alpha=0{,}20$ wstępnie proponowaną wartością $0{,}10$.
+
+\section{Sygnały zgodne ze standardami GSM i GSM-EDGE}
+W generatorze wybrano profile standardowe. Zdjęcia~\ref{photo:PTB_T1_Generator/SMBV20261105033.png}--\ref{photo:PTB_T1_Generator/SMBV20261105034.png} przedstawiają GSM z MSK/GMSK, a zdjęcia~\ref{photo:PTB_T1_Generator/SMBV20261105035.png}--\ref{photo:PTB_T1_Generator/SMBV20261105036.png} -- profil GSM/EDGE z 8PSK. Odpowiadające kolejne zapisy widm przedstawiają zdjęcia~\ref{photo:PTB_T1_Analizator/4105_566.JPG} oraz \ref{photo:PTB_T1_Analizator/4105_568.JPG}.
+\gpair{033}{GSM: konstelacja}{034}{GSM: wykres wektorowy}
+\gpair{035}{GSM-EDGE: konstelacja}{036}{GSM-EDGE: wykres wektorowy}
+\apair{566}{GSM według kolejności zapisów: pasmo 250,0 kHz}{568}{GSM-EDGE według kolejności zapisów: pasmo 247,8 kHz}
+\begin{center}\begin{tabular}{lrrrr}\toprule
+Profil & Level [dBm] & PEP [dBm] & PAPR [dB] & $B_{\mathrm{OBW}}$ [kHz]\\\midrule
+GSM & $-5{,}00$ & $-5{,}00$ & 0,00 & 250,0\\
+GSM-EDGE & $-5{,}00$ & $-1{,}77$ & 3,23 & 247,8\\\bottomrule
+\end{tabular}\end{center}
+Dla GSM wykres wektorowy ma stały promień, zgodny ze stałą obwiednią. Dla EDGE widoczne są złożone trajektorie i zmiany modułu, zgodne z niezerowym PAPR. Liczby widocznych położeń fazy w obracanej konstelacji nie należy utożsamiać bezpośrednio z liczbą bitów na symbol. W zapisanych warunkach pasma obu profili były zbliżone; różniły się o $2{,}2\kHz$, co jest małą różnicą względem RBW $10\kHz$.
+
+\subsection{Pomiar ACPR}
+Na zdjęciu~\ref{photo:PTB_T1_Analizator/4105_569.JPG} ustawiono Main Channel BW $=200\kHz$, Adj Chn BW $=200\kHz$ i Adj Chn Space $=200\kHz$. Kanały sąsiednie mają środki przesunięte o $\pm200\kHz$ od środka głównego. Filtr ważenia RRC w pomiarze jest wyłączony. Przyjęto konwencję
+\[
+\mathrm{ACPR}_{\pm}=L_{\mathrm{adj},\pm}-L_{\mathrm{main}}.
+\]
+\begin{center}\small\begin{tabular}{llrrrrr}\toprule
+Zdjęcie & Profil (notatki) & $L_{\mathrm{main}}$ & $L_{\mathrm{adj}-}$ & $L_{\mathrm{adj}+}$ & ACPR$_-$ & ACPR$_+$\\
+ & & [dBm] & [dBm] & [dBm] & [dB] & [dB]\\\midrule
+\ref{photo:PTB_T1_Analizator/4105_569.JPG} & GSM-EDGE & $-6{,}17$ & $-22{,}32$ & $-22{,}78$ & $-16{,}15$ & $-16{,}61$\\
+\ref{photo:PTB_T1_Analizator/4105_570.JPG} & GSM & $-6{,}00$ & $-22{,}50$ & $-22{,}75$ & $-16{,}50$ & $-16{,}75$\\\bottomrule
+\end{tabular}\end{center}
+\apair{569}{ACPR: GSM-EDGE według notatek}{570}{ACPR: GSM według notatek}
+Przykładowo dla dolnego kanału ze zdjęcia~\ref{photo:PTB_T1_Analizator/4105_569.JPG}:
+$-22{,}32-(-6{,}17)=-16{,}15\dB$.
+Moc w każdym kanale sąsiednim była około 16--17 dB mniejsza niż w głównym. Notatki laboratoryjne przypisują zdjęcie~\ref{photo:PTB_T1_Analizator/4105_569.JPG} profilowi GSM-EDGE, a zdjęcie~\ref{photo:PTB_T1_Analizator/4105_570.JPG} profilowi GSM. Same ekrany nie pokazują nazw profili, więc przypisania wynikają z notatek, a niewielkie różnice ACPR nie są samodzielnym dowodem przewagi jednego standardu.
+
+\section{Sygnały odebrane za pomocą anteny}
+Analizator dostrojono do $937{,}2\MHz$. Dla widma ze zdjęcia~\ref{photo:PTB_T1_Analizator/4105_571.JPG} ustawiono Span $500\kHz$, RBW = VBW = $10\kHz$, tłumienie wejścia $10\dB$ i uśrednianie pięciu widm. Odczytano $B_{\mathrm{OBW}}=252{,}1\kHz$.
+\aimg{571}{Widmo sygnału odebranego anteną przy 937,2 MHz}
+\aimg{574}{Sygnał odebrany: Zero Span, okresowe struktury i Pk-Pk Search}
+W Zero Span (zdjęcie~\ref{photo:PTB_T1_Analizator/4105_574.JPG}) RBW = VBW = $300\kHz$, a czas obserwacji wynosił $4{,}620\mathrm{ms}$. Z Pk-Pk Search uzyskano
+\[
+\Delta L_{\mathrm{pp}}=36{,}01\dB.
+\]
+Na ekranie widać powtarzające się obniżenia poziomu, w przybliżeniu co $0{,}58\mathrm{ms}$, czyli około ośmiu szczelin w obserwowanym przedziale. Jest to zgodne ze strukturą TDMA GSM (szczelina około $0{,}577\mathrm{ms}$, ramka około $4{,}615\mathrm{ms}$) i lokalizacją sygnału w paśmie łącza w dół GSM~900. Wskazuje to na emisję zgodną ze strukturą GSM, ale sam pomiar widma i obwiedni nie potwierdza konkretnego operatora ani rodzaju danych. Odczyt $-482{,}1\,\mu\mathrm{s}$ dotyczy różnicy położeń znaczników maksimum i minimum, a nie pomiaru czasu szczeliny.
+
+\section*{Wnioski}
+\phantomsection\addcontentsline{toc}{section}{Wnioski}
+\begin{enumerate}
+\item Dla $R_b=0{,}96\Mbps$ większa wartościowość modulacji zmniejszała przepływność symbolową i pasmo. BPSK zajmowała $4{,}500\MHz$, a 256QAM $0{,}565\MHz$; stosunek pasm wyniósł około 7,96.
+\item Dla 16QAM filtracja RRC ograniczyła pasmo z $1119\kHz$ do $252$--$360\kHz$, jednocześnie zwiększając zapisany PAPR z $2{,}81\dB$ do $5{,}53$--$5{,}97\dB$. Wartości $\alpha=0{,}22$, $0{,}8$, $0{,}1$ i $0{,}5$ przypisano na podstawie notatek laboratoryjnych, nie samych ekranów.
+\item Powtarzany 32-bitowy wzorzec w 16QAM dał odstępy prążków około $30\kHz$, zgodne z okresem $33{,}333\,\mu\mathrm{s}$. Zmiana kodowania zmieniała rozkład mocy między składowymi, a dla trybu różnicowego widoczna była gęstsza struktura widma.
+\item MSK/GMSK zachowywała stałą obwiednię i PAPR $0\dB$. Pomiary przeprowadzono przy $110\kbps$ ($110\,\mathrm{ksym/s}$), czyli czterokrotnie poniżej wartości z karty. Odstępstwo opisano zgodnie z zaleceniem prowadzącego.
+\item Sygnał 256QAM przy $750\,\mathrm{ksym/s}$, RRC i $\alpha=0{,}20$ osiągnął $R_b=6\Mbps$, zmierzone pasmo $815\kHz$ oraz PAPR $6{,}75\dB$. Spełnił trzy zadane warunki przy pomiarowej definicji pasma OBW.
+\item Zapis antenowy przy $937{,}2\MHz$ pokazał pasmo $252{,}1\kHz$, rozpiętość poziomu $36{,}01\dB$ oraz okresowe struktury zgodne ze szczelinami GSM.
+\end{enumerate}
+
+\section*{Materiały}
+\phantomsection\addcontentsline{toc}{section}{Materiały}
+\begin{enumerate}
+\item J. Cichocki, \emph{Ćwiczenie T1: Badanie sygnałów z emisjami cyfrowymi}, instrukcja v.1.7, Warszawa 2026.
+\item Karta zadań zespołu z 05.11.2026 oraz własne zdjęcia ekranów generatora i analizatora.
+\item Rohde \& Schwarz, \emph{Modulation and Signal Generation with R\&S Signal Generators}, nota 1MA225, rozdział dotyczący MSK/GMSK: jeden bit na symbol; dewiacja równa jednej czwartej przepływności symbolowej. \url{https://scdn.rohde-schwarz.com/ur/pws/dl_downloads/dl_application/application_notes/1ma225/1MA225_2e_Modulation_Signal_Generation.pdf}
+\item Rohde \& Schwarz, \emph{WinIQSIM2 User Manual}, wyd. 10, tabela modulacji MSK: 1 bit/symbol. \url{https://scdn.rohde-schwarz.com/ur/pws/dl_downloads/pdm/cl_manuals/user_manual/1177_5533_01/WinIQSIM2_UserManual_en_10.pdf}
+\end{enumerate}
+
+\end{document}

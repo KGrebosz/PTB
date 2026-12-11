@@ -1,0 +1,40 @@
+% Zadanie 4 -- badanie wpływu orientacji anten (Igor Reszka)
+% Fragment do \input{zadanie4} w main.tex; korzysta z makr zdefiniowanych w preambule main.tex.
+
+\section{Badanie wpływu orientacji anten}
+Transmisję zbadano dla dwóch dipoli eliptycznych w polaryzacji pionowej. Antenę odbiorczą obrócono o $45^\circ$, a następnie o $90^\circ$. Przypisanie trzeciego przebiegu do $90^\circ$ przyjęto za opracowaniem pomiarów. Nazwa pliku źródłowego pozostawia kąt niejednoznaczny. Ustawienia oscyloskopu były takie same jak w zadaniu 3. Dla anten o polaryzacji liniowej teoretycznie
+\[
+ U(\varphi)=U(0^\circ)\,|\cos\varphi|,
+\]
+czyli przy $45^\circ$ napięcie powinno spaść do $0{,}707$ ($-3{,}01\dB$), a przy $90^\circ$ do zera.
+
+\oscpara{zwyklykat_n}{z4_0}{Polaryzacje zgodne, $\varphi=0^\circ$.}%
+        {45STOPNI_kopia}{z4_45}{Antena odbiorcza obrócona o $45^\circ$.}
+\oscjeden{90albo45nw_kopia}{z4_90}{Przebieg przypisany do $90^\circ$ (kąt do potwierdzenia).}
+
+\begin{table}[H]\centering\small
+\caption{Amplituda impulsu w zależności od orientacji anteny odbiorczej.}\label{tab:z4}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Pomiar} & \multicolumn{2}{c}{Teoria $|\cos\varphi|$}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-7}
+$\varphi$ & $U_{pp}$ [mV] & $\sigma$ [mV] & $U/U_0$ & [dB] & $U/U_0$ & [dB]\\
+\midrule
+$0^\circ$  & 292,441 & 0,64 & 1,000 & $0{,}00$   & 1,000 & $0{,}00$\\
+$45^\circ$ & 178,334 & 0,33 & 0,610 & $-4{,}30$  & 0,707 & $-3{,}01$\\
+$90^\circ$ & 89,088  & 0,24 & 0,305 & $-10{,}32$ & 0     & $-\infty$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Przykładowo dla $45^\circ$:
+\[
+ \frac{U_{45}}{U_0}=\frac{178{,}334}{292{,}441}\approx0{,}610,\qquad
+ 20\log_{10}0{,}610\approx-4{,}30\dB.
+\]
+
+Przy $45^\circ$ amplituda spadła o $4{,}3\dB$, czyli o ok.\ $1{,}3\dB$ więcej niż wynika z teorii. Na rozbieżność mogły wpłynąć dokładność ustawienia kąta i właściwości rzeczywistych anten. Dla przebiegu przypisanego do $90^\circ$ spadek wyniósł ok.\ $10\dB$. Sygnał resztkowy może pochodzić ze składowej skrzyżowanej oraz z odbić od otoczenia.
+
+Obrót zmienia też kształt sygnału (zdj.~\ref{fig:z4_0}--\ref{fig:z4_90}). Przy $0^\circ$ główna paczka oscylacji trwa ok.\ $1{,}5\ns$ i ma wyraźne dzwonienie. Przy $45^\circ$ jest krótsza (ok.\ $1\ns$), a przy $90^\circ$ widać kilka dominujących oscylacji, po których pozostają słabsze oscylacje.
+
+W trzecim przebiegu napięcie międzyszczytowe wynosi ok.\ $30{,}5\%$ wartości przy zgodnej polaryzacji. Zmianie poziomu towarzyszy zmiana kształtu impulsu.

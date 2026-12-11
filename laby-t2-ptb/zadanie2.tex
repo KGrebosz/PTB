@@ -1,0 +1,106 @@
+% Autor: Błażej Marczuk. Skrypt: python/analiza_vna.py (tworzy wykresy/*.pdf i wykresy/tab_wyniki.tex).
+\section{Analiza czasowa i statystyczna kanału}
+Pomiary z punktów 1.1\,C i 1.1\,D wykonano analizatorem obwodów ustawionym
+na jedną częstotliwość (tryb \texttt{CW / Single}). Ze zrzutów ekranu odczytano
+nastawy: $f=3{,}5\GHz$ (powtórzenie z punktu D: $868\MHz$), moc $0\dBm$,
+filtr $1\kHz$ i $5001$ próbek. Czas rejestracji około $30\,\mathrm{s}$
+przyjęto z procedury pomiarowej. Na wykresach próbki przeliczono
+na decybele jako $\sdb=20\log_{10}|S_{21}|$. Średni poziom transmisji,
+wyznaczony ze średniej $|S_{21}|^2$, podano w decybelach jako
+$10\log_{10}\!\left(\frac{1}{N}\sum_{i=1}^{N}|S_{21,i}|^2\right)$.
+Czarna linia pokazuje tę samą średnią w oknie 251 próbek (około
+$1{,}5\,\mathrm{s}$). Odchylenie standardowe liczono z poziomów w dB.
+
+\Needspace{73mm}
+\subsection{Wpływ ruchu obiektów wokół anten (1.1 C)}
+Anteny stały w miejscu, a wokół nich poruszały się osoby.
+
+\para{PTB_T2/VNA/1_1_C_LOS.jpeg}{fig:1cLOS}{Ruch obiektów wokół anten, LOS, $3{,}5\GHz$.}%
+     {PTB_T2/VNA/1_1_C_NLOS.jpeg}{fig:1cNLOS}{Ruch obiektów wokół anten, NLOS, $3{,}5\GHz$.}
+
+\wykres[0.79\linewidth]{wykresy/1_1_C_trace.pdf}{fig:1cTrace}{Przebieg $|S_{21}|$ podczas ruchu obiektów wokół anten (1.1\,C).}
+
+Poziom sygnału zmieniał się szybko i nieregularnie. Pojawiały się krótkie,
+głębokie zaniki, czasem o ponad $30\dB$ poniżej średniej. Ruch osób mógł
+zmieniać długości dróg odbitych i warunki sumowania się składowych
+w antenie odbiorczej. W LOS średni poziom był o około $9\dB$ wyższy niż
+w NLOS (tabela~\ref{tab:wyniki}).
+
+\Needspace{79mm}
+\subsection{Wpływ chaotycznego ruchu anteny (1.1 D)}
+Antenę odbiorczą poruszano chaotycznie, ale tak, by odległość od nadajnika
+prawie się nie zmieniała. Pomiar powtórzono dla $868\MHz$.
+
+\para{PTB_T2/VNA/1_1_D_LOS.jpeg}{fig:1dLOS}{Ruch anteny odbiorczej, LOS, $3{,}5\GHz$.}%
+     {PTB_T2/VNA/1_1_D_NLOS.jpeg}{fig:1dNLOS}{Ruch anteny odbiorczej, NLOS, $3{,}5\GHz$.}
+\wykres[0.79\linewidth]{wykresy/1_1_D_trace.pdf}{fig:1dTrace}{Przebieg $|S_{21}|$ podczas ruchu anteny odbiorczej (1.1\,D), $3{,}5\GHz$.}
+\para{PTB_T2/VNA/1_1_D_868_LOS.jpeg}{fig:1d868LOS}{Ruch anteny odbiorczej, LOS, $868\MHz$.}%
+     {PTB_T2/VNA/1_1_D_868_NLOS.jpeg}{fig:1d868NLOS}{Ruch anteny odbiorczej, NLOS, $868\MHz$.}
+\wykres[0.79\linewidth]{wykresy/1_1_D_868_trace.pdf}{fig:1d868Trace}{Przebieg $|S_{21}|$ podczas ruchu anteny odbiorczej (1.1\,D), $868\MHz$.}
+
+Podczas ruchu anteny poziom zmieniał się o kilkadziesiąt dB.
+Przy $3{,}5\GHz$ długość fali wynosi około $8{,}6\,\mathrm{cm}$,
+więc nawet niewielki ruch może zmienić różnice faz składowych.
+Przy $868\MHz$ zaniki były rzadsze i szersze. Przy porównywalnym ruchu
+może się do tego przyczyniać większa długość fali ($34{,}5\,\mathrm{cm}$).
+Średni poziom wzrósł o $11{,}8\dB$ w LOS i $12{,}5\dB$ w NLOS.
+Ze wzoru Friisa dla tej samej odległości i tych samych zysków anten
+wynika różnica $20\log_{10}(3{,}5/0{,}868)\approx12\dB$.
+Zgodność jest orientacyjna, ponieważ zyski anten mogą zależeć
+od częstotliwości, a pomiary wykonano w kanale wielodrogowym.
+Na przebiegu NLOS przy $868\MHz$ widać także wolne zmiany średniego
+poziomu. Jedną z możliwych przyczyn jest zmiana stopnia przesłonięcia.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Statystyki poziomu $\sdb$ w dB, współczynnik $K$ oraz odległości KS.}
+  \label{tab:wyniki}
+  \begin{tabular}{lllrrrrrrrr}
+    \toprule
+    Pkt & $f$ & Warunki & średnia & odch.\ std. & min & max & zakres & $K$ & $D_{\mathrm{Ray}}$ & $D_{\mathrm{Rice}}$ \\
+    \midrule
+    \csname @@input\endcsname wykresy/tab_wyniki.tex
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Zakres zmian (max$-$min) wyniósł $39$--$50\dB$ we wszystkich pomiarach.
+Odchylenie standardowe było mniejsze w LOS niż w NLOS, czyli przy widoczności
+anten sygnał był stabilniejszy.
+
+\subsection{Rozkłady amplitud w pomiarach C i D}
+Dla każdego pomiaru narysowano histogram amplitudy i porównano go z rozkładami
+Rayleigha i Rice'a (rys.~\ref{fig:hist}). Aby pomiary dało się porównać,
+amplitudę podzielono przez jej wartość skuteczną:
+$r=|S_{21}|/|S_{21}|_{\mathrm{RMS}}$. Parametry obu rozkładów dobrano
+funkcją \texttt{fit} z biblioteki SciPy:
+\begin{gather*}
+ p_{\mathrm{Rayleigh}}(r)=\frac{r}{\sigma^2}e^{-r^2/(2\sigma^2)},\\
+ p_{\mathrm{Rice}}(r)=\frac{r}{\sigma^2}\exp\!\left(-\frac{r^2+\nu^2}{2\sigma^2}\right) I_0\!\left(\frac{r\nu}{\sigma^2}\right),\qquad
+ K=\frac{\nu^2}{2\sigma^2}.
+\end{gather*}
+W rozkładzie Rice'a współczynnik $K$ to stosunek mocy składowej
+dominującej do łącznej mocy składowych rozproszonych \cite{instrukcja}.
+Dominować może fala bezpośrednia albo silna składowa pośrednia.
+Dla $K=0$ rozkład Rice'a przechodzi w rozkład Rayleigha.
+
+Jako miarę jakości dopasowania zastosowano statystykę
+Kołmogorowa--Smirnowa $D=\sup_r|F_N(r)-F(r)|$. Jest to największa
+różnica między dystrybuantą empiryczną $F_N$ i dystrybuantą
+dopasowanego rozkładu $F$. Mniejsze $D$ oznacza bliższe dopasowanie
+dystrybuant. W tabeli~\ref{tab:wyniki} użyto $D$ opisowo, ponieważ
+parametry oszacowano z tych samych serii, a sąsiednie próbki mogą
+być skorelowane.
+
+\wykres{wykresy/1_1_CD_histogramy.pdf}{fig:hist}{Histogramy amplitudy z dopasowanymi rozkładami Rayleigha i Rice'a.}
+
+We wszystkich seriach LOS rozkład Rice'a daje mniejsze $D$ niż
+rozkład Rayleigha. Największą różnicę widać dla D przy $868\MHz$
+($0{,}036$ wobec $0{,}122$), a dopasowane $K$ w LOS wynosi od
+$0{,}505$ do $1{,}979$. W seriach C NLOS i D NLOS przy $868\MHz$
+otrzymano $K\approx0$ i praktycznie jednakowe $D$ dla obu rozkładów.
+W serii D NLOS przy $3{,}5\GHz$ wartość $K=0{,}522$ daje nieco
+mniejsze $D$ dla Rice'a ($0{,}023$ wobec $0{,}029$). Sposobu
+propagacji dominującej składowej nie da się ustalić z histogramu.
+Wolne zmiany poziomu mogą częściowo wyjaśniać większe odchylenia
+od modelu w dwóch seriach z $K\approx0$.

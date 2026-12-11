@@ -1,0 +1,128 @@
+% PTB T2 | Overleaf: XeLaTeX.
+\documentclass[a4paper,11pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \renewcommand{\sfdefault}{\rmdefault}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}
+  \setsansfont{Latin Modern Roman}
+  \setmonofont{Latin Modern Mono}
+\fi
+\usepackage[polish]{babel}
+\usepackage[margin=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array}
+\usepackage{xcolor,float,fancyhdr,hyperref,needspace}
+\usepackage[textfont=it,justification=centering]{caption}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,pdftitle={PTB T2 - Badanie kanału propagacyjnego}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily PTB / Laboratorium T2}
+\fancyhead[R]{\small\sffamily Zespół 53}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\captionsetup{font=footnotesize,hypcap=false,singlelinecheck=true}
+\captionsetup[figure]{name=Zdjęcie}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\newcommand{\dB}{\,\mathrm{dB}}
+\newcommand{\dBm}{\,\mathrm{dBm}}
+\newcommand{\MHz}{\,\mathrm{MHz}}
+\newcommand{\GHz}{\,\mathrm{GHz}}
+\newcommand{\kHz}{\,\mathrm{kHz}}
+\newcommand{\ns}{\,\mathrm{ns}}
+\newcommand{\mV}{\,\mathrm{mV}}
+\newcommand{\sdb}{S_{21,\mathrm{dB}}}
+% Argumenty: ścieżka od katalogu głównego, etykieta, podpis.
+\newcommand{\ekran}[3]{\centering
+  \includegraphics[width=\linewidth,height=62mm,keepaspectratio]{#1}\par
+  \caption{#3}\label{#2}}
+\newcommand{\para}[6]{\begin{figure}[H]\centering
+  \begin{minipage}[t]{0.485\linewidth}\ekran{#1}{#2}{#3}\end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}\ekran{#4}{#5}{#6}\end{minipage}
+  \end{figure}}
+\newcommand{\pojedynczy}[3]{\begin{figure}[H]\centering\begin{minipage}{0.84\linewidth}\ekran{#1}{#2}{#3}\end{minipage}\end{figure}}
+\newcommand{\trzyzdjecia}[9]{\begin{figure}[H]\centering
+  \begin{minipage}[t]{0.32\linewidth}\ekran{#1}{#2}{#3}\end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}\ekran{#4}{#5}{#6}\end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}\ekran{#7}{#8}{#9}\end{minipage}
+  \end{figure}}
+\newcommand{\oscyloskop}[5][90mm]{\begin{figure}[H]\centering
+  \includegraphics[trim={#2},clip,width=\linewidth,height=#1,keepaspectratio]{#3}
+  \caption{#5}\label{#4}\end{figure}}
+\newcommand{\wykres}[4][0.86\linewidth]{\begin{figure}[H]\centering
+  \captionsetup{name=Rysunek}
+  \includegraphics[width=#1]{#2}
+  \caption{#4}\label{#3}\end{figure}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+\IfFileExists{logo_pw.png}{\includegraphics[width=24mm]{logo_pw.png}\par\vspace{3mm}}{}
+{\fontsize{20}{24}\selectfont Sprawozdanie z ćwiczenia laboratoryjnego\par}
+\vspace{2mm}
+{\large\bfseries Badanie kanału propagacyjnego\par}
+\vspace{2mm}
+Podstawy transmisji bezprzewodowej -- ćwiczenie T2\par
+\vspace{5mm}
+Zespół: 53\\[2pt]
+Autorzy: Błażej Marczuk, Kacper Grębosz, Igor Reszka\\[2pt]
+Data wykonania ćwiczenia: 26.11.2026\\[2pt]
+Data złożenia sprawozdania: 03.12.2026\\[2pt]
+Wydział: WEiTI\\[2pt]
+Prowadzący: Jerzy Kołakowski
+\end{center}
+\vspace{2mm}
+\setcounter{tocdepth}{2}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{Wykaz zadań pomiarowych}
+\thispagestyle{plain}
+\begin{center}
+  {\Large\bfseries Wykaz zadań pomiarowych\par}\medskip
+  \includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{instrukcja/image.png}
+\end{center}
+\clearpage
+\thispagestyle{plain}
+\begin{center}
+  {\Large\bfseries Wykaz zadań pomiarowych (cd.)\par}\medskip
+  \includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{instrukcja/image2.png}
+\end{center}
+\clearpage
+\textbf{Cel ćwiczenia.} Zbadanie właściwości kanału propagacyjnego dla sygnałów wąsko- i szerokopasmowych oraz impulsów ultraszerokopasmowych (UWB), z uwzględnieniem propagacji wielodrogowej, ruchu, przeszkód i odległości między antenami.
+
+\input{zadanie1}
+\input{zadanie2}
+\input{zadanie3}
+\Needspace{115mm}
+\section*{Wnioski końcowe}
+\addcontentsline{toc}{section}{Wnioski końcowe}
+W pomiarach VNA zaniki występowały podczas przemiatania
+częstotliwości oraz podczas ruchu osób lub anteny. Rozkład Rice'a
+dał mniejszą odległość KS we wszystkich seriach LOS
+(tabela~\ref{tab:wyniki}). Szerokości widm dla obu dewiacji FM są
+w przybliżeniu zgodne z regułą Carsona. Rozrzut czterech pomiarów mocy
+ogranicza wiarygodność porównania zależności od odległości z modelem
+wolnej przestrzeni.
+
+Główna paczka impulsu testowego UWB trwała około $0{,}7\ns$.
+W szerokim oknie rejestracji (zdjęcie~\ref{fig:t2-uwb-echo})
+widoczna jest składowa opóźniona o około $9{,}7\ns$, co odpowiada
+różnicy dróg około $2{,}9\,\mathrm{m}$. Porównanie przebiegów przed
+otwarciem okna i po nim wykazało zmianę sygnału, co wskazuje
+na odbicie od okna jako źródło tej składowej.
+
+Po przejściu przez beton paczka jest opóźniona i zmienia kształt.
+Po wstawieniu styropianu nie widać wyraźnego przesunięcia paczki.
+Pełne przesłonięcie płytą zmniejsza \texttt{PkPk}, a dla szczelin
+największy spadek widać przy ustawieniu pionowym. Zmiany kształtu
+przebiegów ograniczają wnioskowanie o energii z samych odczytów
+\texttt{PkPk}.
+
+\begin{thebibliography}{9}
+\bibitem{instrukcja} J. Kołakowski, PTB, ćwiczenie T2: Badanie kanału propagacyjnego, instrukcja v.1.4, Warszawa 2026.
+\bibitem{keysight} Keysight, \href{https://go.keysight.com/us/en/assets/9018-03838/user-manuals/9018-03838.pdf}{N9321C/22C/23C/24C Spectrum Analyzer User's Guide}, oznaczenia trybów śladu i detektora.
+\end{thebibliography}
+\end{document}

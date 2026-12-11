@@ -1,0 +1,14 @@
+# LaTeX: pliki wynikowe i pomocnicze
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+main.pdf
+# Lokalne ustawienia edytorów
+.vscode/
+.idea/
+.DS_Store

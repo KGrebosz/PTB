@@ -1,0 +1,201 @@
+% Zadanie 2 -- badanie charakterystyk w dziedzinie częstotliwości (Błażej Marczuk)
+\section{Badanie charakterystyk anten w dziedzinie częstotliwości}
+\newcommand{\widmo}[3]{%
+  \centering
+  \includegraphics[width=\linewidth]{analizator_widma/N93XX_#1.JPG}\par
+  \caption{#3}\label{fig:#2}}
+\newcommand{\widmopara}[6]{%
+  \begin{figure}[H]\centering
+  \begin{minipage}[t]{0.485\linewidth}\widmo{#1}{#2}{#3}\end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}\widmo{#4}{#5}{#6}\end{minipage}
+  \end{figure}}
+
+\subsection{Procedura pomiarowa}
+
+Antena badana była zamocowana na rotorze antenowym i~zasilana z~generatora
+niemodulowanym sygnałem o~częstotliwości z~jej pasma pracy. Sygnał odbierała
+kierunkowa antena TEM horn dołączona do analizatora widma Keysight N932x
+pracującego w~trybie \textit{Span Zero}. Nastawy analizatora były takie same
+we wszystkich pomiarach: RBW = VBW = 10~kHz, czas przemiatania 60~s, poziom
+odniesienia $-15$~dBm, tłumik 5~dB, skala 10~dB/dz. Między pomiarami
+zmienialiśmy wyłącznie częstotliwość środkową, ustawianą na częstotliwość
+sygnału z~generatora.
+
+Częstotliwości pomiarowe dobraliśmy na podstawie wyników zadania~1 (minimum
+strat odbicia lub pasmo pracy anteny), w~granicach zakresu generatora,
+który sięgał 3~GHz.
+
+Rotor wykonywał jeden pełny obrót w~ok.~55~s, więc oś czasu na zrzutach
+odpowiada kątowi obrotu anteny:
+\begin{equation}
+  \frac{\Delta\varphi}{\Delta t} \approx \frac{360^\circ}{55~\mathrm{s}} \approx 6{,}5^\circ/\mathrm{s},
+  \qquad 1~\text{dz.} = 6~\mathrm{s} \approx 39^\circ .
+\end{equation}
+Ponieważ przemiatanie trwało 60~s, przez ostatnie ok.~5~s rotor stał już
+w~położeniu końcowym. Kąt początkowy nie był zapisywany, dlatego położenie
+minimów i~maksimów podajemy w~sekundach od początku przemiatania.
+
+Poziomy sygnału odczytaliśmy ze zrzutów ekranu z~dokładnością ok.~$\pm 1$~dB.
+Jako miarę nierównomierności charakterystyki przyjęliśmy różnicę między
+największym i~najmniejszym poziomem zarejestrowanym podczas obrotu:
+\begin{equation}
+  \Delta P = P_{\max} - P_{\min}~[\mathrm{dB}].
+\end{equation}
+
+Antena TEM horn ma w~przybliżeniu stałą powierzchnię efektywną $A$, więc moc
+odbierana $P_{RX} = \dfrac{P_{TX}\,G_{TX}}{4\pi d^2}\,A$ nie zależy jawnie od
+częstotliwości. Dzięki temu poziomy zmierzone dla różnych anten można
+porównywać bezpośrednio. Zakładamy przy tym, że moc generatora była we
+wszystkich pomiarach taka sama, ponieważ nie jest widoczna na zrzutach.
+
+% ---------------------------------------------------------------------
+\subsection{Charakterystyki anten przy wybranych częstotliwościach (2A)}
+
+Przebiegi zarejestrowane podczas obrotu anteny przedstawiono na zdj.~\ref{fig:z2a868}--\ref{fig:z2adipol}.
+
+\widmopara{5979}{z2a868}{ANT-868-USP, 860 MHz.}%
+          {5982}{z2alte}{ANT-LTE-WS-SMA, 1,75 GHz.}
+\widmopara{5981}{z2aw}{W3008c, 2,35 GHz.}%
+          {5980}{z2auwb}{3100AT51A7200, 2,45 GHz (poza pasmem).}
+\begin{figure}[H]\centering
+  \begin{minipage}[t]{0.485\linewidth}
+    \widmo{5978}{z2adipol}{Dipol eliptyczny, 3,0 GHz.}
+  \end{minipage}
+\end{figure}
+
+W~pomiarze anteny W3008c (zdj.~\ref{fig:z2aw}) przez pierwsze ok.~1,5~s
+widoczny jest tylko poziom szumu (ok.~$-85$~dBm). Sygnał z~generatora pojawił
+się dopiero po rozpoczęciu przemiatania, dlatego ten fragment pominięto przy
+odczycie wyników.
+
+Odczytane wartości zestawiono w~tab.~\ref{tab:z2a}. Kolumna \emph{poziom typowy}
+to mediana poziomu z~całego obrotu, czyli wartość, wokół której przebieg
+utrzymuje się przez większość czasu. $P_{\min}$ i~$P_{\max}$ to najniższy
+i~najwyższy poziom w analizowanym fragmencie, a~$\Delta P$ to różnica między nimi.
+Długość fali obliczono z~zależności $\lambda = c/f$.
+
+\begin{table}[H]\centering\small
+  \caption{Wyniki pomiarów -- zadanie 2A}
+  \label{tab:z2a}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Antena & $f$ & $\lambda$ [cm] & Poziom typowy & $P_{\min}$ & $P_{\max}$ & $\Delta P$ \\
+           &     &                & [dBm]         & [dBm]      & [dBm]      & [dB]       \\
+    \midrule
+    ANT-868-USP      & 860 MHz  & 34,9 & $-53{,}3$ & $-67{,}2$ & $-49{,}6$ & 17,6 \\
+    ANT-LTE-WS-SMA   & 1,75 GHz & 17,1 & $-42{,}1$ & $-46{,}4$ & $-39{,}7$ & 6,7  \\
+    W3008c           & 2,35 GHz & 12,8 & $-43{,}0$ & $-67{,}9$ & $-39{,}8$ & 28,1 \\
+    3100AT51A7200    & 2,45 GHz & 12,2 & $-59{,}9$ & $-70{,}0$ & $-53{,}3$ & 16,7 \\
+    Dipol eliptyczny & 3,0 GHz  & 10,0 & $-47{,}7$ & $-50{,}6$ & $-45{,}8$ & 4,8  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Porównanie charakterystyk.}
+\begin{itemize}
+  \item \textbf{Dipol eliptyczny} ma najbardziej równomierną charakterystykę.
+        Poziom sygnału zmienia się podczas obrotu o~niecałe 5~dB, więc
+        w~płaszczyźnie obrotu antena jest praktycznie dookólna, zgodnie
+        z~opisem w~instrukcji.
+  \item \textbf{ANT-LTE-WS-SMA} daje najwyższy poziom sygnału ze wszystkich
+        anten (ok.~$-42$~dBm). Jej charakterystyka zmienia się o~niecałe 7~dB,
+        a~w~zadaniu~1 marker przy 1,754~GHz wskazywał około $-11{,}9$~dB.
+  \item \textbf{W3008c} przez większość obrotu odbierana jest na podobnym
+        poziomie jak antena LTE. Wyróżnia ją jedno głębokie minimum
+        w~ok.~13,7~s, w~którym poziom spada do $-68$~dBm. To ono odpowiada
+        za duże $\Delta P = 28$~dB.
+  \item \textbf{ANT-868-USP} daje poziom o~ok.~10~dB niższy od anten LTE
+        i~W3008c, mimo bardzo dobrego dopasowania przy 860~MHz ($-31$~dB
+        w~zadaniu~1). Ona również ma wyraźne minimum w~ok.~13,2~s.
+  \item \textbf{3100AT51A7200} wypada najsłabiej: ma najniższy poziom
+        (ok.~$-60$~dBm) i~najbardziej poszarpany przebieg. Jej pasmo pracy
+        zaczyna się powyżej 3,1~GHz, a~generator sięgał tylko 3~GHz, więc
+        mierzyliśmy ją poza pasmem, przy 2,45~GHz. W~zadaniu~1 antena nie spełniała tam kryterium dopasowania.
+        Zarejestrowany przebieg opisuje pracę toru poza pasmem nominalnym.
+  \item Minima anten W3008c i~ANT-868-USP oraz
+        najsłabszy punkt charakterystyki dipola wypadają niemal w~tym samym
+        momencie obrotu (13,2--14,3~s, czyli ok.~$86$--$93^\circ$), choć są to
+        różne anteny pracujące przy różnych częstotliwościach. Takie minimum
+        wynika raczej z~samego stanowiska (przesłonięcie anteny lub
+        interferencja z~sygnałem odbitym przy tym ustawieniu) niż
+        z~właściwości anten. Instrukcja zaznacza zresztą, że pomieszczenie
+        nie ogranicza wpływu wielodrogowości.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Wpływ przesunięcia rotora (2B)}
+
+Pomiary dla anten W3008c, ANT-LTE-WS-SMA i~dipola eliptycznego powtórzono po
+przesunięciu rotora antenowego o~kilka centymetrów, przy tych samych
+częstotliwościach i~nastawach analizatora. W każdym wierszu zdjęć zestawiono
+przebiegi tej samej anteny przed przesunięciem i po nim.
+
+\widmopara{5982}{z2blteprzed}{ANT-LTE-WS-SMA, 1,75 GHz, przed przesunięciem.}%
+          {5983}{z2bltepo}{ANT-LTE-WS-SMA, 1,75 GHz, po przesunięciu.}
+\widmopara{5981}{z2bwprzed}{W3008c, 2,35 GHz, przed przesunięciem.}%
+          {5984}{z2bwpo}{W3008c, 2,35 GHz, po przesunięciu.}
+\widmopara{5978}{z2bdipolprzed}{Dipol eliptyczny, 3,0 GHz, przed przesunięciem.}%
+          {5985}{z2bdipolpo}{Dipol eliptyczny, 3,0 GHz, po przesunięciu.}
+
+Do ilościowego porównania kształtu przebiegów obliczono współczynnik korelacji
+$r$ między przebiegiem przed i~po przesunięciu (próbki z~tych samych chwil
+przemiatania) oraz średnią i~maksymalną bezwzględną różnicę poziomów. Wartości te pochodzą z opracowania przebiegów i zależą od ich odczytu oraz synchronizacji czasowej.
+
+\begin{table}[H]\centering\small
+  \caption{Porównanie wyników przed (A) i po (B) przesunięciu rotora}
+  \label{tab:z2b}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    Antena & \multicolumn{2}{c}{Mediana [dBm]} & \multicolumn{2}{c}{$\Delta P$ [dB]} & $r$ & śr. $|P_A-P_B|$ & maks. $|P_A-P_B|$ \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+           & A & B & A & B & & [dB] & [dB] \\
+    \midrule
+    ANT-LTE-WS-SMA (1,75 GHz) & $-42{,}1$ & $-42{,}0$ & 6,7  & 9,3 & $-0{,}28$ & 2,2 & 6,8 \\
+    W3008c (2,35 GHz)         & $-43{,}0$ & $-41{,}8$ & 28,1 & 8,9 & $0{,}37$  & 3,8 & 24,3 \\
+    Dipol eliptyczny (3,0 GHz)& $-47{,}7$ & $-50{,}6$ & 4,8  & 7,6 & $-0{,}41$ & 2,9 & 8,2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Analiza.}
+\begin{itemize}
+  \item Mediana poziomu sygnału praktycznie się nie zmienił dla anteny LTE
+        ($0{,}1$~dB) i~W3008c ($1{,}2$~dB). Dla dipola spadł o~$2{,}9$~dB.
+        Przesunięcie o~kilka centymetrów przy odległości między antenami
+        rzędu metrów zmienia tłumienie propagacyjne o~ułamek decybela, więc
+        zmiany poziomu i~kształtu są zgodne ze zmianą udziału sygnałów odbitych.
+  \item Kształt przebiegów zmienił się istotnie. Współczynniki korelacji
+        są bliskie zera lub ujemne ($-0{,}41$ do $0{,}37$), a~położenia maksimów
+        i~minimów przesunęły się w~czasie (np. dla anteny LTE minimum z~5,5~s
+        przeniosło się na 38,4~s).
+  \item Dla W3008c po przesunięciu zniknęło głębokie minimum ($-67{,}9$~dBm
+        w~13,7~s), a~nierównomierność spadła z~28,1 do 8,9~dB. Minimum nie było
+        więc zerem charakterystyki anteny, tylko efektem interferencji lub
+        przesłonięcia zależnym od położenia anteny na stanowisku.
+  \item Przesunięcie o~kilka centymetrów jest porównywalne z~długością fali
+        (10--17~cm, tab.~\ref{tab:z2a}), czyli zmienia fazy sygnałów
+        odbitych względem sygnału bezpośredniego o~dziesiątki do setek stopni.
+        To wystarcza, aby zamienić interferencję destruktywną w~konstruktywną
+        i~odwrotnie.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Wnioski}
+
+\begin{enumerate}
+  \item Wszystkie anteny pracujące w~swoim paśmie (ANT-LTE-WS-SMA, W3008c,
+        ANT-868-USP, dipol eliptyczny) zachowują się w~płaszczyźnie obrotu
+        jak anteny dookólne. Poza pojedynczymi głębokimi minimami poziom
+        zmienia się o~kilka do kilkunastu dB.
+  \item Najbardziej równomierną charakterystykę ma dipol eliptyczny
+        ($\Delta P = 4{,}8$~dB), najwyższy poziom sygnału anteny LTE
+        i~W3008c (mediana ok.~$-42$~dBm).
+  \item Antena 3100AT51A7200 mierzona przy 2,45~GHz, poza swoim pasmem,
+        daje poziom niższy o~12--18~dB od anten dopasowanych. Niedopasowanie mogło wpłynąć na ten wynik obok różnic zysku i~propagacji.
+  \item Głębokie minima (do ok.~25~dB poniżej mediany) występują dla kilku anten w~podobnym czasie od początku przemiatania.
+        Zanik minimum W3008c po przesunięciu rotora wskazuje na wpływ
+        geometrii stanowiska i~wielodrogowości.
+  \item Na stanowisku bez komory bezodbiciowej mediana poziomu sygnału zmieniła się po przesunięciu o~co najwyżej
+        ok.~3~dB, a~szczegółowy kształt przebiegów był wrażliwy na zmianę położenia.
+        Przebiegi opisują łącznie charakterystykę anten i~wpływ otoczenia.
+\end{enumerate}

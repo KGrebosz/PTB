@@ -1,0 +1,128 @@
+% Zadanie 3 -- badanie charakterystyk anten w dziedzinie czasu (Igor Reszka)
+% Fragment do \input{zadanie3} w main.tex; korzysta z makr zdefiniowanych w preambule main.tex.
+% \osc{podkatalog/plik bez .jpg}{etykieta}{podpis} -- odpowiednik \ekran z main.tex dla zdjęć .jpg
+\newcommand{\osc}[3]{%
+  \centering
+  \includegraphics[width=\linewidth,height=62mm,keepaspectratio]{\folderosc/#1.jpg}\par
+  \caption{#3}\label{fig:#2}}
+% \oscpara -- odpowiednik \para z main.tex
+\newcommand{\oscpara}[6]{%
+  \begin{figure}[H]\centering
+  \begin{minipage}[t]{0.485\linewidth}\osc{#1}{#2}{#3}\end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}\osc{#4}{#5}{#6}\end{minipage}
+  \end{figure}}
+\newcommand{\oscjeden}[3]{%
+  \begin{figure}[H]\centering
+  \begin{minipage}[t]{0.485\linewidth}\osc{#1}{#2}{#3}\end{minipage}
+  \end{figure}}
+
+\section{Badanie charakterystyk anten w dziedzinie czasu}
+Pomiary wykonano oscyloskopem próbkującym Tektronix TDS8200 przy stałych ustawieniach: uśrednianie, $50\mV$ i $1\ns$ na działkę. Dipol eliptyczny ustawiano na rotorze w kilku położeniach i dla każdego odczytywano napięcie międzyszczytowe $U_{pp}$ impulsu. Poziom względny i nierównomierność charakterystyki liczono ze wzorów
+\[
+ a_i=20\log_{10}\frac{U_{pp,i}}{U_{pp,\max}},\qquad
+ \Delta=20\log_{10}\frac{U_{pp,\max}}{U_{pp,\min}}.
+\]
+
+\subsection{Charakterystyka dipola eliptycznego (3A)}
+\oscpara{903870886_29402257109391585_973395603199078795_n}{z3a01}{3A, położenie 1.}%
+        {910879123_1146634524519743_226283379576054662_n}{z3a02}{3A, położenie 2.}
+\oscpara{904353000_29141473952187214_6205911720498247452_n}{z3a03}{3A, położenie 3.}%
+        {916513436_2039909283536744_3641200493857819169_n}{z3a04}{3A, położenie 4.}
+\oscpara{913406584_1910926850068751_7078285030717941597_n}{z3a05}{3A, położenie 5.}%
+        {914197186_1671509871086618_3143346764247468037_n}{z3a06}{3A, położenie 6.}
+\oscpara{916812875_1697542005053425_8980892978126031590_n}{z3a07}{3A, położenie 7.}%
+        {899027530_1179979341133313_6756694193003928835_n}{z3a08}{3A, położenie 8.}
+\oscpara{904268475_1614082626620544_4927264541868568378_n}{z3a09}{3A, położenie 9.}%
+        {915141023_1132645616355629_1526212444839598266_n}{z3a10}{3A, położenie 10.}
+\oscpara{915185075_1675618217482976_6110790103767680022_n}{z3a11}{3A, położenie 11.}%
+        {901610596_1648344053366351_2063264380201267541_n}{z3a12}{3A, położenie 12.}
+\oscjeden{912512436_1648645943619565_7538487678416110476_n}{z3a13}{3A, położenie 13.}
+
+\begin{table}[H]\centering\small
+\caption{Napięcie międzyszczytowe odebranego impulsu -- sam dipol (3A).}\label{tab:3a}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Położenie & $U_{pp}$ [mV] & $\sigma$ [mV] & $a_i$ [dB]\\
+\midrule
+1  & 214,594 & 0,50 & $-1{,}89$\\
+2  & 199,541 & 0,34 & $-2{,}52$\\
+3  & 227,647 & 0,61 & $-1{,}38$\\
+4  & 266,827 & 0,59 & $0{,}00$\\
+5  & 261,298 & 0,30 & $-0{,}18$\\
+6  & 241,779 & 0,26 & $-0{,}86$\\
+7  & 254,885 & 0,28 & $-0{,}40$\\
+8  & 246,016 & 0,25 & $-0{,}71$\\
+9  & 251,421 & 0,41 & $-0{,}52$\\
+10 & 226,775 & 0,33 & $-1{,}41$\\
+11 & 260,803 & 0,50 & $-0{,}20$\\
+12 & 252,277 & 0,31 & $-0{,}49$\\
+13 & 221,006 & 0,28 & $-1{,}64$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Nierównomierność charakterystyki:
+\[
+ \Delta=20\log_{10}\frac{266{,}83}{199{,}54}\approx2{,}52\dB.
+\]
+Średnia amplituda wynosi $240{,}4\mV$, a odchylenie standardowe próby między położeniami $20{,}6\mV$ (ok.\ $8{,}6\%$). Odchylenie $\sigma$ w pojedynczym pomiarze jest co najwyżej $0{,}61\mV$. Różnice między położeniami są znacznie większe od rozrzutu odczytów przy stałym ustawieniu.
+
+Kształt impulsu jest we wszystkich położeniach podobny: paczka oscylacji trwająca ok.\ $1$--$1{,}5\ns$ i zanikające dzwonienie przez kolejne ok.\ $2\ns$. Zmienia się głównie obwiednia -- raz maksimum jest w pierwszych okresach (zdj.~\ref{fig:z3a02}, \ref{fig:z3a04}), raz narasta przez kilka okresów (zdj.~\ref{fig:z3a07}, \ref{fig:z3a13}).
+
+Charakterystyka dipola eliptycznego jest dość równomierna -- amplituda zmienia się o ok.\ $2{,}5\dB$. Zmienia się jednak także kształt impulsu, czyli antena nie promieniuje jednakowo wszystkich składowych widma we wszystkich kierunkach.
+
+\subsection{Dipol eliptyczny z elementem metalowym za promiennikiem (3B)}
+\oscpara{DrugiDIpol/910414202_1129172319869879_2241949660051071125_n}{z3b01}{3B, położenie 1.}%
+        {DrugiDIpol/906396091_1133395619398812_7382181594643178766_n}{z3b02}{3B, położenie 2.}
+\oscpara{DrugiDIpol/912054110_1864588258030239_1433858840509344370_n}{z3b03}{3B, położenie 3.}%
+        {DrugiDIpol/914165424_2339214406876026_1562477917959421948_n}{z3b04}{3B, położenie 4.}
+\oscpara{DrugiDIpol/914826990_3776616009171689_4186135668302831861_n}{z3b05}{3B, położenie 5.}%
+        {DrugiDIpol/914936990_2017036449255803_2519244199181572035_n}{z3b06}{3B, położenie 6.}
+\oscpara{DrugiDIpol/907887445_1176342691500770_504095450131327288_n}{z3b07}{3B, położenie 7.}%
+        {DrugiDIpol/913924332_1660581138863272_9015293656201664731_n}{z3b08}{3B, położenie 8.}
+\oscjeden{DrugiDIpol/913622072_1640202343933596_7641967533437022763_n}{z3b09}{3B, położenie 9.}
+
+\begin{table}[H]\centering\small
+\caption{Napięcie międzyszczytowe odebranego impulsu -- dipol z elementem metalowym (3B).}\label{tab:3b}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Położenie & $U_{pp}$ [mV] & $\sigma$ [mV] & $a_i$ [dB]\\
+\midrule
+1 & 287,143 & 0,68 & $-0{,}26$\\
+2 & 281,872 & 0,95 & $-0{,}43$\\
+3 & 249,624 & 0,24 & $-1{,}48$\\
+4 & 213,763 & 2,46 & $-2{,}83$\\
+5 & 296,009 & 0,89 & $0{,}00$\\
+6 & 294,346 & 0,42 & $-0{,}05$\\
+7 & 294,703 & 0,90 & $-0{,}04$\\
+8 & 288,873 & 0,33 & $-0{,}21$\\
+9 & 233,642 & 0,30 & $-2{,}06$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Nierównomierność charakterystyki:
+\[
+ \Delta=20\log_{10}\frac{296{,}01}{213{,}76}\approx2{,}83\dB.
+\]
+
+\begin{table}[H]\centering\small
+\caption{Porównanie wyników 3A i 3B.}\label{tab:3ab}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & 3A (sam dipol) & 3B (z metalem)\\
+\midrule
+$U_{pp,\min}$ [mV] & 199,54 & 213,76\\
+$U_{pp,\max}$ [mV] & 266,83 & 296,01\\
+Średnia [mV] & 240,4 & 271,1\\
+Odch. standardowe między położeniami [mV] & 20,6 & 30,7\\
+$\Delta$ [dB] & 2,52 & 2,83\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Z elementem metalowym średnia amplituda wzrosła o
+\[
+ 20\log_{10}\frac{271{,}1}{240{,}4}\approx1{,}05\dB.
+\]
+Wzrost średniej w zebranych próbach jest zgodny z działaniem elementu metalowego jako reflektora. Nierównomierność w badanych położeniach wzrosła z $2{,}52$ do $2{,}83\dB$. Porównanie dotyczy dwóch serii z różną liczbą położeń, dla których nie podano kątów.
+
+Zmienił się też kształt impulsu (np.\ zdj.~\ref{fig:z3b02}, \ref{fig:z3b05}). Na początku pojawia się jeden wyraźnie dominujący szczyt, za główną paczką widać drugą grupę oscylacji, a dzwonienie trwa dłużej. Dodatkowe oscylacje mogą wiązać się z odbiciem od metalu. Dłuższy przebieg może pogorszyć rozdzielczość czasową w systemach UWB.

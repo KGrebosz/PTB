@@ -1,0 +1,283 @@
+% PTB T4 | Kompilacja pdfLaTeX lub XeLaTeX (2 przebiegi).
+% Zadania 1--4 zespołu 53.
+\documentclass[a4paper,11pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand{\sfdefault}{\rmdefault}
+\else
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\fi
+\usepackage{babel}
+\babelprovide[main,import]{polish}
+\usepackage[margin=20mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array}
+\usepackage{xcolor,float,fancyhdr,hyperref,needspace}
+\usepackage[textfont=it,justification=centering]{caption}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,pdftitle={PTB T4 - Badanie anten}}
+\definecolor{akcent}{HTML}{184D65}
+\definecolor{uwaga}{HTML}{975900}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily PTB / Laboratorium T4}
+\fancyhead[R]{\small\sffamily Zespół 53}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\captionsetup{font=footnotesize,hypcap=false,singlelinecheck=true}
+\captionsetup[figure]{name=Zdjęcie}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\newcommand{\brak}{\textcolor{uwaga}{\textsf{[uzupełnij]}}}
+\newcommand{\mV}{\,\mathrm{mV}}
+\newcommand{\ns}{\,\mathrm{ns}}
+\newcommand{\folderosc}{oscyloskop}
+\newcommand{\dB}{\,\mathrm{dB}}
+\newcommand{\kHz}{\,\mathrm{kHz}}
+\newcommand{\MHz}{\,\mathrm{MHz}}
+\newcommand{\GHz}{\,\mathrm{GHz}}
+\newcommand{\folder}{wektorowy_analizator_obwodów}
+\newcommand{\ekran}[2]{%
+  \centering
+  \includegraphics[width=\linewidth,height=62mm,keepaspectratio]{\folder/#1.jpeg}\par
+  \caption{#2}\label{fig:#1}}
+\newcommand{\para}[4]{%
+  \begin{figure}[H]\centering
+  \begin{minipage}[t]{0.485\linewidth}\ekran{#1}{#2}\end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}\ekran{#3}{#4}\end{minipage}
+  \end{figure}}
+\newcommand{\pojedynczy}[2]{%
+  \begin{figure}[H]\centering
+  \includegraphics[width=0.82\linewidth]{\folder/#1.jpeg}
+  \caption{#2}\label{fig:#1}
+  \end{figure}}
+\newcommand{\sdb}{S_{11,\mathrm{dB}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{20}{24}\selectfont Sprawozdanie z ćwiczenia laboratoryjnego\par}
+\vspace{2mm}
+{\large\bfseries Badanie anten\par}
+\vspace{2mm}
+Podstawy transmisji bezprzewodowej -- ćwiczenie T4\par
+\vspace{5mm}
+Zespół: 53\\[2pt]
+Autorzy: Błażej Marczuk, Kacper Grębosz, Igor Reszka\\[2pt]
+Data wykonania ćwiczenia: \brak\\[2pt]
+Data złożenia sprawozdania: \brak\\[2pt]
+Wydział: WEiTI
+\end{center}
+\vspace{2mm}
+\setcounter{tocdepth}{2}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+
+\section{Badanie strat odbicia i transmisji między antenami}
+Celem ćwiczenia było porównanie dopasowania i charakterystyk promieniowania anten oraz ocena wpływu metalu w ich otoczeniu i polaryzacji na odbierany sygnał. Układy i procedury pomiarowe opisano w instrukcji ćwiczenia T4 \cite{instrukcja}.
+
+\subsection{Badanie dopasowania anten (1A)}
+Celem pomiarów było wyznaczenie charakterystyk dopasowania pięciu anten za pomocą wektorowego analizatora obwodów. Zarejestrowano przebiegi modułu parametru rozproszenia $S_{11}$ w skali decybelowej. Szeroki zakres pomiaru wynosił od $100\kHz$ do $4{,}5\GHz$ (drugi pomiar dipola: od $300\kHz$). Moc pobudzenia wynosiła $-10$ dBm, a szerokość pasma pomiarowego analizatora $10\kHz$.
+
+Współczynnik odbicia dla impedancji odniesienia $Z_0$ oraz kryterium dopasowania określono zależnościami:
+\[
+ \Gamma=\frac{Z_A-Z_0}{Z_A+Z_0},\qquad
+ \sdb=20\log_{10}|\Gamma|,\qquad
+ \frac{P_{\rm odb}}{P_{\rm pad}}=10^{\sdb/10}.
+\]
+Próg $\sdb=-10\dB$ oznacza $10\%$ mocy odbitej oraz $|\Gamma|\approx0{,}316$. Nie należy mylić ujemnych wartości $\sdb$ z dodatnimi stratami odbicia w konwencji return loss: $RL=-\sdb$. Szerokość każdego spójnego przedziału spełniającego kryterium $\sdb<-10\dB$ wyznaczano ze wzoru
+\[
+ B=f_g-f_d.
+\]
+Wartości markerów przepisano do tabel z zaokrągleniem. Granice pasm oszacowano na podstawie przecięć charakterystyk z poziomem $-10\dB$; nie wszystkie markery leżą dokładnie na tym poziomie. Wszystkie podane szerokości pasm są zatem przybliżone. Znak $\geq$ przy szerokości oznacza, że przebieg pozostaje poniżej progu na granicy pomiaru.
+
+\subsubsection*{Antena ceramiczna W3008c}
+\para{w30008C_1_1}{W3008c: zakres 100 kHz--4,5 GHz.}{w30008C_1_2}{W3008c: zakres 2--3 GHz.}
+W szerokim zakresie (zdj.~\ref{fig:w30008C_1_1}) marker minimum wskazuje $2{,}347548\GHz$ i $-23{,}4206\dB$. Markery brzegowe wskazują $2{,}308124\GHz$ ($-9{,}4263\dB$) i $2{,}394610\GHz$ ($-9{,}9634\dB$). W pomiarze o zawężonym zakresie (zdj.~\ref{fig:w30008C_1_2}) minimum wynosi $-21{,}2787\dB$ przy $2{,}351667\GHz$. Markery brzegowe: $2{,}308089\GHz$ ($-9{,}5529\dB$) oraz $2{,}398552\GHz$ ($-9{,}8930\dB$). W szerokim zakresie przedział wynosi około 2,31--2,395 GHz (85 MHz). W zawężonym zakresie z przecięć progu odczytano w przybliżeniu $2{,}31$--$2{,}40\GHz$, czyli
+\[
+ B\approx 2{,}40-2{,}31=0{,}09\GHz=90\MHz.
+\]
+Antena ma wąskie pasmo dopasowania przesunięte w dół względem nominalnego pasma 2,4 GHz. Przy 2,45 GHz nie spełnia przyjętego kryterium. Różnice minimów między zrzutami mogą wynikać m.in. z innej siatki częstotliwości i zmienności warunków pomiarowych.
+
+\subsubsection*{Antena ceramiczna ANT-868-USP}
+\para{ant868_1}{ANT-868-USP: zakres 100 kHz--4,5 GHz.}{ant868_1_2}{ANT-868-USP: zakres 818--918 MHz.}
+W szerokim zakresie (zdj.~\ref{fig:ant868_1}) widoczne są trzy przedziały dobrego dopasowania: około 850--870 MHz, 1869--1891 MHz i 3023--3175 MHz. Minima markerowe: $-21{,}0127\dB$ przy $862{,}580833\MHz$, $-11{,}5312\dB$ przy $1{,}882558\GHz$ i $-36{,}9873\dB$ przy $3{,}120031\GHz$. Dodatkowe przedziały nie oznaczają potwierdzonej przydatności anteny do pracy poza jej nominalnym pasmem (brak pomiaru zysku i sprawności w tych zakresach).
+
+W pomiarze zawężonym (zdj.~\ref{fig:ant868_1_2}) minimum pasma to $-31{,}0069\dB$ przy $860{,}333333\MHz$. Markery $850{,}144968\MHz$ ($-9{,}7976\dB$) i $870{,}221858\MHz$ ($-9{,}7071\dB$) leżą blisko granic; z przecięć progu odczytano około 850,5--869,7 MHz, a więc $B\approx19\MHz$. Minimum jest przesunięte o około $-7{,}7\MHz$ względem 868 MHz. Antena pozostaje dobrze dopasowana w okolicy 868 MHz.
+
+\subsubsection*{Antena ceramiczna 3100AT51A7200}
+\para{3100AT51A7200E-AEC_1_1}{3100AT51A7200: zakres 100 kHz--4,5 GHz.}{3100AT51A7200E-AEC_1_2}{3100AT51A7200: zakres 1--4,5 GHz.}
+Zdj.~\ref{fig:3100AT51A7200E-AEC_1_1} i \ref{fig:3100AT51A7200E-AEC_1_2} pokazują dwa głębokie minima przy 3,862514 GHz i 4,200007 GHz. W pierwszym pomiarze wartości wynoszą odpowiednio $-16{,}3626$ i $-16{,}9850\dB$, a w drugim $-16{,}3458$ i $-16{,}5971\dB$. Pomiędzy minimami poziom pozostaje poniżej $-10\dB$, tworząc jedno ciągłe pasmo.
+Markery graniczne przy 3,740510 GHz i 4,345794 GHz mają w pierwszym pomiarze wartości $-9{,}8977$ i $-10{,}0308\dB$, a w drugim $-10{,}1683$ i $-10{,}2300\dB$. Stąd
+\[
+ B\approx4{,}346-3{,}741=0{,}605\GHz=605\MHz.
+\]
+W instrukcji charakterystyka katalogowa obejmuje około 3,07--10,65 GHz. Pomiar kończy się na 4,5 GHz i nie pozwala ocenić całego katalogowego pasma UWB. W zmierzonym zakresie dopasowanie nie spełnia kryterium na jego całej dolnej części.
+
+\subsubsection*{Dipol eliptyczny}
+\para{dipol_1_1}{Dipol: zakres 100 kHz--4,5 GHz.}{dipol_1_2}{Dipol: zakres 300 kHz--4,5 GHz.}
+W pierwszym pomiarze (zdj.~\ref{fig:dipol_1_1}) markery wskazują $-43{,}0562\dB$ przy $3{,}127531\GHz$ oraz $-39{,}6557\dB$ przy $3{,}952512\GHz$. W drugim (zdj.~\ref{fig:dipol_1_2}) te same częstotliwości mają wartości $-30{,}0939$ i $-35{,}5524\dB$; rzeczywiste najgłębsze minimum przebiegu drugiego znajduje się około 3,15 GHz i wynosi około $-47\dB$ (odczyt graficzny, nie marker). Dolna granica w obu pomiarach leży około $2{,}887\GHz$ (marker M2: odpowiednio $-10{,}0679$ i $-10{,}1031\dB$). Do końca pomiaru charakterystyka nie przekracza progu $-10\dB$.
+\[
+ B\geq 4{,}5-2{,}887\approx1{,}61\GHz.
+\]
+Dipol wykazuje szerokie i dobre dopasowanie; pełna górna granica pasma pozostaje nieznana.
+
+\subsubsection*{Antena szerokopasmowa ANT-LTE-WS-SMA}
+\pojedynczy{lte_1_1}{ANT-LTE-WS-SMA: zakres 100 kHz--4,5 GHz.}
+Na zdj.~\ref{fig:lte_1_1} najniższe minimum markerowe przypada przy $1{,}027577\GHz$ ($-21{,}4519\dB$). Pozostałe minima markerowe: $1{,}470067\GHz$ ($-19{,}9439\dB$) i $2{,}287549\GHz$ ($-16{,}3709\dB$).
+Widoczne są także dodatkowe przedziały dopasowania około 1,70--1,81 GHz, 2,56--2,77 GHz oraz 3,85--3,97 GHz (odczyt z osi wykresu). W szerokim pomiarze granice odczytano z rozdzielczością rzędu kilkudziesięciu MHz.
+\para{lte_1_2}{ANT-LTE-WS-SMA: zakres 690--960 MHz.}{lte_1_3}{ANT-LTE-WS-SMA: zakres 1,71--2,17 GHz.}
+\para{lte_1_4}{ANT-LTE-WS-SMA: zakres 2,3--2,4 GHz.}{lte_1_5}{ANT-LTE-WS-SMA: zakres 2,5--2,7 GHz.}
+W zawężonych zakresach nominalnych otrzymano wyniki zestawione w tab.~\ref{tab:lte}. W części charakterystyki bliskiej progowi (zwłaszcza 840--875 MHz) niewielkie zmiany odczytu mogą zmienić granice przedziału.
+\begin{table}[H]\centering\small
+\caption{Dopasowanie ANT-LTE-WS-SMA w nominalnych zakresach pomiaru.}\label{tab:lte}
+\begin{tabularx}{\linewidth}{@{}l l l X@{}}
+\toprule
+Zakres [GHz] & Minimum [dB] & $f_{\min}$ [GHz] & Pasma $<-10$ dB [GHz]; szerokość [MHz]\\
+\midrule
+0,69--0,96 & $-15{,}77$ & 0,960 & ok. 0,84--0,96; 120\\
+1,71--2,17 & $-12{,}79$ & 2,170 & 1,71--1,80; 90 oraz 2,01--2,17; 160\\
+2,30--2,40 & $-17{,}82$ & 2,300 & 2,30--2,399; 99\\
+2,50--2,70 & $-12{,}04$ & 2,6997 & 2,51--2,70; 190\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Wartości przy krańcach przedziałów są minimami w tych przedziałach, a niekoniecznie częstotliwościami rezonansowymi. W zakresie 1,71--2,17 GHz widoczny jest też lokalny dołek około 1,74 GHz ($-12{,}1\dB$); marker M2 wskazuje $-11{,}8755\dB$ przy 1,754467 GHz. W poszczególnych pasmach nominalnych występują obszary niedopasowania, szczególnie około 0,69--0,84 GHz oraz 1,80--2,01 GHz. Antena jest wielopasmowa; nie spełnia kryterium w całym zakresie analizatora.
+
+\subsubsection*{Zestawienie wyników}
+\begin{table}[H]\centering\small
+\caption{Zbiorcze wyniki 1A: minimum oraz przedziały dopasowania.}\label{tab:1a}
+\begin{tabularx}{\linewidth}{@{}l l l X r@{}}
+\toprule
+Antena & $f_{\min}$ [GHz] & min. [dB] & Pasmo [GHz] (ok.) & $B$ [MHz] (ok.)\\
+\midrule
+W3008c (szeroki) & 2,34755 & $-23{,}42$ & 2,31--2,395 & 85\\
+\quad (zawężony) & 2,35167 & $-21{,}28$ & 2,31--2,40 & 90\\
+ANT-868-USP & 0,86033 & $-31{,}01$ & 0,8505--0,8697 & 19\\
+ & 1,88256 & $-11{,}53$ & 1,869--1,891 & 22\\
+ & 3,12003 & $-36{,}99$ & 3,023--3,175 & 152\\
+3100AT51A7200 & 4,20001 & $-16{,}99$ & 3,741--4,346 & 605\\
+Dipol eliptyczny & 3,12753 & $-43{,}06$ & 2,887--4,5 (do końca) & $\geq1610$\\
+ & $\approx3{,}15$ & $\approx-47$ & drugi przebieg & \\
+ANT-LTE-WS-SMA & 1,02758 & $-21{,}45$ & 0,85--1,15 & 300\\
+ & 1,47007 & $-19{,}94$ & 1,35--1,56 & 210\\
+ & & & 1,70--1,81 & 110\\
+ & 2,28755 & $-16{,}37$ & 2,12--2,39 & 270\\
+ & & & 2,56--2,77 & 210\\
+ & & & 3,85--3,97 & 120\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Zestawienie podaje oba pomiary W3008c i zawężony pomiar nominalnego pasma ANT-868-USP, a pozostałe pasma przede wszystkim z szerokich przebiegów. Różnice między pomiarami zawężonymi i szerokimi nie zostały uśrednione. Dla LTE minima i granice w nominalnych pasmach podano dodatkowo w tab.~\ref{tab:lte}. Anteny ceramiczne W3008c i ANT-868-USP wykazują wąskie pasma wokół głównych rezonansów. ANT-LTE-WS-SMA wykazuje kilka rozłącznych pasm. Dipol i antena 3100AT51A7200 mają szersze przedziały dopasowania w zmierzonym zakresie; dipol przekracza zakres pomiarowy. Samo $S_{11}$ nie pozwala wyznaczyć sprawności promieniowania ani zysku anteny.
+
+\subsection{Wpływ elementu metalowego na dopasowanie (1B)}
+\para{ceram_1_B_bezMet}{Antena ceramiczna 868 MHz bez elementu metalowego.}{ceram_1_B_Met}{Antena ceramiczna 868 MHz z elementem metalowym.}
+Zakres 818--918 MHz wskazuje, że badano antenę z pasma 868 MHz (prawdopodobnie ANT-868-USP, oznaczenie modelu wymaga potwierdzenia). Przy tej samej częstotliwości markera $860{,}5\MHz$ parametr $S_{11}$ zmienił się z $-23{,}0348\dB$ na $-17{,}4402\dB$:
+\[
+ \Delta\sdb=-17{,}4402-(-23{,}0348)=5{,}5946\dB.
+\]
+Odpowiada to wzrostowi mocy odbitej z około $0{,}50\%$ do $1{,}80\%$ mocy padającej. Po zbliżeniu metalu minimum przesunęło się w stronę mniejszych częstotliwości i nie pokrywa się już z markerem. Wartość markera M2 (2,512377 GHz) jest poza zakresem pomiaru, dlatego nie została wykorzystana.
+
+\para{dipol_1_B_bezMet}{Dipol eliptyczny bez elementu metalowego.}{dipol_1_B_Met}{Dipol eliptyczny z elementem metalowym.}
+Dla dipola (zdj.~\ref{fig:dipol_1_B_bezMet}--\ref{fig:dipol_1_B_Met}) markery znajdują się przy tych samych częstotliwościach, co umożliwia bezpośrednie porównanie.
+\begin{table}[H]\centering\small
+\caption{Porównanie wartości $S_{11}$ przy stałej częstotliwości.}\label{tab:metalmarkers}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Antena & $f$ [GHz] & Bez metalu [dB] & Z metalem [dB] & Zmiana [dB]\\
+\midrule
+Ceramiczna & 0,860500 & $-23{,}0348$ & $-17{,}4402$ & $+5{,}5946$\\
+Dipol & 3,175833 & $-31{,}1563$ & $-11{,}8507$ & $+19{,}3056$\\
+Dipol & 3,934167 & $-39{,}2311$ & $-14{,}5613$ & $+24{,}6698$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]\centering\small
+\caption{Minima i granice pasm oszacowane z przebiegów 1B (odczyt graficzny).}\label{tab:metalband}
+\begin{tabularx}{\linewidth}{@{}l l l X r@{}}
+\toprule
+Antena / wariant & $f_{\min}$ [GHz] & min. [dB] & Pasmo [GHz] & $B$ [MHz]\\
+\midrule
+Ceramiczna, bez & 0,8605 & $-23{,}03$ & 0,852--0,870 & 18\\
+Ceramiczna, z & 0,857 & $\approx-24$ & 0,848--0,866 & 18\\
+Dipol, bez & 3,12 & $\approx-45$ & 2,89--4,50 & $\geq1610$\\
+Dipol, z & 2,99 & $\approx-17{,}5$ & 2,84--3,58 & 740\\
+ & & & 3,76--4,08 & 320\\
+ & & & 4,25--4,50 & $\geq250$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Dla anteny ceramicznej obserwuje się przesunięcie minimum o około $-3{,}5\MHz$ i praktycznie niezmienioną szerokość pasma (około 18 MHz w obu przypadkach); głębokość rzeczywistego minimum nie uległa wyraźnemu pogorszeniu, mimo że przy pierwotnej częstotliwości markera dopasowanie jest słabsze. Dla dipola metal silnie spłyca minima, a pierwotnie ciągły przedział dopasowania rozdziela się na kilka pasm. W zmierzonym zakresie dipol z metalem spełnia kryterium łącznie przez około 1,31 GHz wobec około 1,61 GHz bez metalu.
+Przewodnik znajdujący się w bliskim polu anteny powoduje indukowanie prądów i zmianę rozkładu pola, co zmienia impedancję wejściową, częstotliwości rezonansu i wartość odbicia. Wpływ metalu zależy od jego położenia i geometrii; nie można z samego $S_{11}$ wywnioskować zmiany zysku anteny.
+
+\subsection{Badanie transmisji między antenami (1C)}
+Zmierzono charakterystykę $S_{21}$ toru z dwiema antenami wąskopasmowymi w zakresie 820--970 MHz. Zarejestrowano cztery przebiegi, zmieniając położenie elementów stanowiska pomiarowego. Nie zapisano dokładnych położeń ani tego, który element przesuwano w poszczególnych pomiarach, dlatego przebiegi oznaczono numerami 1--4, bez przypisywania im konkretnych odległości lub obecności przeszkody metalowej.
+
+Na wszystkich zrzutach markery ustawiono na 868,5 MHz (pasmo nominalne anten 868 MHz) i 940,207510 MHz (poza pasmem dopasowania). Z pomiaru ANT-868-USP w punkcie 1A (zdj.~\ref{fig:ant868_1_2}) wynika jednak, że minimum $S_{11}$ w paśmie nominalnym występuje przy 860,333333 MHz. Przyjęto tę częstotliwość jako punkt odniesienia do właściwego porównania w 1C. Zakłada się, na podstawie zakresu pomiarowego, że w 1C użyto anten tego typu; dokładny model obu anten nie jest widoczny na ekranie analizatora.
+
+\para{21_1_C_1}{Transmisja $S_{21}$ -- ustawienie 1.}{21_1_C_2}{Transmisja $S_{21}$ -- ustawienie 2.}
+\para{21_1_C_3}{Transmisja $S_{21}$ -- ustawienie 3.}{21_1_C_4}{Transmisja $S_{21}$ -- ustawienie 4.}
+
+Ponieważ dla 860,33 MHz nie ustawiono markera, wartości $S_{21}$ odczytano graficznie z oryginalnych przebiegów. Jedna działka pozioma odpowiada 15 MHz, a pionowa 6 dB. Szukana częstotliwość znajduje się
+\[
+ \frac{860{,}333-820}{15}\approx 2{,}69
+\]
+działki od lewej krawędzi wykresu. Z tego miejsca odczytano poziom przebiegu względem poziomych linii siatki, zaokrąglając do 0,5 dB. Są to odczyty przybliżone (orientacyjna niepewność odczytu rzędu 0,5--1 dB, nie niepewność całego pomiaru). Wartości przy 868,5 MHz i 940,21 MHz przepisano bezpośrednio z markerów, zachowując je jako dane źródłowe.
+
+\begin{table}[H]\centering\small
+\caption{Porównanie transmisji dla częstotliwości minimum $S_{11}$ oraz częstotliwości niedopasowania.}\label{tab:s21}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{$S_{21}$ [dB]} & \\
+\cmidrule(lr){2-4}
+Pomiar & 860,33 MHz (ok.) & 868,5 MHz & 940,21 MHz & $\Delta$ [dB] (ok.)\\
+\midrule
+1 & $-33{,}5$ & $-32{,}4367$ & $-42{,}8742$ & $9{,}4$\\
+2 & $-34{,}5$ & $-34{,}9727$ & $-43{,}7229$ & $9{,}2$\\
+3 & $-49{,}5$ & $-46{,}6540$ & $-49{,}3335$ & $-0{,}2$\\
+4 & $-38{,}5$ & $-38{,}2074$ & $-44{,}9685$ & $6{,}5$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Różnicę transmisji wyznaczono dla częstotliwości minimum $S_{11}$ i częstotliwości niedopasowania:
+\[
+ \Delta=S_{21,\mathrm{dB}}(860{,}33\MHz)
+          -S_{21,\mathrm{dB}}(940{,}21\MHz).
+\]
+Przykładowo dla pomiaru 1:
+\[
+ \Delta\approx -33{,}5-(-42{,}8742)\approx9{,}4\dB,\qquad
+ \frac{P_{\rm wy,860}}{P_{\rm wy,940}}\approx10^{9{,}4/10}\approx8{,}7
+\]
+(przy jednakowej mocy pobudzenia). Dla częstotliwości nominalnej 868,5 MHz różnice względem 940,21 MHz wynosiły odpowiednio 10,44; 8,75; 2,68 oraz 6,76 dB.
+
+W pomiarach 1, 2 i 4 transmisja przy częstotliwości dobrego dopasowania była wyraźnie lepsza niż przy 940,21 MHz. W pomiarze 3 oba poziomy są praktycznie równe w granicach dokładności odczytu. Niedopasowanie powoduje odbicie części mocy, lecz na parametr $S_{21}$ całego toru wpływają także położenie i orientacja anten, charakterystyki promieniowania oraz propagacja wielodrogowa. Zmiana ustawienia stanowiska może zatem wzmocnić lub osłabić odebrany sygnał na skutek interferencji fal. Nieregularności przebiegów w okolicy 925--960 MHz dodatkowo ograniczają możliwość przypisania różnic wyłącznie niedopasowaniu. Pomiary potwierdzają, że dobre dopasowanie sprzyja transmisji, ale samo nie gwarantuje jej maksymalnego poziomu.
+
+\input{zadanie2}
+\input{zadanie3}
+\clearpage
+\input{zadanie4}
+
+\section*{Wnioski końcowe}
+\addcontentsline{toc}{section}{Wnioski końcowe}
+Pomiary $S_{11}$ wykazały wąskie pasma dopasowania anten W3008c i ANT-868-USP, kilka rozłącznych pasm anteny LTE oraz szeroki przedział dopasowania dipola eliptycznego. Metal w pobliżu anten zmieniał dopasowanie, szczególnie silnie w przypadku dipola. W trzech z czterech pomiarów $S_{21}$ transmisja przy 860,33 MHz, gdzie $S_{11}$ osiągało minimum, była wyraźnie lepsza niż przy 940,21 MHz. W czwartym różnica mieściła się w niepewności odczytu.
+
+Przesunięcie rotora zmieniało kształt przebiegów w pomiarach wąskopasmowych, co wskazuje na wpływ geometrii stanowiska i odbić. W pomiarach impulsowych nierównomierność w badanych położeniach dipola wyniosła około $2{,}5\dB$ i wzrosła do około $2{,}8\dB$ po dodaniu metalu. Zmiana wzajemnej orientacji dipoli zmniejszała napięcie międzyszczytowe i zmieniała kształt odebranego impulsu.
+
+\section*{Uwagi do weryfikacji przed oddaniem}
+\begin{itemize}
+  \item Potwierdzić datę wykonania i datę złożenia sprawozdania. W wersji zespołu widnieje numer 53. Dostępna karta zadań ma numer 52 i datę 13.11.2026, a analizator widma na zrzutach pokazuje 19.11.2026.
+  \item Potwierdzić model anteny ceramicznej w 1B oraz modele anten i szczegóły czterech ustawień w 1C. W tej serii zmieniano położenie elementów stanowiska.
+  \item W zadaniu 2A pomiar 3100AT51A7200 wykonano poza pasmem pracy anteny z powodu zakresu generatora. W zadaniu 4 potwierdzić przypisanie przebiegu o $U_{pp}\approx89\mV$ do ustawienia $90^\circ$.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{instrukcja}
+J.~Kołakowski, \emph{Podstawy transmisji bezprzewodowej. Laboratorium. Ćwiczenie T4 -- Badanie anten}, instrukcja v1.5, Warszawa 2026.
+\end{thebibliography}
+
+\end{document}
