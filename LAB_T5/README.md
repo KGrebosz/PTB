@@ -1,41 +1,37 @@
-# PTB T5 — Badanie sygnałów CDMA
+# T5 — Badanie sygnałów CDMA
 
-Sprawozdanie zespołu 53, przygotowane na podstawie karty v1.5.0 oraz zrzutów z katalogu `LABT5` (pierwotnie w repozytorium T3). Układ oparty na T2/T4.
+Sprawozdanie zespołu 53, WEiTI PW. Autorzy — Błażej Marczuk, Kacper Grębosz i Igor Reszka.
+
+- [Sprawozdanie w PDF](Sprawozdanie_T5_zespol_53.pdf) i [źródło XeLaTeX](main.tex)
+- [Brakujące pomiary, metadane i procedury](BRAKI_T5.md)
+- [Instrukcja v1.5.0](instrukcja/) z [kartą pomiarową](instrukcja/karta_2.jpg) oraz [oryginalne zrzuty](LABT5/)
 
 ## Kompilacja
 
-W Overleaf zaimportuj całe repozytorium (lub ZIP), wybierz `main.tex` i XeLaTeX. Lokalnie: `latexmk -xelatex main.tex`.
+Polecenia należy uruchomić w katalogu `LAB_T5`. Pliki w `kadry/` i `wykresy/` są dołączone, więc do zbudowania PDF wystarczy XeLaTeX z pakietami języka polskiego i fontami Latin Modern oraz latexmk.
 
-## Obliczenia (Python)
-
-Dane: `karta/ber_fer.csv`.
-```bash
-pip install -r requirements.txt
-python python/analiza_cdma.py
+```sh
+latexmk -xelatex -interaction=nonstopmode -halt-on-error -jobname=Sprawozdanie_T5_zespol_53 main.tex
 ```
-Skrypt generuje `wykresy/ber_fer.pdf`, `wykresy/tab_ber_fer.tex` i `wykresy/obliczenia.tex` (SF, zysk rozpraszania, SIR). Pliki wynikowe są w repozytorium, więc do samej kompilacji Overleaf nie trzeba uruchamiać Pythona. Ostatni wiersz tabeli nie ma końcowego separatora, a `main.tex` zamyka go jawnie przed regułą `booktabs`, co usuwa błąd `Misplaced noalign`.
 
-## Stan po audycie — 16.12.2026
+W Overleaf należy ustawić `LAB_T5/main.tex` jako dokument główny i wybrać XeLaTeX. Przy imporcie samej zawartości katalogu T5 dokumentem głównym jest `main.tex`. Bez latexmk uruchomić XeLaTeX co najmniej dwa razy, aż ustabilizują się odwołania. Plik wynikowy z domyślną nazwą będzie wtedy nosił nazwę `main.pdf`.
 
-- Sprawdzono tabelę BER/FER względem ręcznie wypełnionej karty pomiarowej.
-- Skorygowano dwa błędy transkrypcji: SIR dla Gain 1,8 z `-6.953` na `-6.553 dB` oraz BER dla 80 kb/s i Gain 1,4 z `0.018` na `0.019`.
-- Wygenerowano ponownie tabelę LaTeX i wykres BER/FER na podstawie poprawionego CSV.
-- Raport uzupełniono o zrzut wariantu podstawowego odbiornika z tekstem widocznym w Diagnostic Viewer oraz doprecyzowano interpretację wpływu szumu.
-- Naprawiono błąd generatora tabeli, który blokował kompilację przy końcowej regule tabeli; test składni PDFLaTeX przeszedł z zastępczymi obrazami. Pełnej kompilacji z właściwymi zrzutami i XeLaTeX nie potwierdzono.
-- Szczegółowa lista statusów i brakujących dowodów znajduje się w [AUDYT_T5.md](AUDYT_T5.md).
+## Odtworzenie obliczeń i ilustracji
 
-## Przed oddaniem
+```sh
+python -m pip install -r requirements.txt
+python python/analiza_cdma.py
+python python/kadry.py
+```
 
-1. **1.1a:** dodać przebieg i widmo surowych danych (obecne zrzuty pokazują symbole QPSK, kod rozpraszający i sygnał DSSS).
-2. **1.1b:** wykonać udokumentowany wariant ze zmianą szybkości danych; obecne zrzuty dokumentują przede wszystkim zmianę szybkości czipowej.
-3. **2.1b:** zapisać wartość opóźnienia i potwierdzić ustawienie bloku Delay: `Columns as channels (frame based)`.
-4. **3.1:** jeżeli jest dostępna, dopisać liczbę ramek użytych do wyznaczenia FER.
-5. **4.2:** porównać dane nadane i odebrane albo zapisać BER, aby rozstrzygnąć, czy przesunięcie kodu wywołało błędy bitowe.
-6. **5.1:** odnaleźć plik 15-sekundowej rejestracji IQ/baseband; zrzut ustawienia Stop Time nie potwierdza zapisu pliku.
-7. **5.2a:** potwierdzić odbiór tekstu/ramki po wyłączeniu Coarse Frequency Compensation.
-8. **5.2b:** powtórzyć test z włączonym Symbol Synchronizer i wyłączonym wyłącznie Carrier Synchronizer. Obecny zrzut wyłącza niewłaściwy blok i kończy symulację błędem.
-9. Uzupełnić daty oraz sprawdzić pełną kompilację PDF.
+Po regeneracji ponownie wykonać kompilację. Skrypt obliczeniowy czyta [osiem wierszy CSV](karta/ber_fer.csv), sortuje je według SIR i zapisuje tabelę, makra oraz wykres wektorowy w `wykresy/`. Liniowy stosunek mocy to 10 do potęgi SIR[dB]/10. Obydwie osie są logarytmiczne. Zerowy FER dla 80 kb/s pozostaje w tabeli i nie jest zastępowany dodatnią wartością na wykresie.
 
-Nie należy powtarzać zadań 1.1c, 2.1a ani 4.1 — istnieją dla nich odpowiednie zrzuty i opis. Zadanie 3.1 ma komplet punktów pomiarowych dla obu przepływności; wymaga jedynie uzupełnienia metadanych, jeśli są dostępne.
+Szerokości 40, 200, 600 i 800 kHz są odczytami między minimami widma, a nie wynikiem pomiaru pasma 99% mocy. Ilorazy szerokości dają 5, 15 i 20 czipów na symbol. Różnica 3,98 dB wynika z porównania 200 i 80 kb/s przy wspólnej szybkości czipowej.
 
-Nie modyfikowano źródłowych repozytoriów T2, T3 ani T4.
+Skrypt `kadry.py` wycina prostokąty w oryginalnej rozdzielczości bez przeskalowania i retuszu. Współrzędne w skrypcie pozwalają powiązać każdy kadr z plikiem źródłowym. Wartość ok. 0,55 w 4.2 jest odczytem geometrycznym z diagramu (ok. 43 piksele od osi przy ok. 78 pikselach na jednostkę), a nie wynikiem porównania bitów.
+
+## Zakres weryfikacji
+
+Sprawdzono trzy strony instrukcji, 22 zrzuty, osiem wierszy pomiarów, wykres i skład 13 stron PDF z oryginalnymi grafikami. Wariant zmiany wyłącznie szybkości danych w 1.1b oraz wyłączenie synchronizacji nośnej w 5.2b omówiono teoretycznie. W 5.2 potwierdzono czytelny fragment ASCII w konfiguracji podstawowej. Ograniczenia pozostałych pomiarów opisuje [BRAKI_T5.md](BRAKI_T5.md).
+
+[AUDYT_T5.md](AUDYT_T5.md) opisuje wcześniejszą wersję. W repozytorium nie ma slajdów wykładowych, modeli Simulinka, skryptów inicjalizacyjnych MATLAB ani pliku IQ. W bibliografii raportu podano instrukcję i źródła techniczne wykorzystane do sprawdzenia teorii.
