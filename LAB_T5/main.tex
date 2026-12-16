@@ -107,7 +107,7 @@ Po skupieniu widma sygnału zmodulowanego i odtworzonego praktycznie się pokryw
 
 \subsection{Opóźnienie sekwencji skupiającej (2.1b)}
 \para{2_1_b_skuipny_bez_opoznienai}{fig:21b0}{Widma przy zsynchronizowanym kodzie.}{2_1_b_skuipny_opoznienai}{fig:21bd}{Widma po wprowadzeniu opóźnienia.}
-Bez opóźnienia wyraźnie pojawia się wąski listek sygnału skupionego. Po opóźnieniu w bloku \texttt{Delay} widma praktycznie się pokrywają w szerokim paśmie: skupienie nie jest skuteczne. Wartość wprowadzonego opóźnienia nie jest widoczna na zrzutach.
+Bez opóźnienia wyraźnie pojawia się wąski listek sygnału skupionego. Po opóźnieniu w bloku \texttt{Delay} widma praktycznie się pokrywają w szerokim paśmie: skupienie nie jest skuteczne. Wartość wprowadzonego opóźnienia i ustawienie parametru \texttt{Input processing = Columns as channels (frame based)} nie są czytelne na zrzutach; dokumentacja potwierdza więc efekt widmowy, ale nie pełną konfigurację bloku.
 
 \pytania
 \textbf{Q2.1.} Brak synchronizacji kodu powoduje spadek korelacji, utratę zysku rozpraszania i może uniemożliwić poprawny odbiór. Synchronizację uzyskuje się przez przeszukanie faz kodu w celu znalezienia maksimum korelacji, a następnie śledzenie jego położenia. Można wykorzystać znaną preambułę.
@@ -120,7 +120,7 @@ Dla zgodnego kodu $c[n]^2=1$ i użyteczne składowe sumują się zgodnie. Skutec
 
 \section{Badanie transmisji DSSS w obecności zakłóceń}
 \subsection{Zależność BER i FER od SIR (3.1)}
-W modelu \texttt{zad3.slx} zmieniano poziom zakłócenia (blok \texttt{Gain}) dla przepływności 80 i 200 kb/s. Wyniki przepisano z karty pomiarowej do pliku CSV. Obliczenia, tabelę i wykresy wygenerowano skryptem Python (NumPy, Matplotlib), porządkując pomiary według SIR. FER oznacza tutaj udział ramek, których odbiornik nie był w stanie zsynchronizować, zgodnie z poleceniem w instrukcji.
+W modelu \texttt{zad3.slx} zmieniano poziom zakłócenia (blok \texttt{Gain}) dla przepływności 80 i 200 kb/s. Wyniki przepisano z ręcznej karty pomiarowej do pliku CSV. Podczas kontroli transkrypcji poprawiono SIR dla Gain 1,8 z $-6{,}953$ na $-6{,}553\dB$ oraz BER dla 80 kb/s i Gain 1,4 z 0,018 na 0,019. Są to korekty przepisu, a nie nowe pomiary. Obliczenia, tabelę i wykresy wygenerowano skryptem Python (NumPy, Matplotlib), porządkując pomiary według SIR. FER oznacza tutaj udział ramek, których odbiornik nie był w stanie zsynchronizować, zgodnie z poleceniem w instrukcji.
 \begin{table}[H]\centering\small
 \caption{Bitowa i ramkowa stopa błędu w funkcji SIR.}\label{tab:berfer}
 \begin{tabular}{rrrrrr}
@@ -129,10 +129,10 @@ Gain & SIR [dB] & \multicolumn{2}{c}{BER} & \multicolumn{2}{c}{FER}\\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
  & & 80 kb/s & 200 kb/s & 80 kb/s & 200 kb/s\\
 \midrule
-\input{wykresy/tab_ber_fer.tex}
+\input{wykresy/tab_ber_fer.tex}\tabularnewline
 \bottomrule
 \end{tabular}
-\par\footnotesize $^*$ Odczyty z ręcznie zapisanej tabeli do potwierdzenia przed oddaniem.
+\par\footnotesize Dane przepisano z ręcznej karty pomiarowej; liczby przebadanych ramek nie zapisano.
 \end{table}
 Wymagana skala podwójnie logarytmiczna oznacza użycie liniowego stosunku mocy $SIR=10^{SIR_{\mathrm{dB}}/10}$ na osi logarytmicznej. Przykładowo $-7{,}964\dB$ odpowiada SIR około $\sirExample$. Punkt FER=0 pozostawiono w tabeli, ale nie naniesiono go na oś logarytmiczną.
 \begin{figure}[H]\centering
@@ -153,9 +153,9 @@ Z zależności wykładowej \cite{wyklad}
 wynika większa odporność transmisji wolniejszej (przy tej samej modulacji różnica zysku dla obu przepływności pozostaje taka sama). Przy SIR $-7{,}964\dB$ BER wynosi odpowiednio 0,059 i 0,140. Nieznana liczba badanych ramek nie pozwala interpretować FER=0 jako dowodu zerowego prawdopodobieństwa błędu. Nie utożsamiamy bez dodatkowych założeń zmierzonego SIR z $E_c/I_0$.
 
 \pytania
-\textbf{Q3.1.} W rzeczywistym systemie CDMA można zmniejszać przepływność i zwiększać SF, aby zachować wymaganą jakość przy silniejszych zakłóceniach. Podobny efekt uzyskuje się przy szumie szerokopasmowym, gdyż przy stałej mocy i mniejszej szybkości danych wzrasta energia przypadająca na bit.
+\textbf{Q3.1.} W rzeczywistym systemie CDMA można zmniejszyć przepływność danych i zwiększyć SF, aby podnieść energię przypadającą na bit przy stałej mocy i szybkości czipowej. W obecności szumu szerokopasmowego samo rozpraszanie nie usuwa szumu białego; korzyść przy niższej przepływności wynika z większego $E_b$ i tym samym większego $E_b/N_0$. Zysk rozpraszania szczególnie pomaga ograniczać wpływ wąskopasmowych zakłóceń oraz interferencji innych użytkowników.
 
-\textbf{Q3.2.} Przy zwiększonym obciążeniu systemu należy kontrolować moc nadawania użytkowników (ograniczenie efektu bliski--daleki) oraz, w razie potrzeby, obniżyć szybkość danych i zwiększyć SF. Samo zwiększanie mocy wszystkich użytkowników zwiększa też interferencje.
+\textbf{Q3.2.} Przy zwiększonym obciążeniu należy stosować regulację mocy nadawania (power control), aby ograniczyć efekt bliski--daleki, oraz adaptować przepływność i SF. Dla użytkowników o różnych wartościach $G_p$, przy tej samej wymaganej wartości $E_b/I_0$, stosunki mocy emisji należy dobierać odwrotnie proporcjonalnie do współczynników rozpraszania \cite{wyklad}. Zwiększanie mocy wszystkich użytkowników jednocześnie podnosi poziom interferencji.
 
 \section{Badanie właściwości systemu CDMA}
 \subsection{Widma i konstelacje sygnałów (4.1)}
@@ -193,11 +193,12 @@ Kolejne etapy przetwarzania w modelu:
 \item \texttt{Phase Offset Detection}, \texttt{Complex Phase Shift}: oszacowanie i kompensacja pozostałego błędu fazy; demodulacja QPSK oraz konwersja bitów na znaki ASCII.
 \end{enumerate}
 \pojedynczy{5_2_blizej}{fig:52iq}{Konstelacje na kolejnych wyjściach toru odbiorczego.}
-Na wejściu odbiornika widoczna jest niewielka chmura próbek; po wstępnej kompensacji częstotliwości (Diagram8 na zdj.~\ref{fig:52model}) punkty nadal tworzą obszar blisko środka. Diagram9 (za synchronizatorem symbolowym, przed synchronizatorem nośnej) pokazuje pierścień, typowy dla obracającej się fazy; Diagram1 (za synchronizatorem nośnej) -- cztery skupiska QPSK. Za układem skupiającym (Diagram2) widoczne są skupiska o różnych modułach, m.in. dla pośrednich położeń kodu i okien sumowania; bez kodu modelu nie można przypisać każdego z nich konkretnej przyczynie. Diagram3 pokazuje punkt blisko zera, dlatego nie stanowi samodzielnego potwierdzenia poprawnej detekcji. Na pełnym zrzucie \texttt{5\_2\_wszytko.png} widoczny jest jednak tekst ASCII zaczynający się od \texttt{Lorem ipsum}, co wskazuje na odzyskanie danych w wariancie podstawowym.
+\pojedynczy{5_2_wszytko}{fig:52ascii}{Pełny zrzut wariantu podstawowego; tekst w Diagnostic Viewer jest jakościową przesłanką odzyskania danych ASCII.}
+Na wejściu odbiornika widoczna jest niewielka chmura próbek; po wstępnej kompensacji częstotliwości (Diagram8 na zdj.~\ref{fig:52model}) punkty nadal tworzą obszar blisko środka. Diagram9 (za synchronizatorem symbolowym, przed synchronizatorem nośnej) pokazuje pierścień, typowy dla obracającej się fazy; Diagram1 (za synchronizatorem nośnej) -- cztery skupiska QPSK. Za układem skupiającym (Diagram2) widoczne są skupiska o różnych modułach, m.in. dla pośrednich położeń kodu i okien sumowania; bez kodu modelu nie można przypisać każdego z nich konkretnej przyczynie. Diagram3 pokazuje punkt blisko zera, dlatego nie stanowi samodzielnego potwierdzenia poprawnej detekcji. Na pełnym zrzucie \texttt{5\_2\_wszytko.png} w Diagnostic Viewer widoczny jest tekst zaczynający się od \texttt{Lorem ipsum}. Jest to jakościowa przesłanka uzyskania wyjścia ASCII w wariancie podstawowym; zrzut nie zawiera jednak niezależnego porównania całego payloadu z danymi nadanymi.
 
 \subsection{Wpływ wyłączenia bloków (5.2a--b)}
 \pojedynczy{5_2_comment_a}{fig:52a}{Wariant A: wyłączona wstępna kompensacja częstotliwości.}
-Po wyłączeniu \texttt{Coarse Frequency Compensation} synchronizator nośnej nadal formuje cztery skupiska. Zrzut nie pokazuje odzyskanego tekstu ani liczby poprawnych ramek, dlatego nie można jednoznacznie potwierdzić poprawnego odbioru danych.
+Po wyłączeniu \texttt{Coarse Frequency Compensation} symulacja dochodzi do około $T=14{,}839$ s, a na wyjściu synchronizatora nośnej nadal widać cztery skupiska. Zrzut nie pokazuje jednak odzyskanego tekstu ani liczby poprawnych ramek, dlatego nie można jednoznacznie potwierdzić poprawnego odbioru danych.
 
 \pojedynczy{5_2_comment_b}{fig:52b}{Zapisany wariant B: wyłączony synchronizator symbolowy.}
 W zapisanym wariancie B wyłączony jest \texttt{Symbol Synchronizer}, a nie wymagany w instrukcji \texttt{Carrier Synchronizer}. Symulacja zatrzymuje się w chwili $T=0$ z błędem rozmiaru tablicy w bloku MATLAB Function (limit 2100, rozmiar 4064). Podobnie w zapisanym wariancie A+B wyłączone są kompensator częstotliwości i synchronizator symbolowy, a zrzut ma $T=0$. Nie są to wyniki pomiaru wymaganego wariantu B.
