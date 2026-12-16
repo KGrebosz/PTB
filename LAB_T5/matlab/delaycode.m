@@ -12,5 +12,3 @@ add_line(m,s.Outport(1),h.Inport(1),'autorouting','on');
 add_line(m,h.Outport(1),d.Inport(2),'autorouting','on');
 disp(get_param(b,'InputProcessing'));
 end
-
-
