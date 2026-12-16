@@ -26,14 +26,17 @@ def main():
     OUT.mkdir(exist_ok=True)
     # Wiersze tabeli bez powielania danych w main.tex.
     lines = []
-    for r in rows:
+    for i, r in enumerate(rows):
         cells = []
         for c in COLS:
             val = r[c].replace('.', '{,}')
             star = '^*' if c in r['uwagi'].split(';') else ''
             cells.append('$' + val + star + '$')
-        lines.append(' & '.join(cells) + r' \\')
-    (OUT / 'tab_ber_fer.tex').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+        row = ' & '.join(cells)
+        if i < len(rows) - 1:
+            row += ' ' + chr(92) * 2
+        lines.append(row)
+    (OUT / 'tab_ber_fer.tex').write_text('\n'.join(lines), encoding='utf-8')
     # Szerokości listków głównych: odczyty graficzne, nie pomiar B99.
     b = np.array([[40, 200], [40, 600], [40, 800]])
     sf = b[:, 1] / b[:, 0]
