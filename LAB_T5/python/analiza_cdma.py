@@ -21,7 +21,7 @@ def main():
         rows = sorted(csv.DictReader(f), key=lambda r: float(r['sir_db']))
     a = np.array([[float(r[c]) for c in COLS] for r in rows])
     if a.shape != (8, 6) or len(set(a[:, 0])) != 8 or np.any(np.diff(a[:, 1]) <= 0):
-        raise ValueError('Oczekiwano o?miu r??nych warto?ci Gain i SIR')
+        raise ValueError('Oczekiwano ośmiu różnych wartości Gain i SIR')
     if not np.isfinite(a).all() or np.any((a[:, 2:] < 0) | (a[:, 2:] > 1)):
         raise ValueError('Niepoprawne dane BER/FER')
     sir = 10 ** (a[:, 1] / 10)
@@ -33,6 +33,12 @@ def main():
         for c in COLS:
             val = r[c].replace('.', '{,}')
             star = '^*' if c in r['uwagi'].split(';') else ''
+            # Wyrównanie separatorów bez dopisywania cyfr do pomiaru.
+            if c in ('ber80', 'ber200', 'fer80', 'fer200'):
+                decimals = len(r[c].partition('.')[2])
+                pad = ('' if decimals else '{,}') + '0' * (4 - decimals)
+                if pad:
+                    val += r'\phantom{' + pad + '}'
             cells.append('$' + val + star + '$')
         cells.insert(2, '$' + f'{sir[i]:.4f}'.replace('.', '{,}') + '$')
         row = ' & '.join(cells)
