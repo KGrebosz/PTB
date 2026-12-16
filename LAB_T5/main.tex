@@ -105,16 +105,16 @@ Dla zgodnego kodu $x[n]c[n]=a_k c^2[n]=a_k$. Na rys.~\ref{skup} minima przed roz
 \rys{delay2}{Wejście (żółte) i wyjście (niebieskie) bez opóźnienia i po opóźnieniu kodu.}{\duet{zgodny}{przesuniety}}
 Po opóźnieniu repliki zanikł wąski szczyt wyjściowy (rys.~\ref{delay2}). W osobnej symulacji blok \textit{Delay} przed mnożnikiem pracował w trybie \textit{Columns as channels}. Jedna próbka odpowiadała jednemu czipowi ($2{,}5\us$). Przy opóźnieniu dwóch czipów korelacja okresowa kodu spadła z 1 do $-0{,}0159$, a średnia moc za znormalizowanym integratorem z 1 do 0,0311.
 
-\pyt{Q2.1}{Jak odzyskać synchronizację kodu?}
-Odbiornik szuka maksimum modułu korelacji ze znaną preambułą, a następnie śledzi je, porównując wyniki dla wcześniejszej i późniejszej repliki.
+\pyt{Q2.1}{Jak brak synchronizacji wpływa na odbiór i jak odzyskać synchronizację?}
+Po przesunięciu kodu część składników sumy znosi się. Przy małym przesunięciu decyzje mogą pozostać poprawne, ale spada odporność na szum. Gdy korelacja jest bliska zeru, sygnał użyteczny praktycznie zanika na wyjściu korelatora. Odbiornik przeszukuje fazy kodu na znanej preambule, wybiera maksimum modułu korelacji i śledzi je, porównując wyniki dla wcześniejszej i późniejszej repliki.
 
-\pyt{Q2.2}{Co wyznacza wyjście korelatora?}
-Dla repliki przesuniętej o $d$ czipów i bez szumu, w oknie symbolu $k$ otrzymujemy
+\pyt{Q2.2}{Jak działa korelator i jakie cechy kodu ułatwiają odbiór?}
+Korelator mnoży próbki przez lokalną replikę kodu i uśrednia iloczyny w czasie symbolu. Dla przesunięcia o $d$ czipów, bez szumu, otrzymujemy
 \begin{equation}\label{eq:korel}
  z_k(d)=\frac{1}{N}\sum_{n=0}^{N-1}r_k[n]c_k[n-d]
  =a_k\frac{1}{N}\sum_{n=0}^{N-1}c_k[n]c_k[n-d]=a_k\rho_k(d).
 \end{equation}
-Dla $d=0$ mamy $\rho_k(0)=1$. Spadek modułu korelacji osłabia odzyskany symbol.
+Dla $d=0$ mamy $\rho_k(0)=1$, więc $z_k=a_k$. Wąski szczyt autokorelacji i niskie listki boczne ułatwiają rozpoznanie właściwej fazy kodu. Mała korelacja wzajemna ogranicza wpływ innych użytkowników.
 \clearpage
 \endgroup
 \section{Transmisja DSSS w obecności zakłóceń}
@@ -148,9 +148,9 @@ Przy średniej mocy odbieranej $P_s$ energia bitu wynosi $E_b=P_s/R_b$, a energi
  \frac{E_b}{I_0}=\frac{E_c}{I_0}\frac{R_c}{R_b}
  =\frac{E_c}{I_0}\frac{SF}{m},\qquad G_p=\frac{R_c}{R_b}.
 \end{equation}
-W zadaniu 1 $SF$ oznacza liczbę czipów na symbol. Dla QPSK energia bitu jest o $3{,}01\dB$ mniejsza od energii symbolu. W skrypcie zadania 3 parametr \texttt{p.SF} ma inną definicję. Wynosi 5 lub 2 i odpowiada stosunkowi $R_c/R_b$ dla nominalnych szybkości źródła. W samym mnożniku na symbol przypada 5 lub 2 czipy, czyli 2,5 lub 1 czip na bit szybkiego toru odbiorczego. Stosunek obu zysków pozostaje taki sam.
+W równaniu~\eqref{eq:energia} $SF=R_c/R_s$ oznacza liczbę czipów na symbol, a $G_p=SF/2$ liczbę czipów na bit QPSK. W skrypcie \texttt{p.SF} jest ilorazem \texttt{p.symbolRate} i \texttt{p.dataRate}. Dla nominalnych 80 i 200~kb/s daje to 5 i 2. Blok \textit{Repeat} powiela jednak każdy \emph{symbol} QPSK odpowiednio 5 i 2 razy. W rozpraszanym ciągu na jeden bit przypada więc średnio 2,5 i 1 czip. Szybkości podane w tabeli~\ref{tab:ber} odnoszą się do źródła.
 
-Przy wspólnym $R_c$ oraz jednakowej modulacji i kodowaniu czynnik $m$ znika z ilorazu. Dla obu badanych szybkości różnica zysku wynosi
+Ponieważ w obu próbach jeden symbol przenosi dwa bity, podzielenie obu wartości $SF$ przez dwa nie zmienia ich stosunku. Różnica zysku wynosi
 \begin{equation}\label{eq:zysk}
  \frac{SF_{80}}{SF_{200}}=\frac{G_{p,80}}{G_{p,200}}=\frac{200}{80}=2{,}5,
  \qquad \Delta G_p=10\log_{10}(2{,}5)\simeq\deltaGp\dB.
@@ -176,7 +176,7 @@ W obu widmach na rys.~\ref{tx} dominuje grupa składowych wokół zera, a słabs
 W sygnale sumarycznym próbki wypełniają środek konstelacji. Po mnożeniu wyraźniej widać skupienia wzdłuż przekątnych, a centralne maksimum widma wzrasta z około 13 do 24~dBm (rys.~\ref{rx}). Nadal występują szerokopasmowe składowe drugiego użytkownika. Na tym etapie jego próbki zmieniły znaki zgodnie z kodem odbiornika, ale ich suma w czasie symbolu nie została jeszcze wyznaczona.
 \clearpage
 \subsection*{Separacja kanałów kodowych}
-Dla dwóch użytkowników $r[n]=A_1a_1c_1[n]+A_2a_2c_2[n]$. Przy zgodnym taktowaniu i ortogonalnych kodach Walsha o długości $N$ odbiornik pierwszego użytkownika uzyskuje
+Dla $r[n]=A_1a_1c_1[n]+A_2a_2c_2[n]$ i idealnych, zsynchronizowanych słów Walsha o poziomach $\pm1$ odbiornik pierwszego użytkownika uzyskuje
 \begin{equation}\label{eq:walsh}
  \sum_{n=0}^{N-1} c_1[n]c_2[n]=0,\qquad
  z_1=\frac{1}{N}\sum_{n=0}^{N-1}r[n]c_1[n]
@@ -184,23 +184,23 @@ Dla dwóch użytkowników $r[n]=A_1a_1c_1[n]+A_2a_2c_2[n]$. Przy zgodnym taktowa
 \end{equation}
 \zad{4.2}{Opóźnienie kodu drugiego nadajnika}
 \rys{delay4}{Tor kodu w nadajniku 2 i widmo po mnożeniu w odbiorniku (po lewej). Po prawej konstelacja QPSK po wprowadzeniu opóźnienia.}{%
-\begin{minipage}{.52\linewidth}\kadr{1}{delay}\par\kadr{1}{opoznione}\end{minipage}\hfill
-\begin{minipage}{.44\linewidth}\kadr{1}{decyzje}\end{minipage}}
-Na stanowisku blok \textit{Repeat} powielał symbol 40 razy, a $z^{-2}$ opóźniał kod nadajnika 2 o dwie próbki (rys.~\ref{delay4}). Skupiska są oddalone od osi o około 0,55 lub więcej. Z samej konstelacji nie wynika, czy odebrano właściwe bity.
+\begin{minipage}{.414\linewidth}\kadr{1}{delay}\par\kadr{1}{opoznione}\end{minipage}\hspace{6mm}
+\begin{minipage}{.35\linewidth}\kadr{1}{decyzje}\end{minipage}}
+Na stanowisku powielano symbol 40 razy i opóźniono kod nadajnika 2 o dwie próbki (rys.~\ref{delay4}). Choć skupiska dzieli od osi co najmniej ok. 0,55, dopiero porównanie bitów pozwala wykryć błędy.
 
-W modelu przesunięcie słowa Walsha o indeksie 5 o dwa czipy daje słowo o indeksie 6 (długość 8). Korelacja unormowana rośnie z 0 do 1. Za konwerterami $c_i=2w_i-1$ poziomy wynoszą $+1$ i $-3$, więc dla faktycznych kodów korelacja rośnie z 0,2 do 1.
+Przesunięcie słowa Walsha nr 5 o dwa czipy daje słowo nr 6 (długość 8). Ich korelacja unormowana rośnie z 0 do 1. Konwertery $c_i=2w_i-1$ zmieniają poziomy $\pm1$ na $+1$ i $-3$. Dlatego w modelu już bez przesunięcia korelacja wynosi 0,2 zamiast zera z~\eqref{eq:walsh}. Po przesunięciu wynosi 1.
 
-\textbf{Tak, przesunięcie spowodowało błędy.} W obu próbach (5~s) uwzględniono opóźnienie filtrów (10 czipów). Po wykryciu preambuły porównywano po 650 bitów.
+Opóźnienie kodu spowodowało błędy bitowe i utratę synchronizacji w części okien. W obu próbach (5~s) uwzględniono opóźnienie filtrów (10 czipów) i porównywano po 650 bitów.
 \begin{table}[H]\centering
-\caption{Wyniki detektora w 138 oknach odbiornika dla każdego ustawienia.}\label{tab:users}
+\caption{Wyniki detektora dla opóźnienia $d$ w czipach. Na okres źródła przypadają dwa okna.}\label{tab:users}
 \begin{tabular}{rrrrrr}\toprule
 $d$ & Odrzucone & Przyjęte & Porównane bity & Błędne bity & BER\\\midrule
 0&0&138&89\,700&0&0\\
 2&80&58&37\,700&12\,702&0,3369\\\bottomrule\end{tabular}\end{table}
-Po pominięciu pierwszego okresu i przy stałym wyrównaniu z preambuły próby odniesienia porównano po jednej ramce na okres źródła. Na 44\,200 bitów otrzymano odpowiednio 0 i 11\,082 błędy (BER 0,2507 po przesunięciu).
+Przy $d=2$ w 38 oknach detektor wskazał przesunięcie preambuły takie jak w próbie odniesienia (2 bity). BER wyniósł w nich 0,2509, a w 20 oknach z innym wskazaniem 0,5003. Łącznie daje to 0,3369. Przy stałym wyrównaniu o 2 bity pominięto pierwszy okres i wybrano jedno okno na okres źródła niezależnie od detektora. Na 44\,200 bitów bez opóźnienia było 0 błędów, a po opóźnieniu 11\,082 (BER 0,2507).
 
 \pyt{Q4.1}{Jak dobrać kody wielodostępu?}
-Potrzebne są kody o małej korelacji wzajemnej przy spodziewanych opóźnieniach i wyraźnym maksimum autokorelacji. W IS-95 słowa Walsha rozdzielają kanały w łączu w dół. W UMTS kody OVSF pozwalają różnicować $SF$. W GPS C/A ciągi Golda rozróżniają sygnały o różnych opóźnieniach \cite{umts,gps,gold}.
+Potrzebne są mała korelacja wzajemna i wyraźny szczyt autokorelacji. W IS-95 słowa Walsha rozdzielają kanały synchroniczne, ale przesunięcie może znieść ich ortogonalność. W UMTS różne długości kodów OVSF pozwalają zmieniać $SF$. Dla zachowania ortogonalności nie przydziela się jednocześnie kodu i jego potomka w drzewie. W GPS C/A ciągi Golda mają ograniczoną, choć niezerową korelację wzajemną także przy różnych opóźnieniach \cite{umts,gps,gold}.
 \clearpage
 \section{Odbiór sygnału z ADALM-PLUTO}
 \zad{5.1}{Rejestracja sygnału radiowego}
