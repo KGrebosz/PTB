@@ -30,6 +30,10 @@ Szerokości 40, 200, 600 i 800 kHz są odczytami między minimami widma, a nie w
 
 Skrypt `kadry.py` wycina prostokąty w oryginalnej rozdzielczości bez przeskalowania i retuszu. Współrzędne w skrypcie pozwalają powiązać każdy kadr z plikiem źródłowym. Wartość ok. 0,55 w 4.2 jest odczytem geometrycznym z diagramu (ok. 43 piksele od osi przy ok. 78 pikselach na jednostkę), a nie wynikiem porównania bitów.
 
+## Uzupełnienia do skróconego raportu
+
+W PDF zachowano wszystkie zrzuty z pierwotnego sprawozdania. Dodatkowe materiały z symulacji obejmują [widma dla czterech par szybkości](wyniki/zad1/rates.pdf), [schemat odbiornika](wyniki/zad2/tor.pdf), [widma dla czterech opóźnień](wyniki/zad2/delay.pdf), [16 prób BER i FER](wyniki/zad3/control.csv) oraz [widma i konstelacje obu prób 4.2](wyniki/zad4/users.pdf).
+
 ## Symulacje kontrolne
 
 Użyto MATLAB R2026b Update 3, Simulinka, Communications Toolbox, DSP System Toolbox i Signal Processing Toolbox w wersji 26.2. Do odtworzenia potrzebne są prywatne kopie modeli `zad1.slx` do `zad4.slx`, odpowiednich `zadN_init.m`, `zad5_rx.slx` i `plutoCDMA_init.m` w `.lokalne/modele/`. Identyfikatory bloków dotyczą wersji z laboratorium. Skrypty zmieniają modele w pamięci, po wykonaniu zamykają je bez zapisu. Inicjalizacja uruchamia się przy ładowaniu. Ponowne ustawianie parametrów przez InitFcn wyłączono na czas pomiarów.

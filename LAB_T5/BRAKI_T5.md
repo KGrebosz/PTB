@@ -6,11 +6,11 @@ Nie ma oryginalnego nagrania `pluto.bb`. Czas pracy odbiornika nie potwierdza 15
 
 W 5.2 zachował się początek odebranej wiadomości, w 5.2a położenie preambuły 158 i konstelacje. Brakuje pełnych porównań z nadaną wiadomością na tym nagraniu. Próba laboratoryjna 5.2b dotyczyła omyłkowo synchronizatora czasu. Porównanie trzech konfiguracji na tym samym rzeczywistym sygnale wymaga nagrania. W wariancie A należy pominąć jedynie kompensację zgrubną, w B jedynie synchronizator nośnej.
 
-Dziewięć prób opisanych na stronach 16–17 wykorzystuje programowy nadajnik i rzeczywisty model odbiornika Simulinka. Te próby nie potwierdzają rejestracji z ADALM-PLUTO.
+Dziewięć prób opisanych w sekcji 5.2b wykorzystuje programowy nadajnik i rzeczywisty model odbiornika Simulinka. Te próby nie potwierdzają rejestracji z ADALM-PLUTO.
 
 ## Pochodzenie pozostałych pomiarów
 
-Zadania 1–4 uzupełniono symulacjami. Indeks Walsha w 1.1c dobrano do zaobserwowanego przebiegu. Nowe nastawy opóźnienia w 2.1b i statystyki błędów w 4.2 dotyczą kopii modeli. W 3.1 zachowano oryginalną kartę obok niezależnej serii kontrolnej.
+Zadania 1–4 uzupełniono symulacjami. Indeks Walsha w 1.1c dobrano do zaobserwowanego przebiegu. Nowe nastawy opóźnienia w 2.1b i statystyki błędów w 4.2 dotyczą kopii modeli. W 3.1 zachowano dane z karty i porównanie dla Gain = 2. Pełną serię kontrolną zawiera [control.csv](wyniki/zad3/control.csv).
 
 ## Daty
 
