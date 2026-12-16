@@ -187,7 +187,7 @@ W instrukcji przewidziano zapis 15 s sygnału radiowego w modelu \texttt{zad5\_t
 Kolejne etapy przetwarzania w modelu:
 \begin{enumerate}\setlength{\itemsep}{0pt}
 \item \texttt{Baseband File Reader} i filtr \texttt{Square root}: odczyt próbek i filtracja dopasowana.
-\item \texttt{Coarse Frequency Compensation}: wstępna korekcja odstrojenia częstotliwości; \texttt{Symbol Synchronizer}: synchronizacja chwil próbkowania czipów.
+\item \texttt{Coarse Frequency Compensation}: wstępna korekcja odstrojenia częstotliwości; \texttt{Symbol Synchronizer}: synchronizacja chwil próbkowania symboli.
 \item \texttt{Carrier Synchronizer}: dokładna korekcja częstotliwości i fazy nośnej.
 \item \texttt{despreading}: mnożenie przez lokalny kod Walsha i sumowanie próbek; \texttt{find\_preamble}, \texttt{get\_frame}: wyszukiwanie preambuły i wydzielenie ramki.
 \item \texttt{Phase Offset Detection}, \texttt{Complex Phase Shift}: oszacowanie i kompensacja pozostałego błędu fazy; demodulacja QPSK oraz konwersja bitów na znaki ASCII.
