@@ -20,6 +20,8 @@ def main():
     with (ROOT / 'karta' / 'ber_fer.csv').open(encoding='utf-8', newline='') as f:
         rows = sorted(csv.DictReader(f), key=lambda r: float(r['sir_db']))
     a = np.array([[float(r[c]) for c in COLS] for r in rows])
+    if a.shape != (8, 6) or len(set(a[:, 0])) != 8 or np.any(np.diff(a[:, 1]) <= 0):
+        raise ValueError('Oczekiwano o?miu r??nych warto?ci Gain i SIR')
     if not np.isfinite(a).all() or np.any((a[:, 2:] < 0) | (a[:, 2:] > 1)):
         raise ValueError('Niepoprawne dane BER/FER')
     sir = 10 ** (a[:, 1] / 10)
@@ -32,6 +34,7 @@ def main():
             val = r[c].replace('.', '{,}')
             star = '^*' if c in r['uwagi'].split(';') else ''
             cells.append('$' + val + star + '$')
+        cells.insert(2, '$' + f'{sir[i]:.4f}'.replace('.', '{,}') + '$')
         row = ' & '.join(cells)
         if i < len(rows) - 1:
             row += ' ' + chr(92) * 2
@@ -51,24 +54,25 @@ def main():
         print(f'{db:g} -> {v:.6f}')
     macros = {'sfA': pl(sf[0]), 'sfB': pl(sf[1]), 'sfC': pl(sf[2]),
               'gpB': pl(round(gp[1], 2)), 'deltaGp': pl(round(dg, 2)),
-              'sirExample': f'{10**(-7.964/10):.3f}'.replace('.', '{,}')}
+              'sirExample': f'{sir[np.where(a[:, 0] == 2)[0][0]]:.3f}'.replace('.', '{,}')}
     (OUT / 'obliczenia.tex').write_text(''.join('\\newcommand{\\' + k + '}{' + v + '}\n' for k, v in macros.items()), encoding='utf-8')
-    plt.rcParams.update({'pdf.use14corefonts': True, 'font.family': 'sans-serif',
-                         'font.size': 8, 'axes.spines.top': False, 'axes.spines.right': False})
+    plt.rcParams.update({'pdf.fonttype': 42, 'font.family': 'sans-serif',
+                         'font.size': 9, 'axes.spines.top': False, 'axes.spines.right': False})
     fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.7), layout='constrained')
     for ax, label, cols, ticks in zip(axes, ('BER', 'FER'), ((2, 3), (4, 5)),
-                                      ((.01, .02, .05, .1, .2), (.001, .01, .1))):
+                                      ((.02, .05, .1, .2), (.002, .005, .01, .02, .05, .1, .2))):
         for col, rate, marker in zip(cols, (80, 200), ('o', 's')):
             y = np.where(a[:, col] > 0, a[:, col], np.nan)
-            ax.loglog(sir, y, marker=marker, markersize=3, label=f'{rate} kb/s')
+            ax.loglog(sir, y, marker=marker, linestyle='-' if rate == 80 else '--', markersize=4, label=f'{rate} kb/s')
         ax.set(xlabel='SIR (stosunek mocy)', ylabel=label, xlim=(.095, .36))
+        ax.set_ylim((.016, .23) if label == 'BER' else (.0015, .31))
         ax.xaxis.set_major_locator(FixedLocator([.1, .15, .2, .3]))
         ax.yaxis.set_major_locator(FixedLocator(ticks))
         for axis in (ax.xaxis, ax.yaxis):
             axis.set_major_formatter(FuncFormatter(lambda x, _: f'{x:g}'.replace('.', ',')))
             axis.set_minor_locator(NullLocator())
         ax.grid(alpha=.25)
-        ax.legend(loc='lower left', fontsize=7)
+        ax.legend(loc='lower left', fontsize=8)
     fig.savefig(OUT / 'ber_fer.pdf', metadata={'CreationDate': None, 'ModDate': None})
     plt.close(fig)
 
