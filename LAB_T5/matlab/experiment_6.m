@@ -11,7 +11,7 @@ for i=[2 5]
   print(['-s' m],'-dpdf','-bestfit',sprintf('../diagram%d.pdf',i));
   bdclose(m);
  catch e
-  disp(getReport(e));
+  rethrow(e);
  end
 end
 check_codes;

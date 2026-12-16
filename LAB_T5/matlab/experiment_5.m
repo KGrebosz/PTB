@@ -14,6 +14,7 @@ h=rcosdesign(.5,10,8,'sqrt');
 base=upfirdn(chips,h,8); base=[zeros(3,1);base(1:N-3)];
 rng(53); noise=sqrt(mean(abs(base).^2)/2/10^(25/10))*(randn(N,1)+1j*randn(N,1));
 tap(m,[103 193 165 107 197 184]);
+% Mute console output only. Log all ASCII codes directly at converter 184.
 set_param(blk(m,185),'Commented','on');
 set_param(m,'SignalLogging','on','SignalLoggingName','logsout');
 for id=[227 29 36 48 47 56]
