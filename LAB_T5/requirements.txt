@@ -1,3 +1,5 @@
 numpy
 matplotlib>=3.6
 Pillow
+scipy
+PyMuPDF
