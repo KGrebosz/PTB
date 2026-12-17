@@ -28,11 +28,15 @@ Po regeneracji ponownie wykonać kompilację. Skrypt obliczeniowy czyta [osiem w
 
 Szerokości 40, 200, 600 i 800 kHz są odczytami między minimami widma, a nie wynikiem pomiaru pasma 99% mocy. Ilorazy szerokości dają 5, 15 i 20 czipów na symbol. Różnica 3,98 dB wynika z porównania 200 i 80 kb/s przy wspólnej szybkości czipowej.
 
-Skrypt `kadry.py` wycina prostokąty w oryginalnej rozdzielczości bez przeskalowania i retuszu. Współrzędne w skrypcie pozwalają powiązać każdy kadr z plikiem źródłowym. Wartość ok. 0,55 w 4.2 jest odczytem geometrycznym z diagramu (ok. 43 piksele od osi przy ok. 78 pikselach na jednostkę), a nie wynikiem porównania bitów.
+Skrypt `kadry.py` wycina prostokąty w oryginalnej rozdzielczości bez przeskalowania i retuszu. Współrzędne w skrypcie pozwalają powiązać każdy kadr z plikiem źródłowym.
 
 ## Uzupełnienia do skróconego raportu
 
 W PDF zachowano wszystkie zrzuty z pierwotnego sprawozdania. Dodatkowe materiały z symulacji obejmują [widma dla czterech par szybkości](wyniki/zad1/rates.pdf), [schemat odbiornika](wyniki/zad2/tor.pdf), [widma dla czterech opóźnień](wyniki/zad2/delay.pdf), [16 prób BER i FER](wyniki/zad3/control.csv) oraz [widma i konstelacje obu prób 4.2](wyniki/zad4/users.pdf).
+
+W 4.2 [zestawienie BER](wyniki/zad4/ber.csv) zawiera też niezależną kontrolę. Po pominięciu pierwszego okresu źródła wybrano jedno okno na okres. Przy stałym wyrównaniu o dwa bity wyznaczonym z preambuły próby odniesienia otrzymano 0 błędów bez opóźnienia i 11 082 po opóźnieniu na 44 200 porównanych bitów w każdej próbie. W PDF podano wynik dla okien zaakceptowanych przez detektor.
+
+W 5.2b pokazano wariant bez synchronizatora nośnej dla 37 Hz. [Pełny zestaw konstelacji dla 37 Hz](wyniki/zad5/receiver.pdf) obejmuje także tor podstawowy i wariant A. [Tabela dziewięciu prób](wyniki/zad5/offline.csv) obejmuje odstrojenia 0, 37 i 350 Hz. Wszystkie te wyniki dotyczą kanału programowego.
 
 ## Symulacje kontrolne
 

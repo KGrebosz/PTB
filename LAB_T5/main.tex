@@ -55,7 +55,7 @@ Błażej Marczuk, Kacper Grębosz, Igor Reszka
 
 \rys{czas}{Przebiegi ze stanowiska dla $SF=5$. Od góry składowa Q symboli, kod Golda i składowa Q sygnału DSSS.}{\kadr{.62}{czas5}}
 \rys{dane}{Symulacja dla tych samych szybkości. Po lewej pierwsze 500~$\mu$s, po prawej widma Welcha z dwóch ramek.}{\includegraphics[width=.74\linewidth]{wyniki/zad1/signals.pdf}}
-Na rys.~\ref{dane} indeksy mają dodatnią średnią, stąd prążek przy 0~Hz. Dane i QPSK próbkowano z częstotliwością 20~kHz, kod i DSSS ze 100~kHz. Do analizy widma powtórzono próbki do 300~kHz. Na symbol $a_k$ przypada $N=5$ czipów po $10\us$.
+Dodatnia średnia indeksów daje prążek przy 0~Hz (rys.~\ref{dane}). Dane i symbole QPSK próbkowano z częstotliwością 20~kHz, a kod i DSSS ze 100~kHz. Na symbol $a_k$ przypadało $N=5$ czipów po $10\us$.
 \begin{equation}\label{eq:dsss}
  x[kN+n]=a_k c[kN+n],\quad c\in\{-1,1\},\quad 0\le n<N.
 \end{equation}
@@ -70,31 +70,29 @@ W modelu \texttt{p.symbolRate} oznacza szybkość czipową $R_c$, a \texttt{p.da
 \rys{init}{Nastawy nadajnika i przebiegi dla 300~kczip/s. W ciągu 50~$\mu$s na jeden symbol przypada 15 czipów.}{\begin{minipage}{.38\linewidth}\kadr{1}{parametry}\end{minipage}\hfill\begin{minipage}{.60\linewidth}\kadr{1}{czas15}\end{minipage}}
 \rys{widma}{Widma ze stanowiska dla 100 i 300~kczip/s. Żółty ślad odpowiada DSSS, niebieski kodowi Golda, a pomarańczowy QPSK. Skale częstotliwości są różne.}{\duet{gold5}{gold15}}
 \begin{table}[H]\centering
-\caption{Odczyty z widm Welcha. Podano moduły częstotliwości minimów po obu stronach zera. $f_s$ oznacza częstotliwość próbkowania analizatora.}\label{tab:sf}
-\begin{tabular}{crrrrrrr}\toprule
-Próba & $R_c$ & $R_s$ & $R_b$ & $SF$ & $f_s$ & $|f_{s,1}|$ & $|f_{c,1}|$\\
- & kczip/s & kBd & kb/s & & kHz & kHz & kHz\\\midrule
-A &100&20&40&5&300&20,00&99,98\\
-B &300&20&40&15&900&20,00&299,93\\
-C &300&30&60&10&900&30,10&299,93\\
-D &300&60&120&5&900&59,99&299,93\\\bottomrule
+\caption{Symulacja nadajnika. Szerokości głównych listków między pierwszymi minimami widma wyznaczono metodą Welcha.}\label{tab:sf}
+\begin{tabular}{crrrrr}\toprule
+Próba & $R_c$ [kczip/s] & $R_s$ [kBd] & $SF$ & QPSK [kHz] & DSSS [kHz]\\\midrule
+A &100&20&5&39,99&199,95\\
+B &300&20&15&39,99&599,85\\
+C &300&30&10&60,21&599,85\\
+D &300&60&5&119,97&599,85\\\bottomrule
+
 \end{tabular}\end{table}
-Przy stałych 20~kBd (A i B) szerokość listka QPSK pozostała bliska 40~kHz, a DSSS wzrosła z 199,95 do 599,85~kHz, zgodnie z rys.~\ref{widma}. Przy stałych 300~kczip/s (B--D) listek QPSK poszerzył się do 119,97~kHz bez przesunięcia minimów DSSS. Dla tego samego $SF=5$ w A i D obie szerokości różniły się trzykrotnie.
+Przy stałych 20~kBd (A i B) trzykrotny wzrost $R_c$ poszerzył widmo DSSS z około 200 do 600~kHz, zgodnie z obserwacją na stanowisku (rys.~\ref{widma}). Przy stałych 300~kczip/s (B--D) wzrost szybkości danych poszerzył widmo QPSK bez zmiany szerokości listka DSSS. W próbach A i D mimo jednakowego $SF=5$ obie szerokości różniły się trzykrotnie.
 \clearpage
 \zad{1.1c}{Porównanie ciągów Golda i Walsha}
-Generator Golda o indeksie 0 i przesunięciu 0 korzysta z wielomianów $z^6+z+1$ i $z^6+z^5+z^2+z+1$. Potwierdzono okres 63 czipów. Naprzemienny przebieg laboratoryjny odtworzono słowem Walsha o długości 8 i indeksie 7, z pominięciem konwertera bipolarnego. Oba generatory pracowały z okresem $1/300\,000$~s i ramką 15\,360 czipów.
+Generator Golda zastąpiono generatorem Walsha z pominięciem konwertera unipolarnego na bipolarny. Zachowano szybkość 300~kczip/s i 15\,360 czipów w ramce. W dodatkowej symulacji przebieg ze stanowiska odtworzono słowem o długości 8 i indeksie 7.
 
 \rys{walsh}{Składowa Q, wybrane słowo Walsha i wynik mnożenia.}{\kadr{.60}{walsh}}
 \rys{por}{Widma przy 300~kczip/s dla kodu Golda (po lewej) i Walsha (po prawej).}{\duet{gold15}{widmoW}}
-W ciągu Golda występowały serie czipów o tym samym znaku i różnej długości (rys.~\ref{czas}). W badanym słowie Walsha znak zmienia się co czip (rys.~\ref{walsh}). Okres dwóch czipów odpowiada częstotliwości $R_c/2=150\kHz$. Dlatego energia DSSS koncentruje się wokół $\pm150\kHz$ (rys.~\ref{por}). W symulacji maksima w tych pasmach wypadły przy $-148{,}32$ i $149{,}63\kHz$. Inne wiersze macierzy Walsha mają inny układ zmian znaku i inne widma.
-
-Różne słowa Walsha są ortogonalne w pełnym, wspólnym oknie kodowym. Po przesunięciu ich korelacja wzajemna może wzrosnąć. Również autokorelacja słowa naprzemiennego ma duży moduł poza zerem, co utrudnia rozpoznanie początku kodu. Dla rodziny Golda z pary preferowanej korelacja wzajemna jest ograniczona przy różnych przesunięciach, a maksimum autokorelacji wyróżnia się na tle listków bocznych \cite{gold}.
+W ciągu Golda serie czipów o tym samym znaku mają różną długość (rys.~\ref{czas}). W badanym słowie Walsha znak zmienia się co czip (rys.~\ref{walsh}). Okres dwóch czipów odpowiada częstotliwości $R_c/2=150\kHz$. Dlatego w widmie DSSS dla tego słowa moc skupia się wokół $\pm150\kHz$, a dla Golda rozkłada się bardziej równomiernie (rys.~\ref{por}).
 
 \pyt{Q1.1}{Którą szybkość można zmieniać przy ograniczonym paśmie?}
 Przy ustalonym kształcie impulsu szerokość widma DSSS wyznacza głównie $R_c$. W przydzielonym kanale można zachować stałe $R_c$ i zmieniać $R_s$ przez wybór $SF$. Większa szybkość danych oznacza mniej czipów na symbol, a więc krótsze sumowanie w odbiorniku.
 
 \pyt{Q1.2}{Który kod sprzyja spełnieniu wymagań emisyjnych?}
-Przy limicie mocy w określonym paśmie pomiarowym korzystniejszy jest tu Gold. Przy tej samej mocy całkowitej lokalne maksima dla Walsha mogą wymusić obniżenie mocy nadajnika. Osobno sprawdza się moc promieniowaną (EIRP) i emisję poza kanałem względem maski widmowej. Przykładem są wymagania dla urządzeń szerokopasmowych w paśmie 2,4~GHz \cite{etsi}. W łączu synchronicznym zaletą Walsha pozostaje separacja kanałów.
+Przy tej samej mocy całkowitej i limicie mocy w paśmie pomiarowym korzystniejszy jest tu Gold. Lokalne maksima widma dla badanego słowa Walsha mogą wymagać obniżenia mocy nadajnika. Trzeba też uwzględnić limity EIRP i emisji poza kanałem, np. dla urządzeń szerokopasmowych w paśmie 2,4~GHz \cite{etsi}.
 \clearpage
 \section{Odbiornik DSSS}
 \begingroup\setlength{\parskip}{3pt}\setlength{\intextsep}{3pt}
@@ -103,7 +101,7 @@ Przy limicie mocy w określonym paśmie pomiarowym korzystniejszy jest tu Gold. 
 Dla zgodnego kodu $x[n]c[n]=a_k c^2[n]=a_k$. Na rys.~\ref{skup} minima przed rozproszeniem i po skupieniu leżą przy $\pm20\kHz$, a dla DSSS przy $\pm400\kHz$. Stąd $SF\simeq800/40=20$.
 \zad{2.1b}{Opóźnienie kodu w odbiorniku}
 \rys{delay2}{Wejście (żółte) i wyjście (niebieskie) bez opóźnienia i po opóźnieniu kodu.}{\duet{zgodny}{przesuniety}}
-Po opóźnieniu repliki zanikł wąski szczyt wyjściowy (rys.~\ref{delay2}). W osobnej symulacji blok \textit{Delay} przed mnożnikiem pracował w trybie \textit{Columns as channels}. Jedna próbka odpowiadała jednemu czipowi ($2{,}5\us$). Przy opóźnieniu dwóch czipów korelacja okresowa kodu spadła z 1 do $-0{,}0159$, a średnia moc za znormalizowanym integratorem z 1 do 0,0311.
+Po opóźnieniu kodu zanikł wąski szczyt wyjściowy (rys.~\ref{delay2}). W osobnej symulacji blok \textit{Delay} w torze repliki pracował w trybie \textit{Columns as channels (frame based)}. Opóźnienie o dwa czipy ($5\us$) obniżyło średnią moc za integratorem do 3,1\% wartości przy zgodnym kodzie.
 
 \pyt{Q2.1}{Jak brak synchronizacji wpływa na odbiór i jak odzyskać synchronizację?}
 Po przesunięciu kodu część składników sumy znosi się. Przy małym przesunięciu decyzje mogą pozostać poprawne, ale spada odporność na szum. Gdy korelacja jest bliska zeru, sygnał użyteczny praktycznie zanika na wyjściu korelatora. Odbiornik przeszukuje fazy kodu na znanej preambule, wybiera maksimum modułu korelacji i śledzi je, porównując wyniki dla wcześniejszej i późniejszej repliki.
@@ -133,37 +131,33 @@ Gain & SIR [dB] & SIR [1] & \multicolumn{2}{c}{BER} & \multicolumn{2}{c}{FER}\\
 \bottomrule
 \end{tabular*}
 \end{table}
-Na obu osiach rys.~\ref{ber} zastosowano skalę logarytmiczną. Stosunek mocy sygnału do mocy interferencji przeliczono według $SIR=P_s/P_i=10^{SIR_{\mathrm{dB}}/10}$. Przykładowo $-7{,}964\dB$ odpowiada wartości $\sirExample$. Dla $-4{,}928\dB$ przy 80~kb/s zsynchronizowano wszystkie ramki. Wynik $FER=0$ podano tylko w tabeli~\ref{tab:ber}, ponieważ logarytm z zera nie istnieje.
+Na rys.~\ref{ber} obie osie są logarytmiczne. Na osi poziomej odłożono liniowy stosunek mocy $SIR=P_s/P_i=10^{SIR_{\mathrm{dB}}/10}$. Wynik $FER=0$ pozostawiono tylko w tabeli~\ref{tab:ber}, ponieważ logarytm z zera nie istnieje.
 \rys{ber}{Bitowa stopa błędu i udział niezsynchronizowanych ramek w funkcji liniowego stosunku mocy. Linie łączą kolejne punkty pomiarowe.}{\includegraphics[width=.94\linewidth]{wykresy/ber_fer.pdf}}
-Przy $-9{,}904\dB$ zmniejszenie przepływności z 200 do 80~kb/s obniżyło BER z 0,172 do 0,101, a FER z 0,231 do 0,078. Przy $-7{,}964\dB$ BER był już około $2{,}37$ razy mniejszy, a FER około $8{,}82$ razy mniejszy. Przy $-4{,}928\dB$ stosunek wartości BER wyniósł $0{,}095/0{,}019=5$. Mimo synchronizacji wszystkich ramek przy 80~kb/s pozostawało zatem 1,9\% błędnych bitów.
+Przy każdym badanym SIR mniejsze błędy uzyskano dla 80~kb/s. Przy $-9{,}904\dB$ zmniejszenie przepływności z 200 do 80~kb/s obniżyło BER z 0,172 do 0,101, a FER z 0,231 do 0,078. Przy $-4{,}928\dB$ dla 80~kb/s nie odnotowano utraty synchronizacji, choć błędnych było 1,9\% porównanych bitów.
 
-Przy 80~kb/s wzrost SIR z $-7{,}964$ do $-7{,}575\dB$ spowodował lokalny wzrost oszacowania FER z 0,017 do 0,0196, czyli o 0,26 punktu procentowego. Jednocześnie BER zmalał z 0,059 do 0,051. W pozostałych przedziałach FER dla tej przepływności malał lub pozostawał stały.
 \clearpage
-\subsection*{Porównanie z symulacją}
-Blok \textit{Gain} mnoży amplitudę interferencji przez $g$, więc jej moc rośnie $g^2$ razy. SIR wyznaczono jako różnicę wskazań mierników mocy w dB. Dla $g=2$ w pięciosekundowej symulacji otrzymano BER 0,0580 przy 80~kb/s i 0,1442 przy 200~kb/s. Na stanowisku wyniki wyniosły odpowiednio 0,059 i 0,140. Różnice zależą m.in. od realizacji zakłócenia i długości obserwacji.
+\subsection*{Wpływ przepływności na odbiór}
+Na karcie zapisano udziały niezsynchronizowanych ramek, bez ich liczby. W osobnej symulacji dla \textit{Gain} $=2$ w ciągu 5~s detektor odrzucił 24 z 1102 okien przy 80~kb/s i 422 z 2755 przy 200~kb/s. W obu seriach przy większej przepływności częściej tracono synchronizację.
 
-\subsection*{Energia bitu i zysk rozpraszania}
-Przy średniej mocy odbieranej $P_s$ energia bitu wynosi $E_b=P_s/R_b$, a energia czipu $E_c=P_s/R_c$. Jeśli na symbol przypada $m$ bitów informacji, to $R_b=mR_s$. Dla tej samej gęstości widmowej interferencji $I_0$ zachodzi
+\textbf{Energia bitu i zysk rozpraszania.} Dla $m$ bitów na symbol i $SF=R_c/R_s$ czipów na symbol zachodzi
+
 \begin{equation}\label{eq:energia}
  \frac{E_b}{I_0}=\frac{E_c}{I_0}\frac{R_c}{R_b}
  =\frac{E_c}{I_0}\frac{SF}{m},\qquad G_p=\frac{R_c}{R_b}.
 \end{equation}
-W równaniu~\eqref{eq:energia} $SF=R_c/R_s$ oznacza liczbę czipów na symbol, a $G_p=SF/2$ liczbę czipów na bit QPSK. W skrypcie \texttt{p.SF} jest ilorazem \texttt{p.symbolRate} i \texttt{p.dataRate}. Dla nominalnych 80 i 200~kb/s daje to 5 i 2. Blok \textit{Repeat} powiela jednak każdy \emph{symbol} QPSK odpowiednio 5 i 2 razy. W rozpraszanym ciągu na jeden bit przypada więc średnio 2,5 i 1 czip. Szybkości podane w tabeli~\ref{tab:ber} odnoszą się do źródła.
+Dla nominalnych szybkości źródła 80 i 200~kb/s blok \textit{Repeat} powiela każdy symbol QPSK odpowiednio 5 i 2 razy. Ponieważ $m=2$, w rozpraszanym ciągu daje to średnio 2,5 i 1 czip na bit. Stąd
 
-Ponieważ w obu próbach jeden symbol przenosi dwa bity, podzielenie obu wartości $SF$ przez dwa nie zmienia ich stosunku. Różnica zysku wynosi
 \begin{equation}\label{eq:zysk}
  \frac{SF_{80}}{SF_{200}}=\frac{G_{p,80}}{G_{p,200}}=\frac{200}{80}=2{,}5,
  \qquad \Delta G_p=10\log_{10}(2{,}5)\simeq\deltaGp\dB.
 \end{equation}
-Przy takim samym $E_c/I_0$ wolniejsza transmisja daje więc o $\deltaGp\dB$ większe $E_b/I_0$. To tłumaczy kierunek zmian BER i FER. Równanie~\eqref{eq:zysk} określa różnicę teoretyczną. Do pomiaru przesunięcia charakterystyk trzeba byłoby porównać SIR przy tej samej stopie błędów.
-
-SIR odnosi się do całkowitej mocy interferencji. Dla płaskiego widma w równoważnym paśmie $B_i$ i spójnej konwencji gęstości mocy mamy $P_i=I_0B_i$, więc $E_c/I_0=SIR\cdot B_i/R_c$. Równość obu miar wymagałaby dodatkowo $B_i=R_c$. Dla zakłócenia o nierównomiernym widmie istotny jest też jego rozkład względem pasma filtru odbiorczego.
+Przy tym samym $E_c/I_0$ wolniejsza transmisja daje o $\deltaGp\dB$ większe $E_b/I_0$. Wyjaśnia to niższe BER i FER przy 80~kb/s. Jest to różnica teoretyczna. SIR porównuje moce całkowite, a $E_c/I_0$ zależy również od widmowej gęstości zakłócenia.
 
 \pyt{Q3.1}{Jak wykorzystać zależność od przepływności i czy wystąpi ona w szumie?}
-Przy słabym łączu można zmniejszyć $R_b$, zachowując $R_c$ i moc sygnału. Więcej czipów przypada wtedy na bit. Po pomnożeniu przez kod wąskopasmowa interferencja rozprasza się i tylko część jej mocy przechodzi przez filtr danych. Biały szum po zmianach znaku zachowuje swoje statystyki. Także w szumie zmniejszenie $R_b$ przy stałej mocy zwiększa $E_b/N_0$, ale przy ustalonym $E_b/N_0$ samo zwiększenie $R_c$ nie poprawia BER idealnego odbiornika.
+Przy słabym łączu można obniżyć $R_b$, zachowując $R_c$ i moc sygnału. Skupienie rozprasza zakłócenie wąskopasmowe, a filtr danych przepuszcza tylko część jego mocy. W białym szumie obniżenie $R_b$ przy stałej mocy również zwiększa $E_b/N_0$. Przy ustalonym $E_b/N_0$ samo zwiększenie $R_c$ nie poprawia BER idealnego odbiornika.
 
 \pyt{Q3.2}{Jak sterować transmisją przy większej liczbie użytkowników?}
-Należy regulować moc każdego nadajnika tak, aby w odbiorniku osiągać wymagane $E_b/I_0$. Silny sygnał bliskiego terminala może zagłuszać odległy nawet przy małej korelacji kodów. Jest to efekt bliski--daleki. Z~\eqref{eq:energia} wynika, że przy wspólnych $I_0$, $R_c$ i celu jakościowym wymagana moc odbierana jest odwrotnie proporcjonalna do $G_p$. Gdy narasta interferencja, można obniżyć przepływność i zwiększyć $SF$. Podniesienie mocy wszystkich terminali zwiększyłoby też wzajemne zakłócenia.
+Należy regulować moc poszczególnych nadajników, aby osiągnąć wymagane $E_b/I_0$ i ograniczyć zagłuszanie odległych terminali przez bliskie. Zwiększenie mocy wszystkich użytkowników zwiększa też wzajemne zakłócenia. Przy dużym obciążeniu można obniżyć przepływność i zwiększyć $SF$.
 \clearpage
 \section{Wielodostęp CDMA}
 \zad{4.1}{Dwa nadajniki we wspólnym paśmie}
@@ -175,125 +169,82 @@ W obu widmach na rys.~\ref{tx} dominuje grupa składowych wokół zera, a słabs
 \makebox[.49\linewidth]{\kadr{.212}{suma}}\hfill\makebox[.49\linewidth]{\kadr{.212}{iloczyn}}}
 W sygnale sumarycznym próbki wypełniają środek konstelacji. Po mnożeniu wyraźniej widać skupienia wzdłuż przekątnych, a centralne maksimum widma wzrasta z około 13 do 24~dBm (rys.~\ref{rx}). Nadal występują szerokopasmowe składowe drugiego użytkownika. Na tym etapie jego próbki zmieniły znaki zgodnie z kodem odbiornika, ale ich suma w czasie symbolu nie została jeszcze wyznaczona.
 \clearpage
-\subsection*{Separacja kanałów kodowych}
-Dla $r[n]=A_1a_1c_1[n]+A_2a_2c_2[n]$ i idealnych, zsynchronizowanych słów Walsha o poziomach $\pm1$ odbiornik pierwszego użytkownika uzyskuje
-\begin{equation}\label{eq:walsh}
- \sum_{n=0}^{N-1} c_1[n]c_2[n]=0,\qquad
- z_1=\frac{1}{N}\sum_{n=0}^{N-1}r[n]c_1[n]
- =A_1a_1+A_2a_2\underbrace{\frac{\langle c_1,c_2\rangle}{N}}_{0}.
-\end{equation}
+
 \zad{4.2}{Opóźnienie kodu drugiego nadajnika}
 \rys{delay4}{Tor kodu w nadajniku 2 i widmo po mnożeniu w odbiorniku (po lewej). Po prawej konstelacja QPSK po wprowadzeniu opóźnienia.}{%
-\begin{minipage}{.414\linewidth}\kadr{1}{delay}\par\kadr{1}{opoznione}\end{minipage}\hspace{6mm}
-\begin{minipage}{.35\linewidth}\kadr{1}{decyzje}\end{minipage}}
-Na stanowisku powielano symbol 40 razy i opóźniono kod nadajnika 2 o dwie próbki (rys.~\ref{delay4}). Choć skupiska dzieli od osi co najmniej ok. 0,55, dopiero porównanie bitów pozwala wykryć błędy.
+\begin{minipage}{.49\linewidth}\kadr{1}{delay}\par\kadr{1}{opoznione}\end{minipage}\hspace{6mm}
+\begin{minipage}{.42\linewidth}\kadr{1}{decyzje}\end{minipage}}
+Na stanowisku blok \textit{Repeat} powielał symbol 40 razy, a blok $z^{-2}$ opóźniał kod nadajnika 2 o dwie próbki (rys.~\ref{delay4}). Podział każdej grupy na kilka skupisk wskazuje na wpływ drugiego użytkownika. Do wykrycia błędów potrzebne jest porównanie bitów.
 
-Przesunięcie słowa Walsha nr 5 o dwa czipy daje słowo nr 6 (długość 8). Ich korelacja unormowana rośnie z 0 do 1. Konwertery $c_i=2w_i-1$ zmieniają poziomy $\pm1$ na $+1$ i $-3$. Dlatego w modelu już bez przesunięcia korelacja wynosi 0,2 zamiast zera z~\eqref{eq:walsh}. Po przesunięciu wynosi 1.
+W modelu przesunięcie słowa Walsha nr 5 o dwa czipy daje słowo nr 6 (długość 8). Początkowo ortogonalne słowa stają się identyczne. Po konwersji $c_i=2w_i-1$ poziomy kodu wynoszą $+1$ i $-3$, a unormowana korelacja wzrasta z 0,2 do 1.
 
-Opóźnienie kodu spowodowało błędy bitowe i utratę synchronizacji w części okien. W obu próbach (5~s) uwzględniono opóźnienie filtrów (10 czipów) i porównywano po 650 bitów.
+\textbf{W symulacji kontrolnej przesunięcie spowodowało błędy bitowe.} W obu próbach trwających po 5~s uwzględniono opóźnienie filtrów (10 czipów). Po wykryciu preambuły porównywano po 650 bitów w każdym przyjętym oknie.
 \begin{table}[H]\centering
-\caption{Wyniki detektora dla opóźnienia $d$ w czipach. Na okres źródła przypadają dwa okna.}\label{tab:users}
+\caption{Symulacja odbioru użytkownika 1 dla opóźnienia $d$ w czipach. Na okres źródła przypadają dwa okna odbiornika.}\label{tab:users}
 \begin{tabular}{rrrrrr}\toprule
 $d$ & Odrzucone & Przyjęte & Porównane bity & Błędne bity & BER\\\midrule
 0&0&138&89\,700&0&0\\
 2&80&58&37\,700&12\,702&0,3369\\\bottomrule\end{tabular}\end{table}
-Przy $d=2$ w 38 oknach detektor wskazał przesunięcie preambuły takie jak w próbie odniesienia (2 bity). BER wyniósł w nich 0,2509, a w 20 oknach z innym wskazaniem 0,5003. Łącznie daje to 0,3369. Przy stałym wyrównaniu o 2 bity pominięto pierwszy okres i wybrano jedno okno na okres źródła niezależnie od detektora. Na 44\,200 bitów bez opóźnienia było 0 błędów, a po opóźnieniu 11\,082 (BER 0,2507).
+Po przesunięciu detektor odrzucił 80 ze 138 okien (tab.~\ref{tab:users}). Błędy wystąpiły również przy stałym wyrównaniu wyznaczonym z preambuły próby bez opóźnienia.
 
 \pyt{Q4.1}{Jak dobrać kody wielodostępu?}
 Potrzebne są mała korelacja wzajemna i wyraźny szczyt autokorelacji. W IS-95 słowa Walsha rozdzielają kanały synchroniczne, ale przesunięcie może znieść ich ortogonalność. W UMTS różne długości kodów OVSF pozwalają zmieniać $SF$. Dla zachowania ortogonalności nie przydziela się jednocześnie kodu i jego potomka w drzewie. W GPS C/A ciągi Golda mają ograniczoną, choć niezerową korelację wzajemną także przy różnych opóźnieniach \cite{umts,gps,gold}.
 \clearpage
+\begingroup\setlength{\parskip}{3pt}\setlength{\intextsep}{3pt}
 \section{Odbiór sygnału z ADALM-PLUTO}
 \zad{5.1}{Rejestracja sygnału radiowego}
-Na stanowisku odtwarzano zespolone próbki z pliku \texttt{pluto.bb}. Przy nominalnym $f_s=200\kHz$ rejestracja 15~s wymaga 3\,000\,000 próbek I/Q. Wskazanie analizatora $14{,}839$~s dotyczy pracy odbiornika. Bez pliku źródłowego nie można potwierdzić czasu rejestracji $T=N_{\mathrm{IQ}}/f_s$.
+Przy nominalnym $f_s=200\kHz$ rejestracja 15~s wymaga 3\,000\,000 próbek I/Q. Wskazanie $14{,}839$~s dotyczy pracy odbiornika. Bez oryginalnego pliku \texttt{pluto.bb} nie można potwierdzić długości nagrania.
 
 \zad{5.2}{Przetwarzanie sygnału w odbiorniku}
 \rys{tor}{Tor od odczytu próbek do mnożenia przez kod Walsha i sumowania.}{\kadr{.86}{wejscie}}
-\rys{wej}{Od lewej wejście odbiornika, wyjście filtru dopasowanego i wyjście kompensatora częstotliwości. Czerwone krzyżyki oznaczają punkty odniesienia.}{\trio{d0}{d7}{d8}}
-\textbf{Odczyt i filtracja.} Na rys.~\ref{tor} blok \textit{Baseband File Reader} podaje próbki I/Q w kolejności rejestracji. Na wejściu widać małą chmurę wokół zera (rys.~\ref{wej}). Błędne tempo odczytu zmieniłoby skalę czasu dla układów synchronizacji. Filtr \textit{Square root} dopasowany do impulsu nadajnika ogranicza szum poza pasmem sygnału. Łączna odpowiedź filtrów nadawczego i odbiorczego ogranicza interferencję międzysymbolową w chwilach decyzji. Za filtrem widać cztery ramiona. Pominięcie filtracji pogorszyłoby stosunek sygnału do szumu w tych chwilach.
+\rys{wej}{Od lewej wejście odbiornika, wyjście filtru i wyjście kompensatora częstotliwości.}{\kadr{.27}{d0}\quad\kadr{.27}{d7}\quad\kadr{.27}{d8}}
+\textbf{Odczyt i filtracja.} Blok \textit{Baseband File Reader} odtwarza próbki I/Q (rys.~\ref{tor}). Na wejściu widać chmurę wokół zera. Filtr dopasowany do impulsu nadajnika ogranicza szum poza pasmem sygnału. Za filtrem pojawiają się cztery ramiona (rys.~\ref{wej}).
 
-\textbf{Kompensacja częstotliwości.} Różnica częstotliwości generatorów powoduje narastanie fazy. Blok \textit{Coarse Frequency Compensation} szacuje odstrojenie i obraca kolejne próbki w przeciwnym kierunku. Pozostaje wypełniony obszar kołowy. Nadal obserwuje się próbki przejściowe i zmiany fazy. Bez tej korekcji całą różnicę częstotliwości musiałaby przejąć pętla nośnej \cite{qpsk}.
+\textbf{Kompensacja częstotliwości.} Blok \textit{Coarse Frequency Compensation} szacuje odstrojenie generatorów i koryguje obrót fazy. Próbki przejściowe i resztkowe zmiany fazy nadal wypełniają obszar kołowy.
 
-\textbf{Synchronizacja czasu i nośnej.} \textit{Symbol Synchronizer} interpoluje próbki, aby trafić w optymalne chwile odczytu czipów. Znika większość punktów wewnątrz koła, a pozostaje pierścień (rys.~\ref{sync}). Błąd czasu powodowałby mieszanie sąsiednich czipów. \textit{Carrier Synchronizer} śledzi resztkowe odstrojenie i fazę. Pierścień przechodzi w cztery zwarte skupiska, po jednym w każdej ćwiartce.
-\clearpage
-\begingroup\setlength{\parskip}{3pt}\setlength{\intextsep}{3pt}
+\textbf{Synchronizacja czasu i nośnej.} Blok \textit{Symbol Synchronizer} wybiera chwile odczytu czipów. Próbki tworzą pierścień (rys.~\ref{sync}). Blok \textit{Carrier Synchronizer} śledzi resztkowe odstrojenie i fazę, dzięki czemu widać cztery skupiska QPSK.
+
 \rys{sync}{Od lewej próbki po synchronizacji czasu, po synchronizacji nośnej i po skupieniu.}{\kadr{.26}{d9}\quad\kadr{.26}{d1}\quad\kadr{.26}{d2}}
-\subsection*{Od korelacji z kodem do tekstu ASCII}
-\textbf{Skupienie.} W bloku \textit{despreading} próbki mnoży się przez lokalny kod Walsha i sumuje w oknie symbolu zgodnie z zasadą~\eqref{eq:korel}. Po sumowaniu wzrastają moduły próbek. Na prawym wykresie rys.~\ref{sync} w każdej ćwiartce występuje kilka skupisk o różnych amplitudach. Jest to wyjście integratora przed wyborem ramki. Bez skupienia znaki kolejnych czipów nadal zależałyby od kodu i nie tworzyłyby oczekiwanego ciągu symboli preambuły.
+
+\textbf{Skupienie.} Odbiornik mnoży czipy przez lokalny kod Walsha i sumuje je w oknie symbolu zgodnie z~\eqref{eq:korel}. Za integratorem rosną moduły próbek, a w każdej ćwiartce pojawia się kilka skupisk.
+
+\clearpage
+\subsection*{Od preambuły do tekstu ASCII}
 
 \rys{ramka}{Detekcja preambuły, wydzielenie ramki, estymacja fazy i odczyt danych.}{\kadr{.91}{ramka}}
-\textbf{Początek ramki.} Blok \textit{find\_preamble} porównuje sygnał ze znaną preambułą QPSK. Położenie maksimum korelacji wskazuje początek ramki. Wskaźnik \textit{Preamble lag} pokazuje 158 (rys.~\ref{ramka}). Blok \textit{get\_frame} wykorzystuje położenie i sygnał ważności do rozdzielenia preambuły i danych. Wybiera fragmenty przebiegu, nie obraca konstelacji. Bez tego kroku nawet poprawne decyzje QPSK mogłyby zostać pogrupowane w niewłaściwe słowa.
+Maksimum korelacji z preambułą QPSK wskazuje początek ramki. Na stanowisku odczytano położenie 158 (rys.~\ref{ramka}). Blok \textit{get\_frame} wydziela preambułę i dane. Odbiornik szacuje błąd fazy z preambuły i obraca symbole danych o przeciwny kąt.
 
 \rys{tekst}{Wyjście preambuły z bloku \textit{get\_frame} i fragment tekstu odebranego w konfiguracji podstawowej w oknie \textit{Diagnostic Viewer}.}{%
 \begin{minipage}{.24\linewidth}\kadr{1}{d3}\end{minipage}\hfill
 \begin{minipage}{.73\linewidth}\kadr{1}{ascii}\end{minipage}}
-W oknie diagnostycznym odczytano początek wiadomości „Lorem ipsum dolor sit amet” zgodny z treścią w skrypcie inicjalizacyjnym (rys.~\ref{tekst}).
+Demodulator QPSK odtwarza pary bitów. Z każdych siedmiu bitów powstaje jeden znak ASCII. W oknie diagnostycznym odczytano początek wiadomości „Lorem ipsum dolor sit amet” zgodny ze wzorcem (rys.~\ref{tekst}).
 
-\textbf{Korekcja fazy.} Blok \textit{Phase Offset Detection} wyznacza różnicę faz między odebraną i wzorcową preambułą. \textit{Complex Phase Shift} obraca dane o przeciwny kąt bez zmiany modułu próbek. Bez oszacowania kąta lub bez wykonania obrotu zwarte grupy mogłyby odpowiadać innym parom bitów.
-
-\textbf{Demodulacja.} Demodulator QPSK przypisuje ćwiartkom pary bitów. Blok \textit{Bit to Integer Converter} składa po 7 bitów w liczbę, zaczynając od najstarszego bitu. Z 700 bitów danych otrzymuje się 100 znaków ASCII.
-
-\clearpage
-\endgroup
 \zad{5.2a}{Odbiór bez wstępnej kompensacji częstotliwości}
 \rys{a}{Pominięty kompensator i wskazanie położenia preambuły. Poniżej kolejno wyjście pominiętego bloku, synchronizatora symbolowego i synchronizatora nośnej.}{%
-\kadr{.61}{wariantA}\hspace{8mm}\kadr{.18}{lag}\par\smallskip\trio{a8}{a9}{a1}}
-Po ominięciu \textit{Coarse Frequency Compensation} zachował się kształt z wyjścia filtru dopasowanego. Za synchronizatorem czasu zamiast pierścienia z rys.~\ref{sync} pojawiły się cztery obrócone grupy (rys.~\ref{a}). W obserwowanym przedziale faza zmieniała się więc na tyle wolno, że grupy pozostały rozdzielone.
-
-Po synchronizacji nośnej widać cztery skupiska jak w próbie podstawowej. Detektor ponownie wskazał położenie 158. Na stanowisku potwierdzono więc wskazanie detektora, ale nie zachował się tekst z tej próby. Zgodność całych wiadomości sprawdzono w osobnej symulacji programowej.
+\kadr{.61}{wariantA}\hspace{8mm}\kadr{.18}{lag}\par\smallskip\kadr{.28}{a8}\quad\kadr{.28}{a9}\quad\kadr{.28}{a1}}
+Po pominięciu \textit{Coarse Frequency Compensation} za synchronizatorem czasu widać cztery obrócone grupy (rys.~\ref{a}). Pętla nośnej ustabilizowała skupiska, a detektor wskazał 158. Bez zapisu tekstu z tej próby nie można potwierdzić poprawności całej wiadomości.
+\clearpage
 
 \zad{5.2b}{Odbiór bez synchronizacji nośnej}
-Na stanowisku pominięto synchronizator czasu, co spowodowało błąd rozmiaru tablicy. W próbie programowej pozostawiono synchronizację czasu i pominięto tylko \textit{Carrier Synchronizer}.
+Na stanowisku pominięto omyłkowo \textit{Symbol Synchronizer}, co spowodowało błąd rozmiaru tablicy. W symulacji programowej pominięto tylko \textit{Carrier Synchronizer}, pozostawiając aktywną synchronizację czasu i wstępną kompensację częstotliwości.
 
-Przy działającej synchronizacji czasu i wstępnej korekcji częstotliwości pozostałe odstrojenie $\Delta f$ i faza początkowa $\varphi_0$ dają czynnik
-\begin{equation}\label{eq:faza}
- r(t)=x(t)\exp\!\left[j(2\pi\Delta f\,t+\varphi_0)\right].
-\end{equation}
-Przy obserwacji wielu symboli punkty kreślą łuki lub pierścień. Obrót w czasie sumowania osłabia korelację. Nawet przy dokładnej korekcji fazy na początku ramki po czasie $\tau$ pozostaje obrót $2\pi\Delta f\,\tau$. Dla idealnego punktu QPSK już $|\Delta f|\tau=1/8$ oznacza dojście do granicy decyzji.
+\rys{bypass}{Symulacja wariantu B przy 37~Hz odstrojenia. Pod schematem od lewej próbki po synchronizacji czasu, za obejściem pętli nośnej i po skupieniu.}{\includegraphics[width=.69\linewidth]{wyniki/zad5/tor.pdf}\par\includegraphics[width=.65\linewidth,trim=0 0 0 253,clip]{wyniki/zad5/receiver.pdf}}
+Bez pętli nośnej próbki tworzą pierścień, a po skupieniu widać łuki (rys.~\ref{bypass}). Dla tego samego sygnału syntetycznego detektor przyjął po 10 ramek. Pełny tor i wariant A odtworzyły po 9 wiadomości bez błędów. \textbf{W wariancie B odbiór był możliwy}, ale tylko 5 wiadomości było poprawnych.
 
-\rys{bypass}{Próba B w modelu odbiornika. Szary blok pominięto przez \textit{Comment Through}. Filtr, wstępna korekcja i synchronizacja czasu są aktywne.}{\includegraphics[width=.85\linewidth]{wyniki/zad5/tor.pdf}}
-\clearpage
-\subsection*{Porównanie odbiorników w symulacji programowej}
-Wobec braku nagrania z laboratorium użyto nadajnika programowego i modelu odbiornika z ćwiczenia. Każdy wariant przetwarzał te same 15~s próbek dla danego odstrojenia. Przyjęto 25~kczip/s, 10 czipów na symbol, opóźnienie 3 próbek, fazę 0,32~rad i szum AWGN o SNR 25~dB.
-\rys{offline}{Odstrojenie 37~Hz. Na osi poziomej składowa I, na pionowej Q. W wariancie B wejście i wyjście obejścia to ten sam sygnał.}{\includegraphics[width=.82\linewidth]{wyniki/zad5/receiver.pdf}}
-Po synchronizacji czasu widać pierścień. Pętla nośnej skupia próbki w czterech ćwiartkach. Bez niej po sumowaniu czipów pozostają łuki (rys.~\ref{offline}).
-
-\begin{table}[H]\centering
-\caption{Symulacja kanału. Podano liczbę dokładnie odtworzonych wiadomości wśród przyjętych ramek oraz liczbę błędnych bitów w tych ramkach.}\label{tab:offline}
-\begin{tabular}{rrrrrrr}\toprule
-&\multicolumn{2}{c}{Pełny tor}&\multicolumn{2}{c}{Wariant A}&\multicolumn{2}{c}{Wariant B}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-$f$ [Hz]&Tekst&Błędy&Tekst&Błędy&Tekst&Błędy\\\midrule
-0&17/17&0&16/16&0&4/17&1537\\
-37&9/10&62&9/10&349&5/10&480\\
-350&16/16&0&0/16&5660&0/18&6944\\\bottomrule
-\end{tabular}\end{table}
-W każdym z 74 okien detektor sprawdzał, czy od maksimum korelacji mieści się cała ramka. Dla każdej przyjętej ramki porównano 700 bitów i 100 znaków ASCII. Przy 37~Hz w pełnym torze i w A błędy wystąpiły tylko w pierwszym oknie. \textbf{Bez pętli nośnej odbiór był możliwy}, ale przy 350~Hz w B żadna z 18 przyjętych ramek nie była poprawna.
-
-\clearpage
 \pyt{Q5.1}{Jakie założenia upraszczają model łącza?}
-W idealnym modelu znane są faza kodu i granice symboli, a oscylatory mają zgodne częstotliwości i fazy. W torze radiowym trzeba dopasować filtr, skorygować odstrojenie, odtworzyć taktowanie i nośną oraz ustalić położenie kodu i ramki. Różnica między pierścieniem i czterema skupiskami na rys.~\ref{sync} pokazuje, dlaczego samo odtworzenie czasu nie wystarcza.
+Uproszczony model zakłada zgodność częstotliwości i faz oraz znane granice symboli i położenie kodu. W rzeczywistym torze potrzebne są filtr dopasowany, korekcja odstrojenia, synchronizacja czasu, nośnej i kodu oraz wykrywanie ramek.
 
 \pyt{Q5.2}{Dlaczego fazę koryguje się także po skupieniu?}
-Obrót QPSK o wielokrotność $\pi/2$ zachowuje zbiór punktów, ale zmienia przypisanie bitów. Pętla nośnej może ustalić się w dowolnym z czterech takich położeń \cite{qpsk}. Mnożenie przez rzeczywisty kod i sumowanie zachowują wspólny czynnik fazowy. Po wydzieleniu znanej preambuły $p_n$ można go oszacować z jej odebranych symboli $r_n$ i obrócić symbole danych $y_k$:
-\begin{equation}\label{eq:korekta}
- \widehat{\varphi}=\arg\!\left(\sum_{n\in\mathcal P} r_n p_n^*\right),
- \qquad y'_k=y_k e^{-j\widehat{\varphi}}.
-\end{equation}
-Suma obejmuje pozycje preambuły $\mathcal P$. Model zaokrągla oszacowany kąt do wielokrotności $\pi/2$, aby rozstrzygnąć niejednoznaczność ćwiartki. Ta korekcja nie usuwa dryftu fazy w trakcie ramki.
+Pętla nośnej może ustabilizować QPSK z obrotem o wielokrotność $\pi/2$, co zmienia przypisanie bitów do ćwiartek \cite{qpsk}. Skupienie zachowuje ten obrót. Odbiornik porównuje fazy odebranej i wzorcowej preambuły, zaokrągla oszacowanie do wielokrotności $\pi/2$ i obraca dane o przeciwny kąt. Taka korekcja nie usuwa dryftu fazy w trakcie ramki.
 
-\section*{Wnioski końcowe}
+\endgroup
+\subsection*{Wnioski końcowe}
 \addcontentsline{toc}{section}{Wnioski końcowe}
-Przy stałych 20~kBd wzrost szybkości kodu ze 100 do 300~kczip/s zwiększył szerokość głównego listka DSSS z 200 do 600~kHz i liczbę czipów na symbol z 5 do 15. Zmiana kodu przy stałej szybkości wpłynęła natomiast na rozkład mocy wewnątrz tego zakresu. W porównaniu z Goldem badane słowo Walsha uwydatniło okolice $\pm150\kHz$.
-
-Dla $SF=20$ zgodna replika kodu zmniejszyła szerokość listka z 800 do 40~kHz. Opóźnienie repliki o dwa czipy obniżyło średnią moc za integratorem do 3,1\% wartości odniesienia. W układzie dwóch użytkowników przesunięcie kodu drugiego nadajnika o dwa czipy zrównało oba słowa Walsha. BER pierwszego użytkownika wzrósł z 0 do 0,3369 w oknach przyjętych przez detektor.
-
-Przy wzroście SIR od $-9{,}904$ do $-4{,}928\dB$ dla 80~kb/s BER zmalał z 0,101 do 0,019, a FER z 0,078 do zera w badanej próbie. Dla 200~kb/s końcowe wartości wyniosły 0,095 i 0,0654. Przy stałej szybkości czipowej wolniejsza transmisja daje 2,5 razy więcej czipów na bit, czyli przewagę $\deltaGp\dB$ w zysku rozpraszania.
-
-Na stanowisku w pełnym torze odczytano początek wiadomości ASCII. W symulacji programowej przy odstrojeniu 350~Hz pełny tor odtworzył bezbłędnie 16 wiadomości. Bez wstępnej kompensacji częstotliwości lub bez śledzenia nośnej każda przyjęta ramka zawierała błędy.
+Szybkość czipowa wyznaczała szerokość widma DSSS, a kod wpływał na rozkład mocy. Przy 80~kb/s uzyskano niższe BER i FER niż przy 200~kb/s. Przesunięcie kodu osłabiało skupienie i w symulacji dwóch użytkowników powodowało błędy. W torze radiowym synchronizacja nośnej ustabilizowała konstelację QPSK.
 
 \renewcommand{\refname}{Bibliografia}
 \phantomsection\addcontentsline{toc}{section}{Bibliografia}
-\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
 \bibitem{instr} Politechnika Warszawska, \textit{Podstawy Transmisji Bezprzewodowej. T5. Badanie sygnałów CDMA}, wykaz zadań v1.5.0, s.~1--3, z kartą pomiarową zespołu 53.
 \bibitem{gold} MathWorks, \href{https://www.mathworks.com/help/comm/ref/goldsequencegenerator.html}{\textit{Gold Sequence Generator}}, Communications Toolbox.
 \bibitem{etsi} ETSI, \href{https://www.etsi.org/deliver/etsi_en/300300_300399/300328/02.02.02_60/en_300328v020202p.pdf}{EN 300 328 V2.2.2}, \textit{Wideband transmission systems}, rozdz.~4.
