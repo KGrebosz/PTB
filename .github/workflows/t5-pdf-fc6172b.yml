@@ -17,7 +17,7 @@ jobs:
           sparse-checkout: LAB_T5
       - run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-polish texlive-latex-extra lmodern poppler-utils
+          sudo apt-get install -y -qq --no-install-recommends texlive-fonts-recommended texlive-xetex texlive-lang-polish texlive-latex-extra lmodern poppler-utils python3-pil
       - working-directory: LAB_T5
         run: |
           name=Sprawozdanie_T5_zespol_53
@@ -27,6 +27,15 @@ jobs:
           pdfinfo "$name.pdf" | grep Pages
           grep -E 'Warning|Overfull|Missing character' "$name.log" || true
           pdftotext -layout "$name.pdf" - | grep -E 'Q[1-5]\.[12]|10 z 74|33,69|Wnioski'
+          pdftoppm -scale-to 500 -png "$name.pdf" /tmp/t5page
+          python3 - <<'PY'
+          from PIL import Image,ImageChops
+          import glob
+          for p in sorted(glob.glob('/tmp/t5page-*.png')):
+              im=Image.open(p).convert('L')
+              bbox=ImageChops.invert(im).point(lambda x:255 if x>40 else 0).getbbox()
+              print(p,bbox)
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: PTB-T5
