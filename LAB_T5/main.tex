@@ -188,25 +188,25 @@ $d$ & Odrzucone & Przyjęte & Porównane bity & Błędne bity & BER\\\midrule
 Bez opóźnienia odbiornik przyjął wszystkie okna i odczytał bity bezbłędnie. Po przesunięciu kodu odrzucił 80 ze 138 okien, a w pozostałych 58 błędnie odczytał 33,69\% porównanych bitów (tab.~\ref{tab:users}).
 
 \pyt{Q4.1}{Jak dobrać kody wielodostępu?}
-Wyraźne maksimum autokorelacji ułatwia synchronizację, a mała korelacja wzajemna pozwala rozdzielić sygnały użytkowników. W IS-95 słowa Walsha są ortogonalne przy zgodnym taktowaniu. W UMTS stosuje się kody OVSF o różnych długościach, dzięki czemu użytkownicy mogą przesyłać dane z różnymi szybkościami. W GPS C/A ciągi Golda zachowują małą korelację wzajemną także przy różnych opóźnieniach \cite{umts,gps,gold}.
+Wyraźne maksimum autokorelacji ułatwia synchronizację, a mała korelacja wzajemna pozwala rozdzielić sygnały użytkowników. W IS-95 słowa Walsha są ortogonalne przy zgodnym taktowaniu. W UMTS stosuje się kody OVSF o różnych długościach, dzięki czemu użytkownicy mogą przesyłać dane z różnymi szybkościami. W GPS C/A ciągi Golda zachowują małą korelację wzajemną także przy różnych opóźnieniach \cite{umts,gps}.
 \clearpage
 \begingroup\setlength{\parskip}{3pt}\setlength{\intextsep}{3pt}
 \section{Odbiór sygnału z ADALM-PLUTO}
 \zad{5.1}{Rejestracja sygnału radiowego}
-Przy $f_s=200\kHz$ wymaganym 15~s nagrania odpowiada 3\,000\,000 próbek I/Q. Wskazanie $14{,}839$~s podczas odtwarzania pliku \texttt{pluto.bb} określa czas pracy odbiornika. Do ustalenia długości nagrania potrzebna jest liczba próbek w pliku.
+W modelu \texttt{zad5\_tx.slx} ustawiono czas rejestracji na 15~s. Sygnał odebrany przez ADALM-Pluto zapisano w pliku \texttt{pluto.bb} jako próbki I/Q z częstotliwością próbkowania $200\kHz$.
 
 \zad{5.2}{Przetwarzanie sygnału w odbiorniku}
 \rys{tor}{Tor od odczytu próbek do mnożenia przez kod Walsha i sumowania.}{\kadr{.86}{wejscie}}
 \rys{wej}{Od lewej wejście odbiornika, wyjście filtru i wyjście kompensatora częstotliwości.}{\kadr{.27}{d0}\quad\kadr{.27}{d7}\quad\kadr{.27}{d8}}
-\textbf{Odczyt i filtracja.} Blok \textit{Baseband File Reader} odtwarza próbki I/Q (rys.~\ref{tor}). Na wejściu widać chmurę wokół zera. Filtr dopasowany do impulsu nadajnika ogranicza szum poza pasmem sygnału. Za filtrem pojawiają się cztery ramiona (rys.~\ref{wej}).
+Blok \textit{Baseband File Reader} odczytuje próbki I/Q z pliku \texttt{pluto.bb} (rys.~\ref{tor}). Na wejściu odbiornika punkty tworzą chmurę wokół zera. Filtr dopasowany ogranicza szum poza pasmem sygnału. Na jego wyjściu widać cztery ramiona (rys.~\ref{wej}).
 
-\textbf{Kompensacja częstotliwości.} Różnica częstotliwości generatorów nadajnika i odbiornika powoduje obrót konstelacji. Blok \textit{Coarse Frequency Compensation} szacuje tę różnicę i wstępnie koryguje obrót. Na jego wyjściu próbki nadal wypełniają koło.
+Różnica częstotliwości generatorów nadajnika i odbiornika powoduje obrót konstelacji. Blok \textit{Coarse Frequency Compensation} wstępnie koryguje tę różnicę. Po korekcji punkty nadal wypełniają koło.
 
-\textbf{Synchronizacja czasu i nośnej.} Blok \textit{Symbol Synchronizer} wybiera chwile odczytu czipów. Próbki tworzą pierścień (rys.~\ref{sync}). Blok \textit{Carrier Synchronizer} śledzi resztkowe odstrojenie i fazę, dzięki czemu widać cztery skupiska QPSK.
+Blok \textit{Symbol Synchronizer} wybiera momenty odczytu czipów. Na wykresie pozostaje pierścień (rys.~\ref{sync}). Po korekcji częstotliwości i fazy w bloku \textit{Carrier Synchronizer} widać cztery skupiska punktów odpowiadające symbolom QPSK.
 
 \rys{sync}{Od lewej próbki po synchronizacji czasu, po synchronizacji nośnej i po skupieniu.}{\kadr{.26}{d9}\quad\kadr{.26}{d1}\quad\kadr{.26}{d2}}
 
-\textbf{Skupienie.} Odbiornik mnoży czipy przez lokalny kod Walsha i sumuje je w oknie symbolu zgodnie z~\eqref{eq:korel}. Za integratorem rosną moduły próbek, a w każdej ćwiartce pojawia się kilka skupisk.
+Odbiornik mnoży czipy przez odpowiadające im wartości kodu Walsha i sumuje wyniki w obrębie każdego symbolu zgodnie z~\eqref{eq:korel}. Po sumowaniu amplitudy rosną, a w każdej ćwiartce widać kilka skupisk.
 
 \clearpage
 \subsection*{Od preambuły do tekstu ASCII}
@@ -222,20 +222,20 @@ Demodulator QPSK odtwarza pary bitów. Z każdych siedmiu bitów powstaje jeden 
 \zad{5.2a}{Odbiór bez wstępnej kompensacji częstotliwości}
 \rys{a}{Pominięty kompensator i wskazanie położenia preambuły. Poniżej kolejno wyjście pominiętego bloku, synchronizatora symbolowego i synchronizatora nośnej.}{%
 \kadr{.61}{wariantA}\hspace{8mm}\kadr{.18}{lag}\par\smallskip\kadr{.28}{a8}\quad\kadr{.28}{a9}\quad\kadr{.28}{a1}}
-Po wyłączeniu \textit{Coarse Frequency Compensation} za synchronizatorem czasu widać cztery obrócone grupy punktów (rys.~\ref{a}). Synchronizator nośnej ustabilizował konstelację. Detektor ponownie wskazał pozycję 158. Na stanowisku oceniono synchronizację, a zgodność całej wiadomości z nadanym tekstem sprawdzono w osobnej symulacji.
+Po wyłączeniu \textit{Coarse Frequency Compensation} za synchronizatorem czasu widać cztery obrócone grupy punktów (rys.~\ref{a}). Synchronizator nośnej ustabilizował konstelację. Detektor ponownie wskazał pozycję 158.
 \clearpage
 
 \zad{5.2b}{Odbiór bez synchronizacji nośnej}
-Na stanowisku wyłączono \textit{Symbol Synchronizer}. Symulacja zatrzymała się z powodu błędu rozmiaru tablicy. Wpływ wyłączenia samego bloku \textit{Carrier Synchronizer} sprawdzono na sygnale syntetycznym przy włączonej synchronizacji czasu i wstępnej kompensacji częstotliwości.
+Na stanowisku wyłączono synchronizację czasu (\textit{Symbol Synchronizer}), co spowodowało błąd rozmiaru tablicy. Wpływ samej synchronizacji nośnej sprawdzono więc w symulacji na sygnale syntetycznym. Wyłączono tylko blok \textit{Carrier Synchronizer}.
 
 \rys{bypass}{Symulacja wariantu B przy 37~Hz odstrojenia. Pod schematem od lewej próbki po synchronizacji czasu, za obejściem pętli nośnej i po skupieniu.}{\includegraphics[width=.69\linewidth]{wyniki/zad5/tor.pdf}\par\includegraphics[width=.65\linewidth,trim=0 0 0 253,clip]{wyniki/zad5/receiver.pdf}}
-Bez synchronizacji nośnej próbki tworzą pierścień, a po skupieniu układają się w łuki (rys.~\ref{bypass}). Przy odstrojeniu 37~Hz detektor w każdym wariancie przyjął 10 z 74 okien. W pełnym torze i bez wstępnej kompensacji częstotliwości odtworzono poprawnie po 9 z 10 przyjętych wiadomości. Bez synchronizacji nośnej udało się odczytać bez błędów 5 z 10 wiadomości.
+Bez synchronizacji nośnej punkty tworzą pierścień, a po skupieniu układają się w łuki (rys.~\ref{bypass}). Spośród 10 przyjętych wiadomości poprawnie odczytano 5. W pełnym torze i po wyłączeniu jedynie wstępnej kompensacji częstotliwości poprawnie odczytano po 9 z 10 wiadomości.
 
 \pyt{Q5.1}{Jakie założenia upraszczają model łącza?}
 Uproszczony model zakłada zgodność częstotliwości i faz oraz znane granice symboli i położenie kodu. W rzeczywistym torze potrzebne są filtr dopasowany, korekcja odstrojenia, synchronizacja czasu, nośnej i kodu oraz wykrywanie ramek.
 
 \pyt{Q5.2}{Dlaczego fazę koryguje się także po skupieniu?}
-Pętla nośnej może ustabilizować QPSK z obrotem o wielokrotność $\pi/2$, co zmienia przypisanie bitów do ćwiartek \cite{qpsk}. Skupienie zachowuje ten obrót. Odbiornik porównuje fazy odebranej i wzorcowej preambuły, zaokrągla oszacowanie do wielokrotności $\pi/2$ i obraca dane o przeciwny kąt. Taka korekcja nie usuwa dryftu fazy w trakcie ramki.
+Pętla nośnej może ustabilizować QPSK z obrotem o wielokrotność $\pi/2$, co zmienia przypisanie bitów do ćwiartek. Skupienie zachowuje ten obrót. Odbiornik porównuje fazy odebranej i wzorcowej preambuły, zaokrągla oszacowanie do wielokrotności $\pi/2$ i obraca dane o przeciwny kąt. Taka korekcja nie usuwa dryftu fazy w trakcie ramki.
 
 \endgroup
 \subsection*{Wnioski końcowe}
@@ -246,10 +246,8 @@ Trzykrotny wzrost szybkości czipowej poszerzył główny listek widma DSSS z ok
 \phantomsection\addcontentsline{toc}{section}{Bibliografia}
 \begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
 \bibitem{instr} Politechnika Warszawska, \textit{Podstawy Transmisji Bezprzewodowej. T5. Badanie sygnałów CDMA}, wykaz zadań v1.5.0, s.~1--3, z kartą pomiarową zespołu 53.
-\bibitem{gold} MathWorks, \href{https://www.mathworks.com/help/comm/ref/goldsequencegenerator.html}{\textit{Gold Sequence Generator}}, Communications Toolbox.
 \bibitem{etsi} ETSI, \href{https://www.etsi.org/deliver/etsi_en/300300_300399/300328/02.02.02_60/en_300328v020202p.pdf}{EN 300 328 V2.2.2}, \textit{Wideband transmission systems}, rozdz.~4.
 \bibitem{umts} ETSI, \href{https://www.etsi.org/deliver/etsi_ts/125200_125299/125213/04.04.00_60/ts_125213v040400p.pdf}{TS 125 213 V4.4.0}, \textit{UMTS. Spreading and modulation (FDD)}.
 \bibitem{gps} \href{https://www.gps.gov/sites/default/files/2025-07/IS-GPS-200N.pdf}{IS-GPS-200N}, \textit{NAVSTAR GPS Space Segment/Navigation User Interfaces}, pkt 3.2.1.3.
-\bibitem{qpsk} MathWorks, \href{https://www.mathworks.com/help/comm/ug/qpsk-transmitter-and-receiver.html}{\textit{QPSK Transmitter and Receiver}}, Communications Toolbox.
 \end{thebibliography}
 \end{document}
