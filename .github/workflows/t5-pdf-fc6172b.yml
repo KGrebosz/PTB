@@ -1,0 +1,34 @@
+name: T5 PDF fc6172b
+on:
+  push:
+    branches: ['build/t5-pdf-fc6172b']
+    paths: ['.github/workflows/t5-pdf-fc6172b.yml']
+permissions:
+  contents: read
+jobs:
+  pdf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fc6172ba39e8276deb9fff75eaa658dbfab0b429
+          persist-credentials: false
+          sparse-checkout: LAB_T5
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-lang-polish texlive-latex-extra lmodern poppler-utils
+      - working-directory: LAB_T5
+        run: |
+          name=Sprawozdanie_T5_zespol_53
+          for i in 1 2 3; do
+            xelatex -no-shell-escape -halt-on-error -interaction=nonstopmode -jobname="$name" main.tex > build.log || { tail -60 build.log; exit 1; }
+          done
+          pdfinfo "$name.pdf" | grep Pages
+          grep -E 'Warning|Overfull|Missing character' "$name.log" || true
+          pdftotext -layout "$name.pdf" - | grep -E 'Q[1-5]\.[12]|10 z 74|33,69|Wnioski'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PTB-T5
+          path: LAB_T5/Sprawozdanie_T5_zespol_53.pdf
+          if-no-files-found: error
